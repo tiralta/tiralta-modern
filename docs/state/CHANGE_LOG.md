@@ -2302,3 +2302,10 @@ remains the no-egress path.
 | `2efae86ba7bac2b80839420ecd63f25005919932` | gov | Merge pull request #50 from veloratrade/phase3/profile-01 |
 | `97024e2dbd55f6bdeced22ef5600656ba6ffc911` | APP | ci: add Bale report workflow |
 | `27827e233e54d5816171ad668d4a196de032e166` | APP | ci: auto-report CI runs to Bale |
+
+## AC-71 — 2026-12-28 · deps: lockfile-only bump of transitive cross-spawn 7.0.6 → 7.1.2
+
+- **Branch:** `auto/deps-cross-spawn` (from `main` @ `7b9ff3c`). Autopilot run under the owner's standing instruction of 2026-12-28.
+- **Why:** open Dependabot alerts on cross-spawn (critical/high). Same intent as Dependabot PR #56, but lockfile-only, no `package.json` change.
+- **What changed:** `package-lock.json` — `node_modules/cross-spawn` 7.0.6 → 7.1.2 (MIT, transitive via foreground-child/glob). Rollback: revert the squash commit.
+- **Evidence (RECORDED_RUNTIME, local):** `npm ci` ok; `npm ls cross-spawn` → 7.1.2; `npm run typecheck` exit 0; `npm test` general + PGlite batches ALL PASSED (0 fail); `npm run secret-scan` 0 findings. **NOT_VERIFIED:** `/web` lockfile (PR #55 scope), deployed runtime.
