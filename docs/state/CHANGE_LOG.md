@@ -2309,3 +2309,18 @@ remains the no-egress path.
 - **Why:** open Dependabot alerts on cross-spawn (critical/high). Same intent as Dependabot PR #56, but lockfile-only, no `package.json` change.
 - **What changed:** `package-lock.json` — `node_modules/cross-spawn` 7.0.6 → 7.1.2 (MIT, transitive via foreground-child/glob). Rollback: revert the squash commit.
 - **Evidence (RECORDED_RUNTIME, local):** `npm ci` ok; `npm ls cross-spawn` → 7.1.2; `npm run typecheck` exit 0; `npm test` general + PGlite batches ALL PASSED (0 fail); `npm run secret-scan` 0 findings. **NOT_VERIFIED:** `/web` lockfile (PR #55 scope), deployed runtime.
+
+## AC-72 — 2026-12-28 · state: log AC-70/AC-71 merge commits and advance verified SHA to 7cee3f7
+
+- **Branch:** `auto/state-drift-ac72` (from `main` @ `7cee3f7`). Autopilot run under the owner's standing instruction of 2026-12-28.
+- **Why:** `node tools/agent-context.mjs` reported DRIFTED: the two squash commits of PR #59 and PR #60 were unlogged by SHA.
+- **What changed (docs/state only):** this entry; `current-state.json` and `CURRENT_STATE.md` verified SHA `27827e2` → `7cee3f7`. No gap row changed.
+- **Commits logged:**
+
+| SHA | Class | Subject |
+|---|---|---|
+| `7b9ff3ca35c6` | gov | state: reconcile 125 unlogged commits and advance verified SHA to 27827e2 (AC-70) (#59) |
+| `7cee3f7b84c2` | APP | deps: bump transitive cross-spawn to 7.1.2 (lockfile-only) (AC-71) (#60) |
+
+- **Evidence:** main `ci` run 52339744616 @ `7cee3f7` success (RECORDED_RUNTIME on GitHub Actions). Local battery for AC-71 recorded above (tsc 0, tests all passed, secret-scan 0). **NOT_VERIFIED:** real-PG batteries, deployed runtime, legacy repo.
+
