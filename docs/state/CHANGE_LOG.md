@@ -2324,3 +2324,9 @@ remains the no-egress path.
 
 - **Evidence:** main `ci` run 52339744616 @ `7cee3f7` success (RECORDED_RUNTIME on GitHub Actions). Local battery for AC-71 recorded above (tsc 0, tests all passed, secret-scan 0). **NOT_VERIFIED:** real-PG batteries, deployed runtime, legacy repo.
 
+## AC-73 — 2026-12-29 · deps: /web lockfile-only bump of transitive cross-spawn 7.0.6 → 7.1.2
+
+- **Branch:** `auto/web-deps-cross-spawn` (from `main` @ `0c5839a`). Autopilot run under the owner's standing instruction of 2026-12-28.
+- **Why:** same Dependabot alert as AC-71, in the `/web` lockfile (Dependabot PR #55 scope); lockfile-only, no `package.json` change.
+- **What changed:** `web/package-lock.json` — `node_modules/cross-spawn` 7.0.6 → 7.1.2 (MIT). Rollback: revert the squash commit.
+- **Evidence:** `web` `tsc --noEmit` clean (RECORDED_RUNTIME, local). **NOT_VERIFIED:** `next build` — fails identically on unmodified main in this sandbox (@next/swc 16.4.5 vs Next 15.5.29 mismatch), so not attributable to this change; deployed runtime.
