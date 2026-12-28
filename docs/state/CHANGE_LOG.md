@@ -2152,3 +2152,153 @@ remains the no-egress path.
 - **Evidence:** `preferencesContract.test.ts` 3/3 pass locally. Full suite re-run as part of CI `verify`.
 
 - **Authorization:** Phase 3 per supervisor directive. No direct push to main; PR to `main`; normal merge only after green verify/tests; no force-push; no branch deletion.
+
+## AC-70 — 2026-12-28 · state: reconcile 125 unlogged commits and advance verified SHA to 27827e2 (AC-70)
+
+- **Branch:** `auto/state-drift-reconcile` (from `main` @ `27827e2`). Autopilot agent run under the owner's standing instruction of 2026-12-28 (commit + push to `auto/*` branches and open PRs; never merge or push to main). PR to `main`; merge is the owner's.
+
+- **Why:** `node tools/agent-context.mjs` reported **DRIFTED** at `main` @ `27827e2`: 125 commits in `7d91ff1..27827e2` were not CHANGE_LOG-logged (most were merged on `main` through PRs #2–#50 and the 2026-12-22 Bale CI workflows, with their own records elsewhere in this log by subject where present). Per AGENTS.md session protocol, state is curated before any other work.
+
+- **What changed (docs/state only):**
+  - `docs/state/CHANGE_LOG.md` — this entry: every previously unlogged commit listed below by full SHA (ledger completion only; no claim about the content of each commit beyond its subject).
+  - `docs/state/current-state.json` — `current_verified.modern_sha` advanced `7d91ff1` → `27827e2`, `verified_at` 2026-12-28, with the local evidence below. Legacy SHA unchanged (legacy checkout not present: legacy stays `NOT_VERIFIED` this session).
+  - No gap row status changed. Recorded evidence in the gap register keeps its own states and commits.
+
+- **Evidence (RECORDED_RUNTIME, local sandbox, Node v22.24.0, tree = `27827e2` after `npm ci`):**
+  - `npm run typecheck` — exit 0 (6 projects, `tsc -b`).
+  - `npm test` — general batch 1895/1895 pass, PGlite batch 99/99 pass, 0 fail, 0 skipped, 0 killed — `ALL TEST FILES PASSED`.
+  - `npm run test:migrations` — 29/29 pass.
+  - `npm run secret-scan` — PASS (0 findings).
+  - Main CI: `ci` push run 51034645563 @ `27827e2` success (2026-12-22).
+  - **NOT_VERIFIED:** real-PostgreSQL batteries (postgres-evidence workflow not run), deployed runtime, legacy repository.
+  - **Observed, not fixed (OWNER ACTION):** scheduled `Backup Retention` fails on `main` since at least 2026-12-26 — the `BACKUP_REPO_TOKEN` repository secret gets HTTP 401 "Bad credentials" on `veloratrade/velora-backups` (retention stopped safely, nothing deleted). Rotating the secret is owner-only.
+
+### Commits logged by this entry (`7d91ff1..27827e2`, previously unlogged)
+
+| SHA | Class | Subject |
+|---|---|---|
+| `7eb200bea76fab60e0e55b20bd68173becaff0ee` | gov | docs: close Railway infrastructure baseline |
+| `f3f710d051f3768bd20ca83e895bb1d47ba50934` | gov | docs: record modern domain strategy |
+| `891af3f1ecda67f9b798695d6411911f9226cee2` | APP | feat: implement Phase 2 repository scaffolding & engineering foundation |
+| `2445ebd8537f2da5a0767ad35d6de635ac4e977a` | APP | feat: implement Phase 3 database schema & migration foundation |
+| `ad728691cd2643c1afe7ed525f86f24a747801dc` | APP | feat(auth): complete Phase 4 Authentication, JWT, User Identity & Design Preservation |
+| `aed808b72b921ccf0493ab6b6c8cf797c3f9eb32` | APP | fix: close Phase 4 authentication security blockers |
+| `ce0f677d141133aa4b170dbd5d9bb83fc734f003` | APP | feat(parity): establish Phase 4.5 cross-platform capability & quality parity framework |
+| `83781b72e59e0b8b33a35609548fd2aee680641e` | gov | docs(parity): update Phase 4.5 report with commit and push verification |
+| `8c1fc55aba54937e3923a7a971271431185531a2` | gov | docs(parity): complete Phase 4.5R evidence reconciliation & gate correction |
+| `e425e119d63757567ca55bd1965359e0e2be33a9` | APP | feat(trades): complete Phase 5 Core Trading & Journaling Engine Migration |
+| `7122dbf2662e196d8c6e060ceb30d6bc6e5ddf4a` | gov | docs(parity): complete Phase 5R independent evidence verification & gate correction |
+| `dcecd30a78f6a97f538e3706d7314d7acef2aaf0` | gov | docs(parity): record Phase 5 remote recovery & verification audit report |
+| `7e32a2e79fe16259bdff4b3b0eaff34848fb6cdf` | gov | docs(parity): update Phase 5 remote recovery report with verified push confirmation |
+| `5662f7b56ed2748cb38377144075840451a2695f` | gov | docs(parity): add independent Phase 5 core trading verification report |
+| `ad7fcd8389a9cfb22a81715e4bb46ce0c6dffe6e` | APP | feat(trades): resolve Phase 5 blockers with atomic exit transactions, scale-8 PnL math, and golden vectors |
+| `fac3ef81191e3a54062c1edccc01ebc5796e05b7` | APP | feat(phase6): migrate trading accounts & dashboard performance analytics capabilities |
+| `d0d28cd7875bb3607f902fba25603b7b8aba6a3a` | gov | docs: establish canonical modern roadmap and refresh governance |
+| `91fad0e3e8aca47f8e3bbe1215722eaafa94a1a6` | gov | docs(governance): reconcile canonical documentation, governance, security, and integration specifications from PHP reference |
+| `47c4de1a6382898061e9b8fde6566252d0b9f86a` | APP | feat(entitlements): implement Phase 6.5 commercial entitlements and quota enforcement |
+| `bb71d0d6006bb9996b17e0abbab367f321f965bf` | APP | fix(entitlements): close phase 6.5 quota enforcement blockers |
+| `6842c0dae9a14219a8ee854b6f76b010513266c0` | APP | feat(schema): align financial precision and add CLAUDE.md governance (Phase 6.6A) |
+| `b595d1a57e22eae316ee312fd83885785b57276c` | APP | feat(structure): add repository structure guard and baseline |
+| `f395ccbdfcedd3933eef4a471537a981287704fb` | APP | feat: add GitHub cost and frontend URL guards |
+| `d4bf26c999876875eb22709c5220298473df3577` | APP | feat(ops): complete non-database operational parity corrections |
+| `99e024c829db1a9be0980d8eaf8272927aa0d25d` | gov | chore(ops): update structure baseline for docs ops |
+| `df27a2abe9551c163696665c122e7b79a70d2fd1` | APP | feat(ops): activate backup retention on main, running weekly (14-day law unchanged) (#2) |
+| `bd30489225ae0d385395b90344597f49cd6f3b6c` | APP | feat(ops): promote unified backup gate |
+| `c9043445d35865af08d364c09c121f002e24b777` | APP | feat(ops): promote unified backup gate (#3) |
+| `41761ae730ba29bf4fe98f6878dbab5fa4c75e7b` | gov | docs(governance): promote ADR-012 backup gate law (#4) |
+| `351ce16c6bb5449de677e6c3e8f23667f2918e04` | APP | Promote approved P1 backup producer and tests (#5) |
+| `5918bcea1891b36c18dca24053dff88b373df75f` | APP | frontend: migration foundation (Phase 6F) |
+| `5488590322c9c9018db4d3ae76d393cf2ae467f4` | APP | frontend: shared hooks and UI components (timed notices, cooldown, api resource, consent, sound pref, account actions, notices/toggles/password field, showcase cards) |
+| `2d036c51fca316edd5e9725f2c6c9e08c11aae4e` | APP | frontend: login and register pages on shared auth frame and hooks |
+| `feacaef55a385ae3a5a755859c8540a12c3a69ea` | APP | frontend: dashboard widgets and broker-account connection flow |
+| `8234962c321ba6afb8ea8908ed8e5c8b06153f3a` | APP | frontend: trades list and new-trade form with symbol/emotion icon assets |
+| `4d3943682b1c313da09d0bf492f63dc53cb6f0b9` | APP | frontend: profile page (AI consent, UI sound preference, password change) |
+| `b89c4bd4f15b9ba794fb687401a28f041cd5691b` | APP | frontend: intelligence journal chat and markets/news/performance/wallet pages |
+| `36f2b774d3b928a66167afca6119135c19e926de` | gov | docs: frontend parity migration report (Phase 6F) |
+| `5280e92cae02d8fca317c3784a1921e09cf0952f` | APP | frontend: support centre (tickets, thread, reply/reopen), per-page locale chunk loading, PasswordField on login/register |
+| `0c1203b2bdef905025c485bdf339beee68d2e477` | APP | frontend: fix API proxy trailing-slash redirect (POST body loss) and restore shared sidebar on profile (legacy dead CSS block) |
+| `9259ea79163361f6772d9c7c356c04b8fbfed474` | APP | frontend: re-render translations when per-page locale chunks load |
+| `2ccf2fcb41fec0e90944dcdbce0c174572532372` | gov | docs: QA evidence (screenshots, mock API harness) and report update |
+| `456881c7b36d88bca6db9c95aa2ce5c17799be00` | APP | chore(governance): harden Actions cost docs, add dependabot weekly, document bypass & guard behavior (Phase 1, 354edaa) |
+| `e3d6361d7f899eb161bed1afd57e9c1d6c229122` | APP | chore(governance): harden Actions cost docs, add dependabot weekly, document bypass & guard behavior (Phase 1, 354edaa) |
+| `87547d698ac789be17997e545c99411e3f73ca8d` | APP | security(hardening): add least-privilege permissions to ci.yml, add security hardening regression suite (authZ, isolation, validation, XSS/SQLi, size, headers, leakage, rate-limit, bounds, fail-closed) |
+| `96f99e1091fc192ad23be070084a00b9a476a3f6` | APP | docs+ci: add dependency audit step and document full guard repair |
+| `6b3851fd2d99c35e2da06952b3f42daa968073d0` | APP | security(hardening): validity-hardened suite — real mounted handlers, no 503-as-proof |
+| `18b7ca7676a72529a2d6f2116018b44ca1993546` | gov | feat(web): Agent tools admin tab aligned to the no-cache verdict contract (round 5) |
+| `6e01b94c1102ed36bcd74ab1f13263e8ab02954b` | APP | feat(worker-cf): Cloudflare Workers host for the existing Telegram bot |
+| `0f21ae140d6b36c6c3ef16f8590c4ce33c0ccc83` | APP | feat(web-edge-cf): reproducible staging edge (assets + proxy + noindex), reconstructed from live behavior |
+| `2ab6ca0db29348aa107e054f0254297cce00f7bc` | APP | chore(deps): workspace lock for the two edge packages |
+| `06779d6be92de87574747ae40357f534a3bbadcc` | APP | test(tools): admin-UI browser verification rig, latency/overlap benches, Neon probes |
+| `f7f6529f9d979c8f3108cdddd41746d599be5985` | gov | docs(telegram): operator guide updated for agent commands, templates, standby, banner runtime rules |
+| `47f4b4ccff872e6930293197d40e53502e90af24` | gov | state: rounds 3–5 reports, working inventory, changelog, and browser evidence |
+| `9dfe39b02ef63b67c97a297cba86a3ba790f746d` | gov | docs(deploy+state): staging runbook, portability architecture, VPS migration path, round-6 report and evidence |
+| `594cd2cc6328b9588d922edce18132d325f00fc2` | gov | state: round 6 closed at 9dfe39b — pushed to main, staging redeployed, DB at head 0041 |
+| `d0c0a3156b61a9be6f262adca567972c10e4665d` | APP | fix(worker-cf): wire posts, agent tools and the governed media interpreter into the deployed bot |
+| `ac81fa34dd3ea5fcac05f8c68d9d7e34cec4562b` | gov | state: record the worker-cf wiring fix, its live deploy version and its honest verification level |
+| `af7653bb85847e40c692c9cf485e4759e7bb573d` | APP | feat(telegram): persist menu settings and the guided-flow cursor (0042) |
+| `b30a6f05f235d52756daa7da0ee5fe53ff75fdfd` | APP | feat(telegram): a navigable menu — six sections, every button a real handler |
+| `6202cf56c9e98625fbb79aa46f0af983a7ba9ff5` | APP | fix(web-edge-cf): stage the right web tree; name a dead origin instead of a 404 |
+| `5d763e0d04b301c20ceecc8bf5ecd03120e1cb30` | gov | state: round-7 evidence — menu verified by test, admin panel blocked at the API origin |
+| `316792ac72dcd9c65c8d65e2ae4cb74e79e3d379` | APP | feat(telegram): edit a prepared post, and show what actually reached the channel |
+| `580966561c900e9a47092329306dd7a03123c445` | gov | state: round-7 evidence covers post editing and the publish-result screen |
+| `0c1db06bb1a9c12cea79d4eaa382e1ad27251ab1` | APP | feat(cloudflare): give the API a Workers host and hop the panel's /api at request time |
+| `33f558db264aeeb5b895bf570a74749c2df9b09b` | gov | state: Objective D deployed and live-verified on Cloudflare staging |
+| `82632c643828fba86957b23127c103d640b1a753` | gov | state: record the first-admin gap the staging deployment exposed |
+| `9fcf77f07f2a9b3dcb39fc58128d5b98a6e99474` | APP | fix(api-cf): pure-JS Argon2id for the Worker host, so credentials work on Cloudflare |
+| `36115e44eb942e14ce58e2f199781adaab72e899` | gov | state: migration 0042 applied to the staging database |
+| `ae2158a5eb2d0790e5ec2f6931d64831526e3809` | gov | state: the Telegram bot is redeployed (v41 -> 15cf837b) |
+| `dbf6f79e3decd719f1f405b59ef2796c977f94a1` | APP | fix(api-cf): hash passwords in PostgreSQL so credentials work on the Workers Free plan |
+| `d331534a4b1395b398e982b291fbab1a2c6db374` | APP | fix(web): stop the session gate refusing COLD sessions, which bounced logins back |
+| `8964bbdbd3dad2cccf7e912b1e88feb2f495c1da` | APP | fix(ai): retire the dead gemini-2.0-flash default so a valid key can actually generate |
+| `22f9d981f10b54eb94f733eebada662ba5989c91` | gov | docs(evidence): record the live Gemini verification and the consent decision |
+| `2b9f7c678d15570f806c8b330ab57e560b341cca` | APP | fix(telegram): /cancel raised 23502, and analysis ran on a rate-limited model |
+| `7a8dbd149501b989134552d8ab99341f798e17a4` | APP | fix(telegram): the post flow reaches the channel for real — rights, dead ends, holes, stale drafts |
+| `c2d1286f7f58f90dae29c4ff17e75c074ac337fe` | gov | docs(evidence): the panel's live hop, and why no image library is added |
+| `8fdbc63158ac023e3281bca3ee83bf29f5c7b616` | gov | docs(report): round-8 Persian report, with CI recorded as success |
+| `680b437288e22f6ee870a96e8f5fb5375fa688ea` | APP | fix(ai): enforce redirect refusal on the n8n relay transport (S2) |
+| `ae2748a7586adb79c5848a549b6cf4195c1022b2` | APP | fix(infra): make the compose stack satisfy the API boot gate (OPS-1) |
+| `c6740010fb5eb43365064d47c96cf10bd9c4bbeb` | APP | fix(db): provision the pgcrypto extension for the Cloudflare hasher (D2) |
+| `c44f598a37658dc66674cba1d52bbf4184388de9` | APP | chore(db): serialize migration runs and detect applied-file changes (D1) |
+| `5f63d954c59df1e1ea8d3a2de2f46e627785c2a8` | APP | fix(web): fail closed when VELORA_API_ORIGIN is unset outside development (B7) |
+| `a3c66a6c5744f7cbc2675f392d46c2aa269dac96` | APP | feat(auth): re-validate bearer tokens against user status and session on protected routes (AUTH-REVOKE) |
+| `2b98b2f1769b740ccbd1058acd51706e92bfa380` | APP | fix(ratelimit): derive client IP right-to-left through trusted proxies (RL-IP-TRUST) |
+| `aa0267abc75420432ef13d328b6720d8d17446cc` | APP | test(auth): live-session token fixtures for AUTH-REVOKE; index user_sessions.access_token_hash (0043) |
+| `c6b87735911656c74fdcaf46dc0a77bf352ffa17` | APP | fix(ai-tools): refuse browser destinations whose DNS answers are non-public (SSRF-DNS) |
+| `c9084723fe0984a37acf7f28ec054bf5e5d79e8f` | gov | Merge remote-tracking branch 'origin/fix/api-origin-fail-closed' into integration/2026-11-18 |
+| `715d79c436c7005bb2d18855dcf56e639f0bb3d3` | gov | Merge remote-tracking branch 'origin/fix/ai-tool-ssrf-dns' into integration/2026-11-18 |
+| `57e57d9f51f13599a3412715c054ca9fc03db003` | gov | Merge remote-tracking branch 'origin/fix/relay-redirect-token' into integration/2026-11-18 |
+| `e64123f44f9e4ee05a543487de193226c94dadd7` | gov | Merge remote-tracking branch 'origin/fix/compose-boot-binding' into integration/2026-11-18 |
+| `55b9a5919dd09664bca0d291dcd855dfcd3e8044` | gov | Merge remote-tracking branch 'origin/fix/db-pgcrypto-provisioning' into integration/2026-11-18 |
+| `db7ead7228b392a0a171ffda6594d54ab2e4168a` | gov | Merge remote-tracking branch 'origin/chore/migration-lock-checksum' into integration/2026-11-18 |
+| `df5ee38e0171476c06e71cebebe16a3b7132167e` | gov | Merge remote-tracking branch 'origin/feat/auth-revocation-checks' into integration/2026-11-18 |
+| `b26721e00f0e7f095189c900aeedc4a3a1439b1c` | gov | Merge remote-tracking branch 'origin/chore/governance-hardening-2026-10-11' into integration/2026-11-18 |
+| `03164e546359db6122e8e9d1ec3d8a88de739300` | gov | Merge remote-tracking branch 'origin/chore/guard-repair-2026-10-11' into integration/2026-11-18 |
+| `3ab5cc74d2b831269444e17c1d6f2bed2c8a4750` | gov | Merge remote-tracking branch 'origin/promotion/backup-gate' into integration/2026-11-18 |
+| `a82cf864f4336e764cbd280e0150b53d21a17c7f` | gov | Merge remote-tracking branch 'origin/feature/phase-6f-frontend-parity' into integration/2026-11-18 |
+| `5872b28b3ad78c5d2ec1432134f4d072634c945c` | gov | Merge branch 'integration/2026-11-18' into main |
+| `f4fbe5a951dc6a775244858d734ad883d1d799d8` | gov | Merge pull request #27 from veloratrade/phase2/w3-i18n |
+| `5208643892b3b6be6af876f640e5caa043657996` | gov | Merge pull request #28 from veloratrade/phase2/w0-decisions |
+| `ff7126c1ec0bd32f05934f1abfdd3ea7fda1b0ec` | gov | Merge pull request #29 from veloratrade/phase2/w1-admin |
+| `1f4e253442f331e37b5cf921a17c64f9da47f5b7` | gov | state: record W6 data migration resolved — ADR-004 Asia/Tehran standby (AC-62) |
+| `3cc42028bff44be58f7a39e1d111e587af52de34` | gov | Merge pull request #35 from veloratrade/phase2/w6-changelog |
+| `5bc663035566e6aecb550eab95d456ca883c6cdf` | APP | ops(w5): record OD-1 canonical staging origin as ADR-024 (R3 verified) |
+| `44972b0144a40c5c310565b819d06498e7aea1d6` | gov | Merge pull request #36 from veloratrade/phase2/w5-ops |
+| `7b2335d38cdf2d348aeafa7f7efe484241c5a78a` | APP | test-env(devcontainer): one-click Codespaces test stack |
+| `d8f61576f175b54549eb52dba13f7cd720e6e48f` | gov | Merge pull request #37 from veloratrade/phase2/devcontainer |
+| `944b4f30419c7187cc97ec7f43ace07e8e0215ad` | gov | security(w5): triage Dependabot + CodeQL alerts; supersede stale Dependabot PRs |
+| `93109778e030ef335cef5c18895e01b2e860fb15` | gov | Merge pull request #38 from veloratrade/phase2/security-fixes |
+| `3028f7af45687ab9f8267d0a6dc54771975cac55` | gov | Merge pull request #39 from veloratrade/phase3/newsletter-backend |
+| `4c4baad1b5ea186564597db20a36a3cd420de8e2` | gov | Merge pull request #40 from veloratrade/phase2/fix-main-ci |
+| `bb414c0c46e5e925b4e7c0446f1c06685fb71678` | gov | docs(changelog): drop literal credential URL that trips secret-scan (fixes red verify on main) (#43) |
+| `731a47514ea56cc8c52d62b47633ad196196129c` | APP | security(deps): bump next 16.4.1 -> 16.4.5 (apps/web) |
+| `dfc886687fef98433722daed92f31bac8d6d29b0` | gov | Merge pull request #44 from veloratrade/phase2/security-next-bump |
+| `91f10ef049a9917777f289d637df6eb3c52cd28a` | gov | Merge pull request #45 from veloratrade/phase2/security-codeql-triage |
+| `05d68c34c31381cb727c70928356d833a0938a7d` | gov | docs(changelog): record AC-67 W7 governance subject verbatim |
+| `ff546f460a3e10a5e2956d6dbd531edd0111aabe` | gov | Merge pull request #47 from veloratrade/phase2/w7-governance |
+| `84b42654b7dd85fbf92054f925d49c855709f65b` | gov | docs(changelog): record AC-68 Dependabot remediation subject verbatim |
+| `e230429c7ed785a1eed6f8c72ddc8a76d15e6104` | gov | Merge pull request #48 from veloratrade/phase2/dependabot-critical-fix |
+| `a4c37ec1e7abfc57451beb9aecd0e050a8fbebb0` | gov | docs(changelog): record AC-69 profile-01 test subject verbatim |
+| `a2ec77ae8d74703d9c4ba5f296a7936fbbd9222e` | APP | fix(profile-01 test): resolve typecheck errors in preferences contract test |
+| `2efae86ba7bac2b80839420ecd63f25005919932` | gov | Merge pull request #50 from veloratrade/phase3/profile-01 |
+| `97024e2dbd55f6bdeced22ef5600656ba6ffc911` | APP | ci: add Bale report workflow |
+| `27827e233e54d5816171ad668d4a196de032e166` | APP | ci: auto-report CI runs to Bale |
