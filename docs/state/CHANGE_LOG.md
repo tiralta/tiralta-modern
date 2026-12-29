@@ -2367,3 +2367,16 @@ remains the no-egress path.
 - **Why:** CodeQL `js/polynomial-redos` #48 (telegramAgent URL trailing-punctuation strip), #49 (`save` command), #50 (`/stats` argument): overlapping `\s+` / `[\s\S]+` quantifiers.
 - **What changed:** `\s+([\s\S]+)` -> `\s([\s\S]*)` with trim/non-empty check (same accepted inputs); trailing punctuation stripped by a linear loop; new test `telegramAgentStrip.test.ts`.
 - **Evidence:** VERIFIED locally: typecheck, 224 telegram tests, secret-scan 0. **NOT_VERIFIED:** CodeQL closure until rescan; full `npm test` left to CI.
+
+## AC-78 — 2026-12-29 · state: log AC-77 merge commit and advance verified SHA to a0440ca
+
+- **Branch:** `auto/state-drift-ac78` (from `main` @ `a0440ca`). Autopilot run under the owner's standing instruction of 2026-12-28.
+- **Why:** `node tools/agent-context.mjs` reported DRIFTED: the squash commit of PR #66 was unlogged by SHA.
+- **What changed (docs/state only):** this entry; verified SHA `9b2f831` → `a0440ca` in `current-state.json` and `CURRENT_STATE.md`. No gap row changed.
+- **Commits logged:**
+
+| SHA | Class | Subject |
+|---|---|---|
+| `a0440ca9a15d` | APP | security(telegram): linear parsing for save/stats/url-trim (AC-77, CodeQL #48-50) (#66) |
+
+- **Evidence:** main `ci` @ `a0440ca` success (RECORDED_RUNTIME on GitHub Actions). **NOT_VERIFIED:** real-PG batteries, deployed runtime, legacy repo, CodeQL alert closure until rescan.
