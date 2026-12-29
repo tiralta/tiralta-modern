@@ -2380,3 +2380,10 @@ remains the no-egress path.
 | `a0440ca9a15d` | APP | security(telegram): linear parsing for save/stats/url-trim (AC-77, CodeQL #48-50) (#66) |
 
 - **Evidence:** main `ci` @ `a0440ca` success (RECORDED_RUNTIME on GitHub Actions). **NOT_VERIFIED:** real-PG batteries, deployed runtime, legacy repo, CodeQL alert closure until rescan.
+
+## AC-80 — 2026-12-30 · test(ai): one retry on PROVIDER_TIMEOUT in the real-tesseract OCR test
+
+- **Branch:** `auto/ocr-test-flake` (from `main`). Autopilot run under the owner's standing instruction of 2026-12-28.
+- **Why:** the OCR test failed with `PROVIDER_TIMEOUT` (8 s child bound) on loaded CI runners for PR #65 and twice for PR #68; unrelated to those changes.
+- **What changed (test only):** the test retries `ocr()` once, only on `PROVIDER_TIMEOUT`; other failures and a second timeout still fail. No production code changed.
+- **Evidence:** typecheck and the OCR test run locally. **NOT_VERIFIED:** behaviour under CI load.
