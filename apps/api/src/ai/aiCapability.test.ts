@@ -587,7 +587,13 @@ test("OCR: the real tesseract binary reads a real screenshot", { skip: TESSERACT
   assert.ok(existsSync(FIXTURE), "the fixture image must exist");
   const provider = new TesseractProvider();
   assert.equal(provider.isAvailable(), true);
-  const result = await provider.ocr(readFileSync(FIXTURE));
+  // A loaded CI runner can starve the tesseract child past its 8 s bound (PROVIDER_TIMEOUT, seen on PR #65/#68).
+  // One retry on that exact code only; any other failure or a second timeout still fails the test.
+  const image = readFileSync(FIXTURE);
+  const result = await provider.ocr(image).catch((err: unknown) => {
+    if (err instanceof AiFailure && err.code === "PROVIDER_TIMEOUT") return provider.ocr(image);
+    throw err;
+  });
   // The fixture is generated text, so these assertions are about the pipeline:
   // real bytes in, real words out, and the confidence stays at the honest low
   // value an OCR reading deserves.
