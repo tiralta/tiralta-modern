@@ -2344,3 +2344,10 @@ remains the no-egress path.
 | `9b2f831731d5` | APP | deps(web): bump transitive cross-spawn to 7.1.2 (lockfile-only) (AC-73) (#62) |
 
 - **Evidence:** main `ci` run 52390009648 @ `9b2f831` success (RECORDED_RUNTIME on GitHub Actions). **NOT_VERIFIED:** real-PG batteries, deployed runtime, legacy repo.
+
+## AC-75 — 2026-12-29 · security(telegram): menu label markup stripping without regex (CodeQL #29–#31)
+
+- **Branch:** `auto/telegram-menus-striptags` (from `main` @ `31abf5e`). Autopilot run under the owner's standing instruction of 2026-12-28.
+- **Why:** CodeQL `js/incomplete-multi-character-sanitization` on `telegramMenus.ts` (`.replace(/<[^>]+>/gu, "")`, three sites).
+- **What changed:** `stripMarkup()` linear scanner replaces the three regex calls (labels are static copy, not user input); new `telegramMenusStrip.test.ts`. No behaviour change for well-formed titles.
+- **Evidence:** typecheck + targeted telegram menu tests pass locally (RECORDED_RUNTIME). **NOT_VERIFIED:** CodeQL alert closure until the scan reruns on main.
