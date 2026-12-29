@@ -2359,3 +2359,11 @@ remains the no-egress path.
 - **Why:** CodeQL `js/redos` #19: `IANA_STRUCTURE_RE = /^[A-Za-z]+(?:[A-Za-z_+\-/]+)*$/` has nested quantifiers.
 - **What changed:** replaced with the language-equivalent `/^[A-Za-z][A-Za-z_+\-/]*$/`; added adversarial-input test in `tradingSession.test.ts`.
 - **Evidence:** see PR body. **NOT_VERIFIED:** CodeQL alert closure until the scan reruns on main.
+
+## AC-77 — 2026-12-29 · security(telegram): linear parsing for save/stats/url-trim (CodeQL #48-50 ReDoS)
+
+- **Branch:** `auto/telegram-redos-2` (from `main` @ `a908c19`). Autopilot run under the owner's standing instruction of 2026-12-28.
+- **Logged merges:** `a908c19` security(domain): linear IANA structure regex in tradingSession (AC-76) (#65).
+- **Why:** CodeQL `js/polynomial-redos` #48 (telegramAgent URL trailing-punctuation strip), #49 (`save` command), #50 (`/stats` argument): overlapping `\s+` / `[\s\S]+` quantifiers.
+- **What changed:** `\s+([\s\S]+)` -> `\s([\s\S]*)` with trim/non-empty check (same accepted inputs); trailing punctuation stripped by a linear loop; new test `telegramAgentStrip.test.ts`.
+- **Evidence:** VERIFIED locally: typecheck, 224 telegram tests, secret-scan 0. **NOT_VERIFIED:** CodeQL closure until rescan; full `npm test` left to CI.

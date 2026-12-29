@@ -1972,10 +1972,10 @@ export class TelegramBot {
       await this.safeSend(chatId, clamp(`${copy.templateListTitle}\n\n${lines.join("\n")}`));
       return "handled";
     }
-    const save = /^save\s+([A-Za-z][A-Za-z0-9_.-]{0,63})\s+([\s\S]+)$/u.exec(body);
-    if (save !== null) {
+    const save = /^save\s+([A-Za-z][A-Za-z0-9_.-]{0,63})\s([\s\S]*)$/u.exec(body);
+    if (save !== null && (save[2] as string).trim() !== "") {
       const name = save[1] as string;
-      const template = save[2] as string;
+      const template = (save[2] as string).trimStart();
       // `expectedVersion: null` means "create". An existing name is then REFUSED with the row the
       // user would have overwritten, because silently versioning over a template they did not look at
       // is how a careful edit disappears; the retry with the version they just saw is the update path.
@@ -3238,7 +3238,7 @@ function matchesCommand(text: string, command: string): boolean {
 
 /** `/stats today`, `/stats@MyVeloratradeBot week`, `/stats 2026-10-01` -> the argument, or nothing. */
 function statsWindowArg(text: string): string | undefined {
-  const m = /^\/stats\S*(?:\s+([\s\S]+))?$/.exec(text.trim());
+  const m = /^\/stats\S*(?:\s([\s\S]*))?$/.exec(text.trim());
   const arg = m?.[1]?.trim();
   return arg ? arg : undefined;
 }

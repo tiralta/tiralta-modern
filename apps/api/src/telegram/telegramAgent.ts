@@ -483,7 +483,7 @@ function extractArgs(tool: string, text: string): Record<string, string> {
     // guard then has nothing real to check. The address still goes through `assertSafeUrl` and the chart
     // host allowlist at the service; extraction only means the user does not have to repeat themselves.
     const link = /(https?:\/\/[^\s"'<>]{4,300})/iu.exec(text);
-    if (link !== null && link[1] !== undefined) args["url"] = link[1].replace(/[.,;:)]+$/u, "");
+    if (link !== null && link[1] !== undefined) args["url"] = stripTrailingPunctuation(link[1]);
   }
   const postId = /post-(\d{1,9})/u.exec(text);
   if (postId !== null && tool === "post.publish") args["postId"] = postId[0];
@@ -555,4 +555,11 @@ export function approvalRequest(tool: ToolDefinition, preview: { readonly summar
     summary: preview.summary,
     destination: preview.destination,
   };
+}
+
+/** Drops trailing `.,;:)` characters with a linear scan (a `+$` regex backtracks quadratically on long runs). */
+export function stripTrailingPunctuation(value: string): string {
+  let end = value.length;
+  while (end > 0 && ".,;:)".includes(value.charAt(end - 1))) end -= 1;
+  return value.slice(0, end);
 }
