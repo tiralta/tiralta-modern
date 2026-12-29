@@ -2351,3 +2351,11 @@ remains the no-egress path.
 - **Why:** CodeQL `js/incomplete-multi-character-sanitization` on `telegramMenus.ts` (`.replace(/<[^>]+>/gu, "")`, three sites).
 - **What changed:** `stripMarkup()` linear scanner replaces the three regex calls (labels are static copy, not user input); new `telegramMenusStrip.test.ts`. No behaviour change for well-formed titles.
 - **Evidence:** typecheck + targeted telegram menu tests pass locally (RECORDED_RUNTIME). **NOT_VERIFIED:** CodeQL alert closure until the scan reruns on main.
+
+## AC-76 — 2026-12-29 · security(domain): linear IANA structure regex in tradingSession (CodeQL #19 ReDoS)
+
+- **Branch:** `auto/tradingsession-redos` (from `main` @ `c817a6b`). Autopilot run under the owner's standing instruction of 2026-12-28.
+- **Logged merges:** `31abf5e3e956` state: log AC-72/AC-73 merge commits and advance verified SHA to 9b2f831 (AC-74) (#63); `c817a6b9aa82` security(telegram): strip menu markup with a linear scanner instead of regex (AC-75) (#64).
+- **Why:** CodeQL `js/redos` #19: `IANA_STRUCTURE_RE = /^[A-Za-z]+(?:[A-Za-z_+\-/]+)*$/` has nested quantifiers.
+- **What changed:** replaced with the language-equivalent `/^[A-Za-z][A-Za-z_+\-/]*$/`; added adversarial-input test in `tradingSession.test.ts`.
+- **Evidence:** see PR body. **NOT_VERIFIED:** CodeQL alert closure until the scan reruns on main.

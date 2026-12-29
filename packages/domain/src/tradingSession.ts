@@ -42,7 +42,7 @@ export const TRADING_SESSION_ENGINE_VERSION = 1;
 const IANA_MAX_LENGTH = 64;
 /** Fixed offsets and abbreviations are not IANA zones (legacy TimezoneResolver::isValidIana). */
 const FIXED_OFFSET_RE = /(?:GMT|UTC)?\s*[+-]\d{1,2}(?::?\d{2})?/i;
-const IANA_STRUCTURE_RE = /^[A-Za-z]+(?:[A-Za-z_+\-/]+)*$/;
+const IANA_STRUCTURE_RE = /^[A-Za-z][A-Za-z_+\-/]*$/;
 
 let ianaZoneSet: Set<string> | null = null;
 function ianaZones(): Set<string> {
