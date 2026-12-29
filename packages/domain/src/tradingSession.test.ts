@@ -167,3 +167,12 @@ test("S21 (structural): classification is independent of the runtime environment
   assert.deepEqual(a, b);
   assert.equal(a.status, "open");
 });
+
+test("isValidIanaTimezone rejects adversarial input in linear time (CodeQL #19)", () => {
+  const evil = "A" + "a/".repeat(30) + "!";
+  const t0 = Date.now();
+  assert.equal(isValidIanaTimezone(evil), false);
+  assert.equal(isValidIanaTimezone("Asia/Tehran"), true);
+  assert.equal(isValidIanaTimezone("1Asia"), false);
+  assert.ok(Date.now() - t0 < 200);
+});
