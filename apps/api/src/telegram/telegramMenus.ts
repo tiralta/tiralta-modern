@@ -41,6 +41,18 @@ const backAndHome = (copy: TelegramCopy, back: (typeof MENU_TARGETS)[number]): I
 
 // ── Screens ────────────────────────────────────────────────────────────────
 
+/** Remove `<...>` markup with a linear scan (no regex, so no sanitization-pattern/ReDoS alerts); drops an unterminated tag tail. */
+export function stripMarkup(input: string): string {
+  let out = "";
+  let depth = 0;
+  for (const ch of input) {
+    if (ch === "<") depth += 1;
+    else if (ch === ">" && depth > 0) depth -= 1;
+    else if (depth === 0) out += ch;
+  }
+  return out.trim();
+}
+
 /**
  * The main menu: the six sections the user asked for.
  *
@@ -52,14 +64,14 @@ export function mainMenu(copy: TelegramCopy, options: { readonly postsWired: boo
   // without the post service still gets the section (so the user finds out why, instead of finding a
   // hole), but it is named as the section, not as the action it cannot perform. That is the same rule
   // the old flat menu followed, kept.
-  const postsLabel = options.postsWired ? copy.btnPost : copy.navPostsTitle.replace(/<[^>]+>/gu, "").trim();
+  const postsLabel = options.postsWired ? copy.btnPost : stripMarkup(copy.navPostsTitle);
   return {
     text: `${copy.navTitle}\n\n${copy.navHome}`,
     keyboard: [
       [nav(copy.btnNewJournal, "journal"), nav(postsLabel, "posts")],
-      [nav(copy.navTplTitle.replace(/<[^>]+>/gu, "").trim(), "templates")],
+      [nav(stripMarkup(copy.navTplTitle), "templates")],
       [nav(bannerLabel(copy), "banner"), nav(aiLabel(copy), "ai")],
-      [nav(copy.btnSettings, "settings"), nav(copy.navHelpTitle.replace(/<[^>]+>/gu, "").trim(), "help")],
+      [nav(copy.btnSettings, "settings"), nav(stripMarkup(copy.navHelpTitle), "help")],
     ],
   };
 }
