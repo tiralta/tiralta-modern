@@ -2380,3 +2380,10 @@ remains the no-egress path.
 | `a0440ca9a15d` | APP | security(telegram): linear parsing for save/stats/url-trim (AC-77, CodeQL #48-50) (#66) |
 
 - **Evidence:** main `ci` @ `a0440ca` success (RECORDED_RUNTIME on GitHub Actions). **NOT_VERIFIED:** real-PG batteries, deployed runtime, legacy repo, CodeQL alert closure until rescan.
+
+## AC-79 — 2026-12-30 · web: analytics page i18n and clean UI (VM-09)
+
+- **Branch:** `auto/analytics-page-i18n` (from `main` @ `5ab5a91`). Autopilot run under the owner's standing instruction of 2026-12-28.
+- **Why:** `analytics/page.tsx` hard-coded English labels, showed endpoint strings and a raw JSON dump, and printed `winRate*100` via `toFixed` (MG-I18N-COVERAGE, MG-FRONTEND-SURFACES).
+- **What changed:** page now uses the `common`/`errors`/`performance` catalog keys (no new keys, so fa/en parity is unchanged), formats ratio/money decimal strings with `fmtPercent`/`fmtDecimal`/`fmtMoney`, localises the 503 state, shows only fields `AnalyticsSummary` returns. New `apps/web/src/i18n/analyticsSurface.test.ts` guards: no JSON dump/endpoint text/inline English, and all keys resolve in fa and en.
+- **Evidence:** typecheck, web i18n tests (58 pass), secret-scan 0 findings: VERIFIED locally. Full `npm test` result recorded in the PR. **NOT_VERIFIED:** visual screenshots (headless screenshot not taken this run), deployed runtime.
