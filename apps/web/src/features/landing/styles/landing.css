@@ -36,23 +36,23 @@ input[type="tel"],
 /* ==== velora-localization.css v2026.08.30.2 ==== */
 /* Locale infrastructure. Layout direction comes from html[dir], never a language branch. */
 /* Prevent source-language copy from flashing before the first catalog pass. Layout remains stable. */
-/* [Stage D] html.velora-locale-booting rule removed: copy is server-rendered in the final locale, no boot pass exists (Stage 1 §G: no pre-paint hacks). */
+/* [Stage D] html.tiralta-locale-booting rule removed: copy is server-rendered in the final locale, no boot pass exists (Stage 1 §G: no pre-paint hacks). */
 
 /*
  * Locale control placement: runtime mounts inline in navigation/action areas whenever
  * available. Minimal/auth/error pages use the bottom-corner dock so the header and copy
- * are never covered. A page can provide [data-velora-locale-slot] as the first-priority slot.
+ * are never covered. A page can provide [data-tiralta-locale-slot] as the first-priority slot.
  */
-.velora-locale-switcher{z-index:30;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:5px 8px;border:1px solid rgba(232,197,98,.42);border-radius:10px;background:rgba(6,10,20,.78);box-shadow:0 7px 22px rgba(0,0,0,.28);backdrop-filter:blur(16px);color:#fce38a;font:600 12px/1.2 system-ui,sans-serif;box-sizing:border-box;isolation:isolate;flex:0 0 auto}
-.velora-locale-switcher[data-placement="inline"]{position:relative;inset:auto;margin:0 4px}
-.velora-locale-switcher[data-placement="dock"]{position:fixed;inset-block-start:auto;inset-block-end:max(16px,env(safe-area-inset-bottom));inset-inline-end:max(16px,env(safe-area-inset-right));z-index:2147483000}
-.velora-locale-switcher label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.velora-locale-icon{display:block;width:15px;height:15px;flex:0 0 15px;background:center/15px 15px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fce38a' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9M12 3C9.7 5.5 8.5 8.5 8.5 12s1.2 6.5 3.5 9'/%3E%3C/svg%3E")}
-.velora-locale-switcher select{min-width:72px;max-width:112px;border:0;outline:0;background:transparent;color:inherit;font:inherit;cursor:pointer;color-scheme:dark;padding:0 1px}
-.velora-locale-switcher select:focus-visible{outline:2px solid rgba(252,227,138,.82);outline-offset:5px;border-radius:4px}
-.velora-locale-switcher option{background:#08101d;color:#fce38a}
+.tiralta-locale-switcher{z-index:30;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:5px 8px;border:1px solid rgba(232,197,98,.42);border-radius:10px;background:rgba(6,10,20,.78);box-shadow:0 7px 22px rgba(0,0,0,.28);backdrop-filter:blur(16px);color:#fce38a;font:600 12px/1.2 system-ui,sans-serif;box-sizing:border-box;isolation:isolate;flex:0 0 auto}
+.tiralta-locale-switcher[data-placement="inline"]{position:relative;inset:auto;margin:0 4px}
+.tiralta-locale-switcher[data-placement="dock"]{position:fixed;inset-block-start:auto;inset-block-end:max(16px,env(safe-area-inset-bottom));inset-inline-end:max(16px,env(safe-area-inset-right));z-index:2147483000}
+.tiralta-locale-switcher label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tiralta-locale-icon{display:block;width:15px;height:15px;flex:0 0 15px;background:center/15px 15px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fce38a' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9M12 3C9.7 5.5 8.5 8.5 8.5 12s1.2 6.5 3.5 9'/%3E%3C/svg%3E")}
+.tiralta-locale-switcher select{min-width:72px;max-width:112px;border:0;outline:0;background:transparent;color:inherit;font:inherit;cursor:pointer;color-scheme:dark;padding:0 1px}
+.tiralta-locale-switcher select:focus-visible{outline:2px solid rgba(252,227,138,.82);outline-offset:5px;border-radius:4px}
+.tiralta-locale-switcher option{background:#08101d;color:#fce38a}
 /* The landing header keeps language visible beside the menu trigger, including on mobile. */
-#header .nav>.velora-locale-switcher{align-self:center}
+#header .nav>.tiralta-locale-switcher{align-self:center}
 
 [dir=ltr] .shell{direction:ltr!important}
 [dir=rtl] .shell{direction:rtl!important}
@@ -71,31 +71,31 @@ input[type="tel"],
   [dir=ltr] .sidebar.drawer-open{right:auto!important;left:0!important}
   [dir=rtl] .sidebar{left:auto!important;right:-320px!important}
   [dir=rtl] .sidebar.drawer-open{left:auto!important;right:0!important}
-  .velora-locale-switcher{min-height:34px;padding:4px 7px}
+  .tiralta-locale-switcher{min-height:34px;padding:4px 7px}
 }
 
 /* Collapse only the crowded landing header control before the main navigation breakpoint. */
 @media(max-width:1200px){
-  #header .nav>.velora-locale-switcher{width:38px;min-width:38px;height:36px;min-height:36px;padding:0;margin-inline:5px;overflow:hidden}
-  #header .nav>.velora-locale-switcher .velora-locale-icon{width:16px;height:16px;flex-basis:16px;background-size:16px 16px}
-  #header .nav>.velora-locale-switcher select{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:none;opacity:0;cursor:pointer}
+  #header .nav>.tiralta-locale-switcher{width:38px;min-width:38px;height:36px;min-height:36px;padding:0;margin-inline:5px;overflow:hidden}
+  #header .nav>.tiralta-locale-switcher .tiralta-locale-icon{width:16px;height:16px;flex-basis:16px;background-size:16px 16px}
+  #header .nav>.tiralta-locale-switcher select{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:none;opacity:0;cursor:pointer}
 }
 
 /* On narrow headers the globe remains visible and the native select covers it as a full tap target. */
 @media(max-width:540px){
-  .velora-locale-switcher[data-placement="inline"]{width:38px;min-width:38px;height:36px;min-height:36px;padding:0;margin-inline:2px;overflow:hidden}
-  .velora-locale-switcher[data-placement="inline"] .velora-locale-icon{width:16px;height:16px;flex-basis:16px;background-size:16px 16px}
-  .velora-locale-switcher[data-placement="inline"] select{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:none;opacity:0;cursor:pointer}
-  .velora-locale-switcher[data-placement="dock"]{inset-block-end:max(10px,env(safe-area-inset-bottom));inset-inline-end:max(10px,env(safe-area-inset-right));padding:5px 7px}
+  .tiralta-locale-switcher[data-placement="inline"]{width:38px;min-width:38px;height:36px;min-height:36px;padding:0;margin-inline:2px;overflow:hidden}
+  .tiralta-locale-switcher[data-placement="inline"] .tiralta-locale-icon{width:16px;height:16px;flex-basis:16px;background-size:16px 16px}
+  .tiralta-locale-switcher[data-placement="inline"] select{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:none;opacity:0;cursor:pointer}
+  .tiralta-locale-switcher[data-placement="dock"]{inset-block-end:max(10px,env(safe-area-inset-bottom));inset-inline-end:max(10px,env(safe-area-inset-right));padding:5px 7px}
 }
 /* The language picker becomes a deliberate menu row on compact landing pages.
    It is moved there by velora-localization.js, preventing two competing icon buttons. */
 @media(max-width:1100px){
-  #header nav.links .velora-locale-switcher[data-mobile-menu-item]{display:flex;width:calc(100% - 36px);max-width:none;height:44px;min-height:44px;margin:12px 18px 6px;padding:0 13px;justify-content:flex-start;gap:10px;border-color:rgba(232,197,98,.3);border-radius:12px;background:linear-gradient(135deg,rgba(233,196,92,.12),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-  #header nav.links .velora-locale-switcher[data-mobile-menu-item] .velora-locale-icon{width:17px;height:17px;flex-basis:17px;background-size:17px}
-  #header nav.links .velora-locale-switcher[data-mobile-menu-item] select{position:static;opacity:1;width:auto;height:auto;min-width:96px;max-width:none;text-align:start;color:#fce38a;padding:0 2px}
+  #header nav.links .tiralta-locale-switcher[data-mobile-menu-item]{display:flex;width:calc(100% - 36px);max-width:none;height:44px;min-height:44px;margin:12px 18px 6px;padding:0 13px;justify-content:flex-start;gap:10px;border-color:rgba(232,197,98,.3);border-radius:12px;background:linear-gradient(135deg,rgba(233,196,92,.12),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  #header nav.links .tiralta-locale-switcher[data-mobile-menu-item] .tiralta-locale-icon{width:17px;height:17px;flex-basis:17px;background-size:17px}
+  #header nav.links .tiralta-locale-switcher[data-mobile-menu-item] select{position:static;opacity:1;width:auto;height:auto;min-width:96px;max-width:none;text-align:start;color:#fce38a;padding:0 2px}
 }
-@media(prefers-reduced-motion:reduce){.velora-locale-switcher{backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.tiralta-locale-switcher{backdrop-filter:none}}
 
 /* ==== inline <style> #1 of index.html (landing design system; @font-face moved to fonts.css) ==== */
 :root{
@@ -813,8 +813,8 @@ html.anim .reveal.in{opacity:1;transform:none}
 #how .step .num::before{content:"";display:block!important;position:absolute;inset:-5px;border:1px solid transparent;border-radius:50%;background:conic-gradient(from 205deg,transparent 0 20%,rgba(233,196,92,.12) 21% 36%,#f8dc82 45%,rgba(233,196,92,.22) 54% 74%,transparent 75% 100%) border-box!important;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:1!important;animation:none!important;transition:filter .28s ease}
 #how .step .num::after{content:"";position:absolute;top:-5px;right:10px;width:5px;height:5px;border-radius:50%;background:#ffe69a;box-shadow:0 0 9px 2px rgba(233,196,92,.62)}
 #how .step:hover .num{transform:scale(1.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 18px rgba(0,0,0,.25),0 12px 28px rgba(0,0,0,.3),0 0 20px rgba(233,196,92,.16)}
-#how .step:hover .num::before{animation:velora-node-orbit 3.8s linear infinite!important;filter:drop-shadow(0 0 4px rgba(233,196,92,.36))}
-@keyframes velora-node-orbit{to{transform:rotate(360deg)}}
+#how .step:hover .num::before{animation:tiralta-node-orbit 3.8s linear infinite!important;filter:drop-shadow(0 0 4px rgba(233,196,92,.36))}
+@keyframes tiralta-node-orbit{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#how .step:hover .num::before{animation:none!important}}
 
 /* ==== velora-ai-briefing.css ==== */
@@ -840,7 +840,7 @@ nav.links .nav-cta{position:relative;isolation:isolate;display:inline-flex!impor
 
 /* ==== velora-mobile-app-icon.css ==== */
 /* Clear, premium mobile application icon for the feature card */
-.mobile-app-icon{width:76px;height:76px;margin:0 auto 19px;display:grid;place-items:center;border:1px solid rgba(233,196,92,.32);border-radius:22px;background:linear-gradient(145deg,rgba(255,239,177,.15),rgba(233,196,92,.045));box-shadow:inset 0 1px rgba(255,255,255,.18),0 12px 27px rgba(0,0,0,.2);animation:velora-phone-float 5s ease-in-out infinite}.mobile-app-icon svg{width:48px;height:61px;overflow:visible}.feat-card:hover .mobile-app-icon{box-shadow:inset 0 1px rgba(255,255,255,.24),0 16px 30px rgba(0,0,0,.27),0 0 18px rgba(233,196,92,.13)}.mobile-app-icon .phone-frame{fill:url(#phoneMetal);stroke:#ffe69a;stroke-width:1.15}.mobile-app-icon .screen{fill:url(#phoneScreen);stroke:rgba(255,255,255,.15);stroke-width:.6}.mobile-app-icon .screen-line{fill:none;stroke:#f2d06d;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.mobile-app-icon .screen-muted{stroke:rgba(255,255,255,.18);stroke-width:2;stroke-linecap:round}.mobile-app-icon .live-dot{fill:#63dcaa;filter:drop-shadow(0 0 3px #63dcaa)}.mobile-app-icon .notch{fill:#16110a}.mobile-app-icon .home{fill:#f2d06d;opacity:.75}@keyframes velora-phone-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}@media(prefers-reduced-motion:reduce){.mobile-app-icon{animation:none}}
+.mobile-app-icon{width:76px;height:76px;margin:0 auto 19px;display:grid;place-items:center;border:1px solid rgba(233,196,92,.32);border-radius:22px;background:linear-gradient(145deg,rgba(255,239,177,.15),rgba(233,196,92,.045));box-shadow:inset 0 1px rgba(255,255,255,.18),0 12px 27px rgba(0,0,0,.2);animation:tiralta-phone-float 5s ease-in-out infinite}.mobile-app-icon svg{width:48px;height:61px;overflow:visible}.feat-card:hover .mobile-app-icon{box-shadow:inset 0 1px rgba(255,255,255,.24),0 16px 30px rgba(0,0,0,.27),0 0 18px rgba(233,196,92,.13)}.mobile-app-icon .phone-frame{fill:url(#phoneMetal);stroke:#ffe69a;stroke-width:1.15}.mobile-app-icon .screen{fill:url(#phoneScreen);stroke:rgba(255,255,255,.15);stroke-width:.6}.mobile-app-icon .screen-line{fill:none;stroke:#f2d06d;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.mobile-app-icon .screen-muted{stroke:rgba(255,255,255,.18);stroke-width:2;stroke-linecap:round}.mobile-app-icon .live-dot{fill:#63dcaa;filter:drop-shadow(0 0 3px #63dcaa)}.mobile-app-icon .notch{fill:#16110a}.mobile-app-icon .home{fill:#f2d06d;opacity:.75}@keyframes tiralta-phone-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}@media(prefers-reduced-motion:reduce){.mobile-app-icon{animation:none}}
 
 /* ==== velora-feature-icons.css ==== */
 /* Unified premium feature icons */

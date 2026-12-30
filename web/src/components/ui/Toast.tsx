@@ -23,7 +23,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={{ show }}>
       {children}
-      <div className={`velora-toast${visible ? ' show' : ''}${kind ? ` ${kind}` : ''}`} id="tiraltaToast" role="status" aria-live="polite">
+      <div className={`tiralta-toast${visible ? ' show' : ''}${kind ? ` ${kind}` : ''}`} id="tiraltaToast" role="status" aria-live="polite">
         {msg}
       </div>
     </Ctx.Provider>

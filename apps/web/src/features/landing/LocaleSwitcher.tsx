@@ -98,16 +98,16 @@ export function LocaleSwitcher({
   const isMenu = placement === "menu";
   return (
     <div
-      className="velora-locale-switcher"
+      className="tiralta-locale-switcher"
       data-placement={isMenu ? "dock" : "inline"}
       data-context="site"
       {...(isMenu ? { "data-mobile-menu-item": "" } : {})}
       title={label}
     >
-      <span className="velora-locale-icon" aria-hidden="true" />
-      <label htmlFor={`velora-locale-select-${placement}`}>{label}</label>
+      <span className="tiralta-locale-icon" aria-hidden="true" />
+      <label htmlFor={`tiralta-locale-select-${placement}`}>{label}</label>
       <select
-        id={`velora-locale-select-${placement}`}
+        id={`tiralta-locale-select-${placement}`}
         aria-label={label}
         value={value}
         onChange={(e) => void onChange(e.target.value)}

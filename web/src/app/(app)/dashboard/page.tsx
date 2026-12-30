@@ -74,7 +74,7 @@ export default function DashboardPage() {
         {tab === 'ai-insights' && <AiInsightsReadiness loading={data.loading} error={data.error} hasData={hasInsightData} />}
       </AppShell>
 
-      <div aria-live="polite" className={`velora-toast${toast.visible ? ' show' : ''}`} role="status">{toast.value}</div>
+      <div aria-live="polite" className={`tiralta-toast${toast.visible ? ' show' : ''}`} role="status">{toast.value}</div>
       <ConnectMetaTraderModal open={connectOpen} onClose={() => setConnectOpen(false)} onConnected={() => void data.loadAccounts()} />
     </div>
   );

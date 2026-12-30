@@ -15,9 +15,9 @@ function Dialog({ message, options, onDone }: { message: string; options: Option
     cancelRef.current?.focus();
   }, []);
   return (
-    <div className="velora-dialog-backdrop" onClick={(e) => e.target === e.currentTarget && onDone(false)}>
-      <div className="velora-dialog" role="dialog" aria-modal="true" aria-labelledby="tiraltaDialogTitle">
-        <div className="velora-dialog-icon">
+    <div className="tiralta-dialog-backdrop" onClick={(e) => e.target === e.currentTarget && onDone(false)}>
+      <div className="tiralta-dialog" role="dialog" aria-modal="true" aria-labelledby="tiraltaDialogTitle">
+        <div className="tiralta-dialog-icon">
           <svg viewBox="0 0 24 24">
             <path d="M12 8v5m0 4h.01" />
             <path d="M10.3 3.7 2.9 17a3 3 0 0 0 2.6 4.5h13a3 3 0 0 0 2.6-4.5L13.7 3.7a2 2 0 0 0-3.4 0Z" />
@@ -25,11 +25,11 @@ function Dialog({ message, options, onDone }: { message: string; options: Option
         </div>
         <h2 id="tiraltaDialogTitle">{options.title}</h2>
         <p>{message}</p>
-        <div className="velora-dialog-actions">
-          <button className="velora-dialog-confirm" type="button" onClick={() => onDone(true)}>
+        <div className="tiralta-dialog-actions">
+          <button className="tiralta-dialog-confirm" type="button" onClick={() => onDone(true)}>
             {options.confirm}
           </button>
-          <button className="velora-dialog-cancel" type="button" ref={cancelRef} onClick={() => onDone(false)}>
+          <button className="tiralta-dialog-cancel" type="button" ref={cancelRef} onClick={() => onDone(false)}>
             {options.cancel}
           </button>
         </div>

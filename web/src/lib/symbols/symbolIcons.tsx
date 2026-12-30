@@ -127,7 +127,7 @@ function Fallback({ symbol, size, color }: { symbol: string; size?: number; colo
   const s = clampSize(size);
   const c = /^#[0-9A-Fa-f]{6}$/.test(String(color || '')) ? String(color) : (COLORS[symbol] || '#D4AF37');
   return (
-    <span className="velora-sym" style={{
+    <span className="tiralta-sym" style={{
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: s, height: s, borderRadius: '50%', flexShrink: 0,
       background: `linear-gradient(145deg,${c}26,${c}12)`, border: `1.5px solid ${c}55`, color: c, fontWeight: 800,
       fontSize: Math.round(s * 0.34), fontFamily: 'Arial,sans-serif',
@@ -150,7 +150,7 @@ export function SymbolIcon({ symbol, size }: { symbol: string; size?: number }) 
 
   if (metalSrc) {
     return (
-      <span className="velora-sym" data-symbol={mk || b} style={{ ...baseStyle, background: '#070b14', boxShadow: '0 2px 8px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.08)' }}>
+      <span className="tiralta-sym" data-symbol={mk || b} style={{ ...baseStyle, background: '#070b14', boxShadow: '0 2px 8px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.08)' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={metalSrc} alt={mk || b} style={img} onError={hideOnError} />
       </span>
@@ -160,7 +160,7 @@ export function SymbolIcon({ symbol, size }: { symbol: string; size?: number }) 
     const iconPath = String(entry.icon).replace(/^assets\//, 'assets/');
     if (/^assets\/[A-Za-z0-9._/-]+$/.test(iconPath)) {
       return (
-        <span className="velora-sym" data-symbol={b} style={{ ...baseStyle, background: 'linear-gradient(145deg,#141E33,#0C1424)', boxShadow: '0 2px 8px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.07)' }}>
+        <span className="tiralta-sym" data-symbol={b} style={{ ...baseStyle, background: 'linear-gradient(145deg,#141E33,#0C1424)', boxShadow: '0 2px 8px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.07)' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={'/' + iconPath} alt={b} loading="lazy" style={img} onError={hideOnError} />
         </span>
@@ -171,7 +171,7 @@ export function SymbolIcon({ symbol, size }: { symbol: string; size?: number }) 
   const parts = pairParts(symbol);
   if (parts && CCY_FLAG[parts[0]] && CCY_FLAG[parts[1]]) {
     return (
-      <span className="velora-sym velora-pair" data-symbol={f} style={{ ...baseStyle, position: 'relative', background: '#0b1220', boxShadow: '0 2px 8px rgba(0,0,0,.35), inset 0 0 0 1px rgba(252,227,138,.22)' }}>
+      <span className="tiralta-sym tiralta-pair" data-symbol={f} style={{ ...baseStyle, position: 'relative', background: '#0b1220', boxShadow: '0 2px 8px rgba(0,0,0,.35), inset 0 0 0 1px rgba(252,227,138,.22)' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img alt="" src={'/assets/symbols/forex/' + encodeURIComponent(f) + '.png'} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} onError={hideOnError} />
       </span>

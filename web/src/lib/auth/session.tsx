@@ -2,7 +2,7 @@
 /*
  * Session context — React adapter over the ported `velora-data` client.
  * Mirrors legacy behaviour: `ready()` on mount (silent refresh via HttpOnly
- * cookie), `velora:session` event fan-out, `pageshow` bfcache revalidation.
+ * cookie), `tiralta:session` event fan-out, `pageshow` bfcache revalidation.
  */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import * as api from '@/lib/api/client';
@@ -31,12 +31,12 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       setAuthenticated(!!d?.authenticated);
       setUserState(d?.user ?? null);
     };
-    window.addEventListener('velora:session', onSession);
+    window.addEventListener('tiralta:session', onSession);
     api
       .ready()
       .catch(() => null)
       .finally(() => setStatus('ready'));
-    return () => window.removeEventListener('velora:session', onSession);
+    return () => window.removeEventListener('tiralta:session', onSession);
   }, []);
 
   // Legacy R3: persist manual locale choice server-side when signed in.

@@ -86,7 +86,7 @@ function purgeLegacyAuthStorage(): void {
 function emitSession(): void {
   try {
     window.dispatchEvent(
-      new CustomEvent('velora:session', { detail: { authenticated: !!accessToken, user: currentUser } }),
+      new CustomEvent('tiralta:session', { detail: { authenticated: !!accessToken, user: currentUser } }),
     );
   } catch {
     /* ignore */
@@ -97,7 +97,7 @@ function emitUserLocale(user: SessionUser | null): void {
   try {
     const locale = user && user.locale ? String(user.locale) : '';
     if (locale && /^[a-z]{2}(-[A-Za-z]{2})?$/.test(locale)) {
-      window.dispatchEvent(new CustomEvent('velora:user-locale', { detail: { locale: locale.toLowerCase() } }));
+      window.dispatchEvent(new CustomEvent('tiralta:user-locale', { detail: { locale: locale.toLowerCase() } }));
     }
   } catch {
     /* ignore */

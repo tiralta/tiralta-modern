@@ -2445,3 +2445,8 @@ remains the no-egress path.
 - Renamed 49 catalog keys (en/fa, apps/web + legacy web/) and all references; hash suffix kept, values unchanged.
 - Guard test `apps/web/src/i18n/noLegacyBrandKeys.test.ts` (no legacy token in keys; en/fa key parity).
 - Evidence: typecheck, secret-scan 0, full `npm test` 1909 + 99 pass. Plan: /workspace/work/tiralta-rename-plan.md.
+
+## AC-88 — 2026-12-31 · rename: CSS classes/vars/data-attrs/window events velora → tiralta (category 2a)
+- apps/web + legacy web/: `--velora-*` vars, `.velora-*` classes, `data-velora-*` attrs, `velora:session|user-locale|locale-change` window events, `dataset.veloraSounds` → tiralta. Both CSS and TSX sides renamed together; no behavior change.
+- Untouched (other categories): headers, cookies, localStorage keys, env, domains, legacy asset filenames in comments, `velora-logo.svg`.
+- Guard test `apps/web/src/i18n/noLegacyCssNames.test.ts`. Evidence: typecheck, web/ tsc, secret-scan, full `npm test`.
