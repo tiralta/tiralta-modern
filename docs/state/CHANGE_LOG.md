@@ -2409,3 +2409,9 @@ remains the no-egress path.
 | `fcbb49e9e818` | APP | web(analytics): localised, formatted summary; remove raw JSON and endpoint text (AC-79, VM-09) (#70) |
 
 - **Evidence:** main `ci` @ `fcbb49e` success (RECORDED_RUNTIME on GitHub Actions). **NOT_VERIFIED:** real-PG batteries, deployed runtime, legacy repo.
+
+## AC-82 — 2026-12-30 · web(wallet): exact decimal sum for account totals (ADR-001)
+
+- **Change:** wallet page totals were `Number()` float sums; now `sumDecimal` (BigInt-scaled, `apps/web/src/lib/decimalSum.ts`) with unit tests.
+- **Migration impact:** none (UI-only, no schema/API change).
+- **Evidence:** VERIFIED locally: `npm run typecheck`, decimalSum tests 2/2. NOT_VERIFIED: full `npm test` (left to CI).
