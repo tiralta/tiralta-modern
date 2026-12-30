@@ -2434,3 +2434,8 @@ remains the no-egress path.
 - **Also:** `telegramPostPort.ts` checklist loop gets an explicit entry type; `apps/api-cf` (now in CI) inferred `unknown` there (TS18046).
 - **Migration impact:** none (workflow only).
 - **Evidence:** VERIFIED locally: `npm run typecheck` (6 projects). Remaining CI result: see PR.
+
+## AC-87 — 2026-12-31 · rename: i18n catalog keys velora → tiralta (category 1)
+- Renamed 49 catalog keys (en/fa, apps/web + legacy web/) and all references; hash suffix kept, values unchanged.
+- Guard test `apps/web/src/i18n/noLegacyBrandKeys.test.ts` (no legacy token in keys; en/fa key parity).
+- Evidence: typecheck, secret-scan 0, full `npm test` 1909 + 99 pass. Plan: /workspace/work/tiralta-rename-plan.md.

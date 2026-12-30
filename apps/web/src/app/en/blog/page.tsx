@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const t = createTranslator("en", ["common", "blog"]);
   return {
-    title: t("pages.blog.velora.blog.trading.journal.and.risk.management.68b13dc3", null, "TIRALTA Blog | Trading Journal & Risk Management"),
+    title: t("pages.blog.tiralta.blog.trading.journal.and.risk.management.68b13dc3", null, "TIRALTA Blog | Trading Journal & Risk Management"),
     alternates: {
       canonical: "https://veloratrade.ir/en/blog/",
       languages: { fa: "https://veloratrade.ir/blog/", en: "https://veloratrade.ir/en/blog/", "x-default": "https://veloratrade.ir/en/blog/" },
@@ -40,7 +40,7 @@ export default function BlogIndexPage() {
         ))}
       </div>
       <footer className="legal-footer">
-        <p className="muted-xs">{t("common.2026.velora.all.rights.reserved.5d192dfd", null, "© 2026 TIRALTA")}</p>
+        <p className="muted-xs">{t("common.2026.tiralta.all.rights.reserved.5d192dfd", null, "© 2026 TIRALTA")}</p>
       </footer>
     </main>
   );

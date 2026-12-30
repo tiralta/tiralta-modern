@@ -146,7 +146,7 @@ export default function RegisterPage() {
           {/* form view */}
           <div id="formView" style={sentEmail ? { display: 'none' } : undefined}>
             <h1 className="auth-title"><span>{t('common.create.account.b71cd668', null, 'ساخت حساب')}</span> <span className="grad">{t('pages.register.new.123689fe', null, 'جدید')}</span></h1>
-            <p className="auth-sub">{t('pages.register.welcome.to.velora.your.professional.journey.starts.b6f07ff0', null, 'به TIRALTA خوش آمدید — سفر حرفه‌ای شما از اینجا شروع می‌شود')}</p>
+            <p className="auth-sub">{t('pages.register.welcome.to.tiralta.your.professional.journey.starts.b6f07ff0', null, 'به TIRALTA خوش آمدید — سفر حرفه‌ای شما از اینجا شروع می‌شود')}</p>
             <form id="regForm" noValidate onSubmit={onSubmit}>
               <InlineNotice visible={error.visible}>{error.value}</InlineNotice>
               <div className="field">
@@ -183,7 +183,7 @@ export default function RegisterPage() {
             <div className="auth-switch">
               <span>{t('pages.register.already.have.an.account.25c3e5ca', null, 'قبلاً حساب دارید؟')}</span> <a href="/login">{t('common.login.to.account.8181f948', null, 'ورود به حساب')}</a>
             </div>
-            <div className="foot-note">{t('pages.register.by.signing.up.you.accept.velora.terms.06d9b8c4', null, 'با ثبت‌نام، قوانین و حریم خصوصی TIRALTA را می‌پذیرید.')}</div>
+            <div className="foot-note">{t('pages.register.by.signing.up.you.accept.tiralta.terms.06d9b8c4', null, 'با ثبت‌نام، قوانین و حریم خصوصی TIRALTA را می‌پذیرید.')}</div>
           </div>
 
           {/* success panel */}

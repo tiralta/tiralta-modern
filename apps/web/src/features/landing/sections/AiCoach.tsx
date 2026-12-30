@@ -21,7 +21,7 @@ export function AiCoach({ l }: { l: LandingI18n }) {
               <span className="gold">{t("common.understands.your.trades.84daeabc")}</span>
             </h2>
             {" "}
-            <p className="sec-sub">{t("common.velora.ai.is.trained.on.your.live.2cb5880e")}</p>
+            <p className="sec-sub">{t("common.tiralta.ai.is.trained.on.your.live.2cb5880e")}</p>
             {" "}
           </div>
           {" "}
@@ -47,7 +47,7 @@ export function AiCoach({ l }: { l: LandingI18n }) {
                   <div>
                     {" "}
                     <b>
-                      <span>{t("common.velora.ai.b52f5388")}</span>
+                      <span>{t("common.tiralta.ai.b52f5388")}</span>
                       {" "}
                       <span className="ai-beta">
                         {"BETA"}

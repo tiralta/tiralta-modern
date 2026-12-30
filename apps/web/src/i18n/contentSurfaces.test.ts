@@ -197,7 +197,7 @@ test("AC-32 lifted common keys: the 106 root-catalog lifts are byte-identical", 
   });
   if (!legacyRoot) return; // legacy not checked out — NOT_VERIFIED
   const liftedAnchors: readonly [string, Locale][] = [
-    ["common.2026.velora.all.rights.reserved.5d192dfd", "fa"],
+    ["common.2026.tiralta.all.rights.reserved.5d192dfd", "fa"],
     ["common.8.min.read.81675063", "en"],
     ["common.a.trading.journal.is.not.just.a.d4d9db5d", "fa"],
     ["common.back.to.home.cc9795cf", "en"],

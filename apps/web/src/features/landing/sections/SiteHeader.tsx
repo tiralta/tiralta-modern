@@ -28,7 +28,7 @@ export function SiteHeader({ l }: { l: LandingI18n }) {
             </span>
             {" "}
             <span className="logo-txt">
-              <b>{t("common.velora.2e043621")}</b>
+              <b>{t("common.tiralta.2e043621")}</b>
               <i>
                 {"TRADING OS"}
               </i>

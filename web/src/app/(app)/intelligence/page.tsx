@@ -14,7 +14,7 @@ export default function IntelligencePage() {
       <AppShell topRight={<NewTradeLink />}>
         <header className="topbar" style={{ marginBottom: 18 }}>
           <div>
-            <div className="h1"><span>{t('common.ai.834c1d93', null, 'هوش مصنوعی')}</span> <span className="grad">{t('common.velora.ai.9017596d', null, 'TIRALTA AI')}</span> ✦</div>
+            <div className="h1"><span>{t('common.ai.834c1d93', null, 'هوش مصنوعی')}</span> <span className="grad">{t('common.tiralta.ai.9017596d', null, 'TIRALTA AI')}</span> ✦</div>
             <div className="sub">{t('pages.intelligence.automatic.trade.and.emotional.behaviour.analysis.with.a328e039', null, 'تحلیل خودکار معاملات، رفتار احساسی و پرسش از ژورنال ترید')}</div>
           </div>
         </header>

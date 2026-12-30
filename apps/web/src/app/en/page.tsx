@@ -8,8 +8,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const l = createLandingI18n("en");
   const t = l.raw;
   return {
-    title: t("common.velora.ai.trading.journal.for.forex.crypto.4da0de5c"),
-    description: t("pages.landing.velora.is.an.ai.powered.trading.journal.98d2d555"),
+    title: t("common.tiralta.ai.trading.journal.for.forex.crypto.4da0de5c"),
+    description: t("pages.landing.tiralta.is.an.ai.powered.trading.journal.98d2d555"),
     alternates: {
       canonical: "https://veloratrade.ir/en/",
       languages: {
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     openGraph: {
-      title: t("pages.landing.velora.ai.trading.journal.for.forex.crypto.583d55b4"),
+      title: t("pages.landing.tiralta.ai.trading.journal.for.forex.crypto.583d55b4"),
       description: t("pages.landing.record.and.analyze.trades.manage.risk.review.d135a331"),
       url: "https://veloratrade.ir/en/",
       type: "website",
@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary",
-      title: t("pages.landing.velora.ai.trading.journal.fa5b8df9"),
+      title: t("pages.landing.tiralta.ai.trading.journal.fa5b8df9"),
       description: t("pages.landing.ai.powered.trading.journal.for.recording.analyzing.ec688e05"),
     },
     other: {

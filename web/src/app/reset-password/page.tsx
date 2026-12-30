@@ -84,7 +84,7 @@ export default function ResetPasswordPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
-              <div className="hint">{t('pages.reset_password.example.velora2026.f94f471c', null, 'مثال: TIRALTA2026')}</div>
+              <div className="hint">{t('pages.reset_password.example.tiralta2026.f94f471c', null, 'مثال: TIRALTA2026')}</div>
             </div>
             <div className="field">
               <label htmlFor="confirm">{t('pages.reset_password.repeat.new.password.d313e98a', null, 'تکرار رمز جدید')}</label>

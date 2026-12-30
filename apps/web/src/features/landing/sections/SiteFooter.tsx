@@ -30,7 +30,7 @@ export function SiteFooter({ l }: { l: LandingI18n }) {
               </span>
               {" "}
               <span className="logo-txt">
-                <b>{t("common.velora.2e043621")}</b>
+                <b>{t("common.tiralta.2e043621")}</b>
                 <i>
                   {"TRADING OS"}
                 </i>
@@ -159,7 +159,7 @@ export function SiteFooter({ l }: { l: LandingI18n }) {
         {" "}
         <div className="foot-bottom">
           {" "}
-          <span>{t("common.2026.velora.all.rights.reserved.6cdbc91f")}</span>
+          <span>{t("common.2026.tiralta.all.rights.reserved.6cdbc91f")}</span>
           {" "}
           <span className="footer-world">
             <svg className="footer-globe" aria-hidden="true" viewBox="0 0 24 24">
@@ -183,7 +183,7 @@ export function SiteFooter({ l }: { l: LandingI18n }) {
           <span className="gold">{t("common.except.the.buy.button.935400fb")}</span>
         </div>
         {" "}
-        <p className="foot-legal">{t("common.velora.is.a.trade.journaling.performance.analytics.64749ca5")}</p>
+        <p className="foot-legal">{t("common.tiralta.is.a.trade.journaling.performance.analytics.64749ca5")}</p>
         {" "}
       </footer>
       <button className="to-top" aria-label={ta("pages.landing.back.to.top.8ad0dd71")} id="toTop">
