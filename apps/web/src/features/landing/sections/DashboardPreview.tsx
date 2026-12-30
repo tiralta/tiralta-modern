@@ -35,7 +35,7 @@ export function DashboardPreview({ l }: { l: LandingI18n }) {
                 <i />
               </div>
               {" "}
-              <span className="db-url">{t("common.app.velora.io.dashboard.1cded260")}</span>
+              <span className="db-url">{t("common.app.tiralta.io.dashboard.1cded260")}</span>
               {" "}
               <span className="db-live">
                 <span className="pulse-dot" />
@@ -59,7 +59,7 @@ export function DashboardPreview({ l }: { l: LandingI18n }) {
                     <path d="M32 6.5L33.3 9.7L36.5 11L33.3 12.3L32 15.5L30.7 12.3L27.5 11L30.7 9.7Z" fill="#f7e3a1" />
                   </svg>
                   {" "}
-                  <span>{t("common.velora.2e043621")}</span>
+                  <span>{t("common.tiralta.2e043621")}</span>
                   {" "}
                 </div>
                 {" "}

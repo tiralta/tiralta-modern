@@ -81,7 +81,7 @@ export function ResetPassword({ locale }: { locale: Locale }) {
             <InlineNotice visible={notice.visible}>{notice.value}</InlineNotice>
             <div className="field">
               <label htmlFor="password">{t("pages.reset_password.set.new.password.ad123390", null, "Set New Password")}</label>
-              <PasswordField ref={passRef} id="password" required placeholder={t("pages.reset_password.example.velora2026.f94f471c", null, "Example: TIRALTA2026")} toggleLabel={t("common.show.password.9daec630", null, "Show password")} icon={<RegEyeIcon />}>
+              <PasswordField ref={passRef} id="password" required placeholder={t("pages.reset_password.example.tiralta2026.f94f471c", null, "Example: TIRALTA2026")} toggleLabel={t("common.show.password.9daec630", null, "Show password")} icon={<RegEyeIcon />}>
                 <span className="icon"><RegLockIcon /></span>
               </PasswordField>
             </div>

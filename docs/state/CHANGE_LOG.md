@@ -2440,3 +2440,8 @@ remains the no-egress path.
 - **Change:** README migration range now `0001…0045`, ADR range `001…014, 016…024`, mentions the `*-cf` Cloudflare hosts, and the web dev command is `npm run dev --workspace apps/web` (root has no `dev` script).
 - **Migration impact:** none (doc only).
 - **Evidence:** VERIFIED: latest migration 0045, latest ADR 024, root scripts checked in package.json. NOT_VERIFIED: full test battery (doc-only; CI will run).
+
+## AC-87 — 2026-12-31 · rename: i18n catalog keys velora → tiralta (category 1)
+- Renamed 49 catalog keys (en/fa, apps/web + legacy web/) and all references; hash suffix kept, values unchanged.
+- Guard test `apps/web/src/i18n/noLegacyBrandKeys.test.ts` (no legacy token in keys; en/fa key parity).
+- Evidence: typecheck, secret-scan 0, full `npm test` 1909 + 99 pass. Plan: /workspace/work/tiralta-rename-plan.md.

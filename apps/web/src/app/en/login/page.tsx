@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const t = createTranslator("en", ["common", "errors", "auth"]);
   return {
-    title: t("pages.login.login.velora.smart.trading.journal.01cdfd4d", null, "Login | TIRALTA"),
+    title: t("pages.login.login.tiralta.smart.trading.journal.01cdfd4d", null, "Login | TIRALTA"),
     description: t("pages.login.login.to.access.your.trading.dashboard.32a261f6", null, "Login to access your trading dashboard"),
     alternates: {
       canonical: "https://veloratrade.ir/en/login",

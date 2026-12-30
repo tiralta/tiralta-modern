@@ -33,7 +33,7 @@ export function Pricing({ l }: { l: LandingI18n }) {
               {" "}
               <h3>{t("common.free.3d88da0e")}</h3>
               {" "}
-              <p className="desc">{t("common.to.get.started.and.explore.velora.c48f9738")}</p>
+              <p className="desc">{t("common.to.get.started.and.explore.tiralta.c48f9738")}</p>
               {" "}
               <div className="price">
                 <b data-format="currency">{f("currency", "0", {"maximumFractionDigits":0}, "USD")}</b>

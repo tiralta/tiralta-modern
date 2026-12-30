@@ -86,7 +86,7 @@ export default function LoginPage() {
                 : t('common.login.to.account.8181f948', null, 'ورود به حساب')}
             </button>
           </form>
-          <div className="divider">{t('pages.login.login.with.velora.account.ef95b9e8', null, 'ورود با حساب TIRALTA')}</div>
+          <div className="divider">{t('pages.login.login.with.tiralta.account.ef95b9e8', null, 'ورود با حساب TIRALTA')}</div>
           <div className="auth-switch">
             <span>{t('pages.login.don.bab36e7c', null, 'حساب ندارید؟')}</span> <a href="/register">{t('common.create.account.b71cd668', null, 'ساخت حساب')}</a>
           </div>

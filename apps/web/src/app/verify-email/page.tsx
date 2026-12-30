@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const t = createTranslator("fa", ["common", "errors", "auth"]);
   return {
-    title: t("pages.verify_email.email.verification.velora.c0ee3088", null, "تأیید ایمیل | TIRALTA"),
+    title: t("pages.verify_email.email.verification.tiralta.c0ee3088", null, "تأیید ایمیل | TIRALTA"),
     alternates: { canonical: "https://veloratrade.ir/verify-email", languages: { fa: "https://veloratrade.ir/verify-email", en: "https://veloratrade.ir/en/verify-email" } },
   };
 }

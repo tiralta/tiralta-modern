@@ -18,7 +18,7 @@ export function Compare({ l }: { l: LandingI18n }) {
             <h2 className="sec-title">
               <span>{t("common.why.c888796d")}</span>
               {" "}
-              <span className="gold">{t("common.velora.2e043621")}</span>
+              <span className="gold">{t("common.tiralta.2e043621")}</span>
               {"?"}
             </h2>
             {" "}
@@ -32,7 +32,7 @@ export function Compare({ l }: { l: LandingI18n }) {
               <thead>
                 <tr>
                   <th>{t("common.feature.67428317")}</th>
-                  <th className="hot-col">{t("common.velora.2e043621")}</th>
+                  <th className="hot-col">{t("common.tiralta.2e043621")}</th>
                   <th>{t("common.manual.journal.excel.de8c8ed5")}</th>
                   <th>{t("common.traditional.journals.db23ecd4")}</th>
                 </tr>

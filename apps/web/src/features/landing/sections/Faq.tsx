@@ -35,7 +35,7 @@ export function Faq({ l }: { l: LandingI18n }) {
                 </span>
               </summary>
               {" "}
-              <p className="a">{t("common.metatrader.4.5.via.metaapi.and.velora.3bb2a5ac")}</p>
+              <p className="a">{t("common.metatrader.4.5.via.metaapi.and.tiralta.3bb2a5ac")}</p>
               {" "}
             </details>
             {" "}
