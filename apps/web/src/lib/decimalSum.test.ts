@@ -11,3 +11,9 @@ test("handles negatives, nulls, numbers and junk", () => {
   assert.equal(sumDecimal([null, undefined, "x", 1.5]), "1.50");
   assert.equal(sumDecimal([]), "0.00");
 });
+
+import { compareDecimalDesc } from "./decimalSum.js";
+test("compareDecimalDesc orders exactly", () => {
+  const xs = ["1000000000000000.10", "1000000000000000.20", "-3", "0"];
+  assert.deepEqual([...xs].sort(compareDecimalDesc), ["1000000000000000.20", "1000000000000000.10", "0", "-3"]);
+});

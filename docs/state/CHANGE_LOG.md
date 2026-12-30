@@ -2415,3 +2415,9 @@ remains the no-egress path.
 - **Change:** wallet page totals were `Number()` float sums; now `sumDecimal` (BigInt-scaled, `apps/web/src/lib/decimalSum.ts`) with unit tests.
 - **Migration impact:** none (UI-only, no schema/API change).
 - **Evidence:** VERIFIED locally: `npm run typecheck`, decimalSum tests 2/2. NOT_VERIFIED: full `npm test` (left to CI).
+
+## AC-83 — 2026-12-30 · web(dashboard): exact decimal ordering of PnL lists (ADR-001)
+
+- **Change:** dashboard strategy/symbol PnL sorts used `Number()` subtraction; now `compareDecimalDesc` (BigInt-scaled) with unit test.
+- **Migration impact:** none (UI-only).
+- **Evidence:** see PR (typecheck, decimalSum tests, secret-scan). NOT_VERIFIED: deployed runtime.
