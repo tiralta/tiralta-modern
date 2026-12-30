@@ -148,7 +148,7 @@ export default function IntelligencePage() {
     <div>
       <div className="page-head">
         <div>
-          <h1 className="page-title">{t("common.velora.ai.9017596d", null, "TIRALTA AI")}</h1>
+          <h1 className="page-title">{t("common.tiralta.ai.9017596d", null, "TIRALTA AI")}</h1>
           <p className="page-sub">{t("pages.intelligence.automatic.trade.and.emotional.behaviour.analysis.with.a328e039", null, "Automatic trade and emotional-behaviour analysis")}</p>
         </div>
         <span className={`badge ${status?.providerConfigured ? "badge-connected" : "badge-disconnected"}`}>

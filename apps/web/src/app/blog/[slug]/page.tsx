@@ -46,7 +46,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         ))}
       </article>
       <footer className="legal-footer">
-        <p className="muted-xs">{t("common.2026.velora.all.rights.reserved.5d192dfd", null, "© 2026 TIRALTA")}</p>
+        <p className="muted-xs">{t("common.2026.tiralta.all.rights.reserved.5d192dfd", null, "© 2026 TIRALTA")}</p>
       </footer>
     </main>
   );

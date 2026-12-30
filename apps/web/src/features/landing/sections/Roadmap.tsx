@@ -21,7 +21,7 @@ export function Roadmap({ l }: { l: LandingI18n }) {
               <span className="gold">{t("common.trading.operating.system.779f9e7a")}</span>
             </h2>
             {" "}
-            <p className="sec-sub">{t("common.velora.is.built.phase.by.phase.with.a60ab588")}</p>
+            <p className="sec-sub">{t("common.tiralta.is.built.phase.by.phase.with.a60ab588")}</p>
             {" "}
           </div>
           {" "}

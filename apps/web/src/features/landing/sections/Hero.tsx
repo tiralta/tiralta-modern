@@ -86,7 +86,7 @@ export function Hero({ l }: { l: LandingI18n }) {
                     <i />
                   </div>
                   {" "}
-                  <span className="db-url">{t("common.app.velora.io.dashboard.1cded260")}</span>
+                  <span className="db-url">{t("common.app.tiralta.io.dashboard.1cded260")}</span>
                   {" "}
                   <span className="db-live">
                     <span className="pulse-dot" />

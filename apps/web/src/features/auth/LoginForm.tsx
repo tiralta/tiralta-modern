@@ -215,7 +215,7 @@ export function LoginForm({ locale }: { locale: Locale }) {
               )}
             </button>
           </form>
-          <div className="divider">{t("pages.login.login.with.velora.account.ef95b9e8", null, "ورود با حساب TIRALTA")}</div>
+          <div className="divider">{t("pages.login.login.with.tiralta.account.ef95b9e8", null, "ورود با حساب TIRALTA")}</div>
           <div className="auth-switch">
             <span>{t("pages.login.don.bab36e7c", null, "حساب ندارید؟")}</span> <a href={registerUrl}>{t("common.create.account.b71cd668", null, "ساخت حساب")}</a>
           </div>

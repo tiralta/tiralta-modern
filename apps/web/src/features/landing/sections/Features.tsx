@@ -120,7 +120,7 @@ export function Features({ l }: { l: LandingI18n }) {
               {" "}
               <h3>{t("common.native.mt4.mt5.ea.4d834f94")}</h3>
               {" "}
-              <p>{t("common.direct.encrypted.sync.with.velora.dedicated.expert.9ccfa0db")}</p>
+              <p>{t("common.direct.encrypted.sync.with.tiralta.dedicated.expert.9ccfa0db")}</p>
               {" "}
             </div>
             {" "}
