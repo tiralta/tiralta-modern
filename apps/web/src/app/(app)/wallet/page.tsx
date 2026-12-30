@@ -11,6 +11,7 @@
  */
 import React, { useEffect, useState } from "react";
 import { createTranslator } from "../../../i18n/catalog";
+import { sumDecimal } from "../../../lib/decimalSum";
 import { listAccounts, getSubscriptionMe } from "../../../lib/api/resources";
 import type { AccountRecord, SubscriptionView } from "../../../lib/api/resources";
 import type { Locale } from "../../../contracts/locale";
@@ -54,8 +55,8 @@ export default function WalletPage() {
     };
   }, []);
 
-  const totalBalance = (accounts ?? []).reduce((sum, a) => sum + Number(a.balance ?? 0), 0);
-  const totalEquity = (accounts ?? []).reduce((sum, a) => sum + Number(a.equity ?? 0), 0);
+  const totalBalance = sumDecimal((accounts ?? []).map((a) => a.balance));
+  const totalEquity = sumDecimal((accounts ?? []).map((a) => a.equity));
   const activeCount = (accounts ?? []).filter((a) => a.status === "connected").length;
 
   return (
@@ -81,11 +82,11 @@ export default function WalletPage() {
           <div className="grid-3 mt-16">
             <div className="card">
               <small className="muted-xs">{t("pages.wallet.total.account.balance.9cc8b58f", null, "Total account balance")}</small>
-              <b className="stat-value text-gold">{totalBalance.toFixed(2)}</b>
+              <b className="stat-value text-gold">{totalBalance}</b>
             </div>
             <div className="card">
               <small className="muted-xs">{t("pages.wallet.live.equity.d468d9ec", null, "Live equity")}</small>
-              <b className="stat-value">{totalEquity.toFixed(2)}</b>
+              <b className="stat-value">{totalEquity}</b>
             </div>
             <div className="card">
               <small className="muted-xs">{t("pages.wallet.connected.accounts.b3737245", null, "Connected accounts")}</small>
