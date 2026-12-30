@@ -1,4 +1,4 @@
-# VELORA — MASTER ROADMAP (Authoritative)
+# TIRALTA — MASTER ROADMAP (Authoritative)
 
 > **⚠ RECONCILIATION NOTICE (2026-09-26, ADR-017).** This roadmap remains the
 > architecture authority, but it predates the 2026-09-25 two-repository
@@ -14,8 +14,8 @@
 > owner-reviewed reconciliation. For the present, trust
 > `docs/state/CURRENT_STATE.md` — validated by `node tools/agent-context.mjs`.
 
-**Authority:** This document is the single authoritative roadmap for `veloratrade/velora-modern`.  
-It reconciles the Legacy product roadmap (`veloratrade/veloratrade` → `docs/pdf/Roadmap.pdf` @ `edede31`, 17 pages, `Velora_Master_Roadmap_v0.1_v3.0`) with the actual Modern architecture on `main` @ `80f0ade` and the landing implementation on `feat/web-landing-parity` (2026-09-23).
+**Authority:** This document is the single authoritative roadmap for `tiralta/tiralta-modern`.  
+It reconciles the Legacy product roadmap (`tiralta/tiralta-site` → `docs/pdf/Roadmap.pdf` @ `edede31`, 17 pages, `Velora_Master_Roadmap_v0.1_v3.0`) with the actual Modern architecture on `main` @ `80f0ade` and the landing implementation on `feat/web-landing-parity` (2026-09-23).
 
 **Supersedes:** All prior roadmap fragments (`docs/migration/ROADMAP.md` on `feature/phase-6f-frontend-parity`, `docs/roadmap-schema-design-0015-0022.md` *as a phase-5 design record*, and the Legacy PDF's MySQL/cPanel target). The PDF remains the **product capability** reference; it is **not** the Modern DB/hosting authority.
 
@@ -60,7 +60,7 @@ Each row: Legacy behavior → Modern implementation → API/contract → DB dep 
 
 | ID | Capability | Modern | Status |
 |---|---|---|---|
-| I18N-01 | Bilingual fa (RTL) / en (LTR), ASCII digits Latin everywhere, brand terms VELORA/MetaApi/MT4/MT5 never translated | **Canonical:** `packages/contracts/src/locale.ts` + `apps/web/src/contracts/locale.ts` (frozen copy) + `apps/web/src/i18n/*` + `apps/web/messages/{fa,en}/{common,errors,landing,landing-interactive}.json` (byte copies @edede31, plus 50 interactive keys moved from hard-coded JS). Proxy owns URL/headers; no `next-intl`; no pre-paint inline hack. `html lang="fa-IR-u-nu-latn"` / `"en"` matches Legacy `lockDocumentLocale`. Digit isolation via `LatinText.tsx` (server) + CSS `.v-latn-num` (no DOM observer). | **COMPLETED** (landing) |
+| I18N-01 | Bilingual fa (RTL) / en (LTR), ASCII digits Latin everywhere, brand terms TIRALTA/MetaApi/MT4/MT5 never translated | **Canonical:** `packages/contracts/src/locale.ts` + `apps/web/src/contracts/locale.ts` (frozen copy) + `apps/web/src/i18n/*` + `apps/web/messages/{fa,en}/{common,errors,landing,landing-interactive}.json` (byte copies @edede31, plus 50 interactive keys moved from hard-coded JS). Proxy owns URL/headers; no `next-intl`; no pre-paint inline hack. `html lang="fa-IR-u-nu-latn"` / `"en"` matches Legacy `lockDocumentLocale`. Digit isolation via `LatinText.tsx` (server) + CSS `.v-latn-num` (no DOM observer). | **COMPLETED** (landing) |
 
 ### Public Landing
 

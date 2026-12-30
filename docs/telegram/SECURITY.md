@@ -12,12 +12,12 @@ repository's vocabulary (`STATIC` / `RECORDED_RUNTIME` / `NOT_VERIFIED`).
 | Rule | Why | Checked by |
 |---|---|---|
 | No route accepts a user id, account id or Telegram id from the client | a client-supplied id is an authorisation decision made by the attacker | `apps/api/src/telegram/telegramRoutes.test.ts` (`STATIC`+`RECORDED_RUNTIME`) |
-| The only way a Telegram identity becomes a Velora user is the linking handshake | usernames are mutable and non-unique; chat memberships are not proof | `telegramLinkService.test.ts`, `db/tests/telegramStoreAdapter.test.ts` |
+| The only way a Telegram identity becomes a Tiralta user is the linking handshake | usernames are mutable and non-unique; chat memberships are not proof | `telegramLinkService.test.ts`, `db/tests/telegramStoreAdapter.test.ts` |
 | The stable **numeric** Telegram user id is the identity; `username` is cosmetic | a username can be changed to impersonate | `telegram_identities` shape (0023), adapter mapping |
 | Callback data is untrusted input | it arrives from the client and is attacker-controllable | `packages/contracts/src/telegram.ts` regex + `telegramBot.test.ts` (forged/foreign/stale callbacks → `rejected`) |
 | Ownership is a predicate in the SQL, not a read-then-write check | a check between two statements is a race | `revokeIdentity(userId, identityId)`, `claimChannelPost` composite FK |
 
-**No second auth system.** The bot never authenticates a Velora user with a
+**No second auth system.** The bot never authenticates a Tiralta user with a
 password, an OTP or a code sent in chat. The web session remains the only way to
 obtain a bearer token, and Telegram never sees one.
 

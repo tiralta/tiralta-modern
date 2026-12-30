@@ -1,10 +1,10 @@
-# Velora Frontend Parity Migration — Discovery & Migration Map
+# Tiralta Frontend Parity Migration — Discovery & Migration Map
 
 * **Phase label**: Phase 6F — Frontend Parity Migration (frontend-only)
 * **Status**: `DISCOVERY_COMPLETE` → implementation in progress on a local branch
-* **Legacy reference**: `veloratrade/veloratrade` @ `edede31`
-* **Modern destination**: `veloratrade/velora-modern` @ `351ce16`
-* **Authoritative UI architecture**: `veloratrade/docs/pdf/Roadmap.pdf` — "VELORA: COMPLETE MASTER ROADMAP (v0.1 – v3.0)", Target Architecture: **Next.js 14 (App Router)**, dark-mode layout, Jest unit tests for form state.
+* **Legacy reference**: `tiralta/tiralta-site` @ `edede31`
+* **Modern destination**: `tiralta/tiralta-modern` @ `351ce16`
+* **Authoritative UI architecture**: `tiralta/docs/pdf/Roadmap.pdf` — "TIRALTA: COMPLETE MASTER ROADMAP (v0.1 – v3.0)", Target Architecture: **Next.js 14 (App Router)**, dark-mode layout, Jest unit tests for form state.
 
 ---
 

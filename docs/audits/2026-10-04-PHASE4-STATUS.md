@@ -168,7 +168,7 @@ rewritten or archived.
 * **Not** a production migration: no production data was exported, read or copied;
   the rehearsal ran on a synthetic fixture and says so in its evidence.
 * **Not** deployed or live-verified: nothing was pushed to a server, no upload to
-  `veloratrade/velora-backups` happened, and `storage_status` stays `NONE`.
+  `tiralta/tiralta-backups` happened, and `storage_status` stays `NONE`.
 * **Not** the ADR-004 decision: the naive-datetime interpretation is still the
   owner's; unresolved rows were quarantined, never interpreted.
 * **Not** full schema coverage: the deferred tables remain deferred, each with the

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Cloudflare Workers host for the existing Velora API kernel. Reuses apps/api; adds no new routing, auth or RBAC logic.",
+  "description": "Cloudflare Workers host for the existing Tiralta API kernel. Reuses apps/api; adds no new routing, auth or RBAC logic.",
   "scripts": {
     "types": "tsc -p tsconfig.json --noEmit",
     "test": "tsx --test src/*.test.ts",

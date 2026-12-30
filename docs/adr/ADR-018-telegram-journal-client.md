@@ -8,7 +8,7 @@ ADR-009 (locale), ADR-013 (environment/origin), ADR-017 (agent-context state).
 
 ## Context
 
-Velora Modern must expose its trading journal through a Telegram bot. The
+Tiralta Modern must expose its trading journal through a Telegram bot. The
 requirement is explicit that this must **not** become a second product: one
 database, one user table, one journal domain, one authentication model, one AI
 architecture.
@@ -46,12 +46,12 @@ client of the existing journal domain** — never as a parallel product.
    `emotionalScore`, `setup`); financial fields remain `FINANCIAL_IMMUTABLE`.
 2. **Linking is an explicit, one-time, server-side transaction.** Telegram
    identity is the stable numeric `telegram_user_id` (never `@username`, never
-   a display name, never a bio). It is bound to a Velora account only through a
+   a display name, never a bio). It is bound to a Tiralta account only through a
    short-lived, single-use, cryptographically random token that is stored
    **hashed** (sha256 — the same convention as `user_sessions`,
    `email_verifications`) and consumed by an atomic conditional `UPDATE`.
 3. **Both directions are supported**: web-first (`Settings → Telegram →
-   Connect`) and Telegram-first (bot onboarding → Velora web page → login if
+   Connect`) and Telegram-first (bot onboarding → Tiralta web page → login if
    needed → deep link back into the bot). No password, no session token and no
    credential ever travels through Telegram.
 4. **AI stays behind the existing `AiProvider` boundary and fails closed.**

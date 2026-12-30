@@ -8,7 +8,7 @@ design preference. It binds all future implementation work; implementations
 must satisfy it, never loosen it.
 
 Adopted from the Reference repository's permanent law
-(`veloratrade/veloratrade` `AGENTS.md` §14, enacted 2026-09-09, and
+(`tiralta/tiralta-site` `AGENTS.md` §14, enacted 2026-09-09, and
 `ops/velora-mgmt/backup_gate.py` @ `a8eabac`). The **law and evidence
 semantics** are ported; the **mechanism is not** (PHP/cPanel one-use probes and
 FTP retrieval are Reference-specific — see "Future implementation boundary").
@@ -182,7 +182,7 @@ backup. Deletion must never leave a chain with zero valid backups.
 | Slot | Decision |
 |---|---|
 | Producer | `pg_dump` (PostgreSQL) — the Reference's MySQL/PHP/FTP/cPanel producer is **not** portable and is explicitly NOT adopted |
-| Storage | **Reuse** the existing private `veloratrade/velora-backups` (Release assets + `backups/<env>/` metadata) — no new repository |
+| Storage | **Reuse** the existing private `tiralta/tiralta-backups` (Release assets + `backups/<env>/` metadata) — no new repository |
 | Validator | `ops/backup/backup_gate.py` — the Reference six-field contract adopted **verbatim**, extended with `backup_type`, `storage_status`, and `NOT_APPLICABLE` |
 | Retention | `ops/backup/retention.py` |
 | Freshness | Enforced when `MAX_BACKUP_AGE_SECONDS` is supplied; no default is invented here |

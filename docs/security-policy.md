@@ -72,7 +72,7 @@ Conceptual model:
 
 ### Product principles (binding)
 
-1. **System Owner is the highest ownership/governance authority** of a Velora
+1. **System Owner is the highest ownership/governance authority** of a Tiralta
    installation.
 2. **System Ownership is established exactly once, during initial bootstrap**,
    by an explicit claim. It is installation-level state, not an RBAC role.

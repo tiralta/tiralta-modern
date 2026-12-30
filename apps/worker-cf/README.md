@@ -81,7 +81,7 @@ neither is:
 
 ## The private D1 test store (the destination this phase chose)
 
-The test deployment uses **Cloudflare D1**, not an external Postgres service, and not Velora's main
+The test deployment uses **Cloudflare D1**, not an external Postgres service, and not Tiralta's main
 database. `wrangler.jsonc` binds it as `VELORA_TEST_DB`:
 
 ```

@@ -54,7 +54,7 @@ assemble from the **durable fill ledger**, not from an in-memory page:
 | `volume` | `Σ vol(IN)` — the opened position size |
 | `profit`/`commission`/`swap` | sum across **all** the position's fills (IN+OUT) |
 | Open instant | **earliest IN** `time_utc` (offset-explicit only) |
-| Close instant | **latest OUT** `time_utc` — anchored by Velora's own invariant close_time ≥ MAX(trade_exits.exited_at) |
+| Close instant | **latest OUT** `time_utc` — anchored by Tiralta's own invariant close_time ≥ MAX(trade_exits.exited_at) |
 | Ordering | `close < open` → `close_before_open` (terminal skip) |
 | `external_deal_id` | `pos-<positionId>` — **the trade's identity is the position, not a fill** |
 | Naive `brokerTime` | never an instant (evidence only) |

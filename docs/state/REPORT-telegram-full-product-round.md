@@ -1,6 +1,6 @@
 # Telegram full-product round — consolidated report
 
-Round: **Velora Modern Telegram — Full Product Implementation, Channel Publishing, Template Studio, AI Agent
+Round: **Tiralta Modern Telegram — Full Product Implementation, Channel Publishing, Template Studio, AI Agent
 and Bug-Fix Cycle** (§1–§16). Nothing was committed, pushed or deployed. No secret, token, Hyperdrive, cron or
 access-gate value was read, printed or changed.
 
@@ -100,7 +100,7 @@ Safety properties, each pinned by a test:
 `velora.bias` (Trading Bias card) and `velora.setup` (Checklist / Setup card), plus `velora.weekly` for the
 window view. Every field is a real one: `date`, `symbol`, `timeframe`, `dailyBias`, `marketLeg`, `priceLocation`,
 `pdArrayH4`, `pdArrayH1`, `pdArrayM15`, `m1Cisd`, `smt`, `macroTiming`, `stopLoss`, `risk`, `checklist.*`,
-`stats.*`, `notes`, `link`. RTL for Persian with Latin digits, Velora identity (SVG banner: card `#0e1626`,
+`stats.*`, `notes`, `link`. RTL for Persian with Latin digits, Tiralta identity (SVG banner: card `#0e1626`,
 gold `#d4af37`, gain `#4ade80`, loss `#f87171`, 1080 px wide, height derived from the rows so contrast and
 typography survive as an image). The banner is bound to the draft it belongs to (`banner_svg` on the post row) and
 its `rowsShown`/`rowsDropped`/`truncatedValues` are reported, not hidden.

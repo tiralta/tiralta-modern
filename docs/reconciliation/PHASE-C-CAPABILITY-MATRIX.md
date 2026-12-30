@@ -2,7 +2,7 @@
 
 **Directive:** Phase C only (business capability reconciliation & porting). Local =
 architectural foundation; Remote (frozen `remote-snapshot-99e024c829db`) = behavioral
-reference; PHP (`veloratrade/veloratrade` @ `a8eabac`, via velora-sparse) = behavioral +
+reference; PHP (`tiralta/tiralta-site` @ `a8eabac`, via velora-sparse) = behavioral +
 visual contract source. Nothing is copied; behavior is re-implemented natively.
 
 **Evidence bases:** Remote snapshot (read via `git show`, never checked out), PHP

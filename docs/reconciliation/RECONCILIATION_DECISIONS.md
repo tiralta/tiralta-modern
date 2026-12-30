@@ -1,4 +1,4 @@
-# VELORA MODERN — Owner Reconciliation Decisions (OD-1 … OD-10)
+# TIRALTA MODERN — Owner Reconciliation Decisions (OD-1 … OD-10)
 
 **Status:** OWNER-APPROVED 2026-09-12 (explicit owner authorization message, this session).
 **Authorized scope of that message:** A0 (governance decision recording) + A-Preparation (lineage preservation) **only**. Nothing else.

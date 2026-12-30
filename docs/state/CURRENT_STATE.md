@@ -37,7 +37,7 @@ divergence must be traceable through `CHANGE_LOG.md` entries.
 | Closure gates (audit score line) | **0 PASS · 1 PARTIAL · 14 FAIL** — note: the audit's §19.1 table itself marks gates 8 *and* 11 as PARTIAL (2 rows) while its score line reads "1 PARTIAL, 14 FAIL"; recorded as-is, see gap register `MG-OBS-1` |
 | Modern baseline | `ffcb0e976147c753493532188a598ecb5de8d06d` (`main`, 2026-09-24) |
 | Legacy baseline | `edede313280f2f0e298f5ccbf5bbdd4d676c80bd` (`main`, 2026-09-14) — read-only reference; never modified by modernization work |
-| Product capability reference | `veloratrade/docs/pdf/Roadmap.pdf` @ `edede31` |
+| Product capability reference | `tiralta/docs/pdf/Roadmap.pdf` @ `edede31` |
 | Architecture authority | `MASTER_ROADMAP.md` (root) — see §6 contradictions before trusting any single status label in it |
 
 ## 2a. Branch work in flight (not on `main`) — AC-9

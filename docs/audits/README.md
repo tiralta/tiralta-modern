@@ -5,7 +5,7 @@
 
 ## What lives here
 
-Verbatim, complete snapshots of **authoritative audits** of the Velora
+Verbatim, complete snapshots of **authoritative audits** of the Tiralta
 migration. Each file is historical evidence pinned to exact repository
 baselines. The current record:
 

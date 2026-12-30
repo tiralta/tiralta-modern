@@ -10,9 +10,9 @@ round trip: see §7.
 
 ## 1. What the client is
 
-Telegram is a **first-class client of Velora**, not a side channel:
+Telegram is a **first-class client of Tiralta**, not a side channel:
 
-- **Same users.** A Telegram account becomes a Velora user only through the
+- **Same users.** A Telegram account becomes a Tiralta user only through the
   linking handshake. Before that, `/start` is onboarding and nothing else.
 - **Same database.** Every confirmed journal entry is written through the existing
   `TradeService` (ADR-002 ledger) into `trades` / `trade_events`. There is no
@@ -181,7 +181,7 @@ webhook is what makes `getUpdates` answer 409.
 | Direction | Path |
 |---|---|
 | Telegram-first (onboarding) | `/start` offers `[ 🔐 اتصال امن به Velora ]` → deep link → press **Start** |
-| Website-first | Settings → *Telegram connection* → **🔐 Secure connection to Velora** → copy/open → press **Start** in Telegram |
+| Website-first | Settings → *Telegram connection* → **🔐 Secure connection to Tiralta** → copy/open → press **Start** in Telegram |
 
 The token is **32 crypto-random bytes, base64url, stored only as SHA-256**, valid
 for **10 minutes**, single-use, and carries no account, user id or credential. The

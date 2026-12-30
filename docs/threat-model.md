@@ -39,7 +39,7 @@ Labels: `ASSUMPTION-TM` = threat-model assumption, not an observed vulnerability
 
 ## Assumptions (explicit)
 
-- ASSUMPTION-TM: no third-party consumers of internal API beyond Velora's own UI.
+- ASSUMPTION-TM: no third-party consumers of internal API beyond Tiralta's own UI.
 - ASSUMPTION-TM: PHP upload-validation details adequate — modern re-implements from scratch regardless.
 - Threat landscape excludes targeted nation-state actors; focus is internet-facing commodity attacks.
 

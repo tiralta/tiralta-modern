@@ -1,8 +1,8 @@
-# VELORA — PHASE 5 ROADMAP-ALIGNED SCHEMA DESIGN
+# TIRALTA — PHASE 5 ROADMAP-ALIGNED SCHEMA DESIGN
 ### Carrying the Modern (PostgreSQL) database forward through the Master Roadmap v0.1 – v3.0
 
-**Authority:** `veloratrade/veloratrade` → `docs/pdf/Roadmap.pdf` — *"VELORA: COMPLETE MASTER ROADMAP (v0.1 – v3.0)"* (17 pages, author "CTO & Principal Systems Architect", document title `Velora_Master_Roadmap_v0.1_v3.0`), read at pinned commit `edede313280f2f0e298f5ccbf5bbdd4d676c80bd`. This is the design authority the owner named for this phase.
-**Target:** `veloratrade/velora-modern`, foundation lineage, pinned at `ced4e58ff5cc49471aae063d4eef84460aefc604` (tree `7796c37e…`).
+**Authority:** `tiralta/tiralta-site` → `docs/pdf/Roadmap.pdf` — *"TIRALTA: COMPLETE MASTER ROADMAP (v0.1 – v3.0)"* (17 pages, author "CTO & Principal Systems Architect", document title `Velora_Master_Roadmap_v0.1_v3.0`), read at pinned commit `edede313280f2f0e298f5ccbf5bbdd4d676c80bd`. This is the design authority the owner named for this phase.
+**Target:** `tiralta/tiralta-modern`, foundation lineage, pinned at `ced4e58ff5cc49471aae063d4eef84460aefc604` (tree `7796c37e…`).
 **Status:** design executed and verified; **nothing committed, nothing pushed, no production database touched**.
 
 ---
@@ -31,7 +31,7 @@ There are two roadmap documents in play, and they are not interchangeable:
 
 | Document | Scope | Used for |
 |---|---|---|
-| `veloratrade/veloratrade → docs/pdf/Roadmap.pdf` (**owner-designated**) | the *product* roadmap v0.1→v3.0: versions, features, and an explicit **"Database Changes:"** line per version | **the design authority for this phase** — table names, capabilities, DB deltas |
+| `tiralta/tiralta-site → docs/pdf/Roadmap.pdf` (**owner-designated**) | the *product* roadmap v0.1→v3.0: versions, features, and an explicit **"Database Changes:"** line per version | **the design authority for this phase** — table names, capabilities, DB deltas |
 | `velora-modern → docs/migration/ROADMAP.md` | the *delivery* roadmap of the Modern repository (Phases 0…7) | engineering conventions only (ADR references, evidence rules, plan/role separation, Phase 6.5/7 scoping) |
 
 `FACT` — the PDF's target architecture line reads *"Next.js 14 (App Router) | PHP 8.3 REST API | MySQL 8.0 | MetaApi Bridge | Linux cPanel Infrastructure"*, i.e. it is written for the PHP/MySQL stack. The Modern target is PostgreSQL. This design therefore ports the **capabilities and entity names** the PDF specifies onto the existing Modern PostgreSQL conventions — it does not port the MySQL engine, and it does not copy column types for similarity (a rule the repository already states in `0004`: *"Remote's 18,2 is NOT copied — no precision change for schema similarity"*).

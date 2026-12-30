@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Cloudflare Workers host for the existing Velora Telegram bot. Reuses apps/api modules; adds no new bot logic.",
+  "description": "Cloudflare Workers host for the existing Tiralta Telegram bot. Reuses apps/api modules; adds no new bot logic.",
   "scripts": {
     "types": "tsc -p tsconfig.json --noEmit",
     "bundle": "wrangler deploy --dry-run --outdir dist -c wrangler.jsonc",

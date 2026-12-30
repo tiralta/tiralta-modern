@@ -117,7 +117,7 @@ response, or a request — so it remains non-client-selectable.
 
 **Decision.** For a trade imported from MetaAPI, the **provider's reported
 profit is authoritative** and is persisted to the existing canonical
-`trades.net_pnl`. Velora does not recompute, adjust, or second-guess it.
+`trades.net_pnl`. Tiralta does not recompute, adjust, or second-guess it.
 
 **No second P/L column exists.** There is deliberately no `provider_profit`,
 no `calculated_profit`, and no `broker_profit`. Two P/L columns would create an

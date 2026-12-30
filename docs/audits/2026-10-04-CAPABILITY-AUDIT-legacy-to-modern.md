@@ -1,8 +1,8 @@
 # Legacy → Modern Capability Audit (pre-implementation)
 
 **Audit date:** 2026-10-04 · **Auditor:** Arena Agent Mode session
-**Legacy reference (read-only):** `veloratrade/veloratrade` @ `edede31`, branch `main` — cloned this session to `../veloratrade` from the public remote (anonymous clone; no credentials used).
-**Modern target:** `veloratrade/velora-modern`
+**Legacy reference (read-only):** `tiralta/tiralta-site` @ `edede31`, branch `main` — cloned this session to `../veloratrade` from the public remote (anonymous clone; no credentials used).
+**Modern target:** `tiralta/tiralta-modern`
 **Modern git state recorded BEFORE any edit (§14):**
 
 | Field | Value |

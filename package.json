@@ -22,7 +22,7 @@
     "postgres": "^3.4.9",
     "tsx": "^4.19.0"
   },
-  "description": "Velora modern architecture foundation (Phase 1 \u2014 dev/staging only)",
+  "description": "Tiralta modern architecture foundation (Phase 1 \u2014 dev/staging only)",
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260702.1",
     "@electric-sql/pglite": "^0.5.8",

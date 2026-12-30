@@ -46,7 +46,7 @@ client's directory would invite a second one later.
 |---|---|
 | One row per Telegram update; a redelivery is a duplicate, not a second effect | `telegram_updates.update_id` PK + `claimUpdate` (`INSERT … ON CONFLICT DO NOTHING RETURNING`) |
 | A link token is single-use and expires | `consumeLinkToken`: `UPDATE … WHERE status='PENDING' AND expires_at > now() RETURNING` — one statement, no read-then-write |
-| One live link per Telegram identity, one per Velora account | two partial unique indexes on `telegram_identities`; the adapter maps the constraint NAME to `IDENTITY_TAKEN` / `ACCOUNT_TAKEN` |
+| One live link per Telegram identity, one per Tiralta account | two partial unique indexes on `telegram_identities`; the adapter maps the constraint NAME to `IDENTITY_TAKEN` / `ACCOUNT_TAKEN` |
 | A user cannot unlink someone else | `revokeIdentity(userId, identityId)` predicate; a guessed id removes nothing |
 | No client-supplied authorisation | every authenticated route resolves identity from `claims.sub`; no route accepts a user/account/Telegram id |
 | Confirmation writes exactly once | `claimDraftForConfirmation` (actionable → `CONFIRMING`) then `markDraftConfirmed` (only from `CONFIRMING`) |

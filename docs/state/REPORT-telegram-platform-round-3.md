@@ -81,7 +81,7 @@ never called, and the answer names the missing dependency (`NO_WEB_PROVIDER`) ra
 silent substitution.
 
 Publishing answers with the provider's own words, escaped: `textOf()` strips a vendor's `<b>` emphasis at
-the boundary, the bot escapes what is left, and the footer states that this is external text and not Velora's
+the boundary, the bot escapes what is left, and the footer states that this is external text and not Tiralta's
 analysis. A relative date stays relative (`publishedLabel`) — `publishedAt` is `null` unless the provider
 gave a real instant, because converting "3 hours ago" into a timestamp would be inventing evidence.
 

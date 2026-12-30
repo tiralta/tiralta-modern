@@ -13,11 +13,11 @@ storage decision **D-1** left open by
 
 It exists because the MetaAPI platform token is a **third secret class** with no
 governing document. OD-M1 forbids storing it as a user credential, and ADR-016
-deliberately does not govern it — its scope is *"secrets that Velora stores on
+deliberately does not govern it — its scope is *"secrets that Tiralta stores on
 behalf of a user"*. Without this ADR the token would have no written contract to
 violate, which is exactly the gap ADR-016 was created to close for C-22.
 
-**Scope.** The single installation-level credential that authenticates **Velora
+**Scope.** The single installation-level credential that authenticates **Tiralta
 itself** to MetaAPI. It does **not** govern user broker credentials (ADR-016),
 the credential encryption master key (ADR-016), user passwords (ADR-005),
 session/refresh tokens, or webhook signing secrets (ADR-008).
@@ -30,7 +30,7 @@ this ADR.
 
 ## Context
 
-Velora must authenticate to MetaAPI to provision and read trading accounts on
+Tiralta must authenticate to MetaAPI to provision and read trading accounts on
 behalf of users. Evidence gathered by the read-only MetaAPI readiness and
 security audits at HEAD `7864e9f`:
 
@@ -42,7 +42,7 @@ security audits at HEAD `7864e9f`:
   platform token** from server configuration
   (`IntegrationConfigResolver::metaApiToken()`), not from any per-user record.
   The **user** separately supplies broker `server` + `mt_login` +
-  `investorPassword`, which Velora forwards to MetaAPI at provisioning time.
+  `investorPassword`, which Tiralta forwards to MetaAPI at provisioning time.
 - **VERIFIED (this repository):** no `METAAPI_*` variable name exists in
   `infra/env/.env.example`; no MetaAPI value is read by any code; there is no
   MetaAPI client and no `metaapi` dependency in `package-lock.json`.
@@ -74,7 +74,7 @@ merge two secret classes that must stay apart.
 | Secret | Purpose | Scope | Supply | Governed by |
 |---|---|---|---|---|
 | `CREDENTIAL_MASTER_KEY` | Encrypts/decrypts the credential store **at rest** | Installation | Environment | **ADR-016** |
-| **MetaAPI platform token** | Authenticates **Velora** to MetaAPI | Installation | Environment | **This ADR** |
+| **MetaAPI platform token** | Authenticates **Tiralta** to MetaAPI | Installation | Environment | **This ADR** |
 | User broker credential | Authenticates/provisions the **user's** trading account through MetaAPI | Individual user | User-supplied over HTTPS, encrypted at rest | **ADR-016** |
 
 These are **not interchangeable**. Compromise of one does not imply compromise
@@ -214,7 +214,7 @@ This ADR does **not** authorize or describe as existing:
 
 ## Security Impact
 
-Introduces the governance for the **first credential that authenticates Velora
+Introduces the governance for the **first credential that authenticates Tiralta
 itself** to an external financial-data provider. The dominant risk is
 conflation: reusing the master key, or storing the platform token in the
 user-scoped table, would convert an installation-level compromise into a

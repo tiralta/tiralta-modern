@@ -1,4 +1,4 @@
-# VELORA — FINAL TWO-REPOSITORY MIGRATION RECONCILIATION AUDIT
+# TIRALTA — FINAL TWO-REPOSITORY MIGRATION RECONCILIATION AUDIT
 
 **Audit date:** 2026-09-25 (Asia/Tehran)
 **Audit mode:** READ-ONLY. No file in either repository, and no file in the sandbox outside `/tmp`, was created, edited, renamed, moved or deleted. No schema/migration/config change was applied. No dependency was installed. No commit, push, branch, PR, deploy or external-service call was made. No credential was used for anything but read-only clone/inspection, and no credential value appears in this report.
@@ -8,10 +8,10 @@
 
 | Ref | Identity | Role in this audit |
 |---|---|---|
-| `ROADMAP` | `veloratrade/velora-modern` :: `MASTER_ROADMAP.md` (root) | Product/architecture target |
-| `PDF` | `veloratrade/veloratrade` :: `docs/pdf/Roadmap.pdf` @ `edede31` — `Velora_Master_Roadmap_v0.1_v3.0`, 17 pages | Product capability reference (PDF's MySQL/cPanel target = LEGACY REFERENCE ONLY per ROADMAP §1) |
-| `LEGACY` | `veloratrade/veloratrade` (PHP) — `main` @ `edede313280f2f0e298f5ccbf5bbdd4d676c80bd`, 516 commits, 1090 tracked files | Behavioral/visual reference for production functionality |
-| `MODERN` | `veloratrade/velora-modern` (TypeScript) — `main` @ `ffcb0e976147c753493532188a598ecb5de8d06d`, 189 commits, 515 tracked files | Migration destination |
+| `ROADMAP` | `tiralta/tiralta-modern` :: `MASTER_ROADMAP.md` (root) | Product/architecture target |
+| `PDF` | `tiralta/tiralta-site` :: `docs/pdf/Roadmap.pdf` @ `edede31` — `Velora_Master_Roadmap_v0.1_v3.0`, 17 pages | Product capability reference (PDF's MySQL/cPanel target = LEGACY REFERENCE ONLY per ROADMAP §1) |
+| `LEGACY` | `tiralta/tiralta-site` (PHP) — `main` @ `edede313280f2f0e298f5ccbf5bbdd4d676c80bd`, 516 commits, 1090 tracked files | Behavioral/visual reference for production functionality |
+| `MODERN` | `tiralta/tiralta-modern` (TypeScript) — `main` @ `ffcb0e976147c753493532188a598ecb5de8d06d`, 189 commits, 515 tracked files | Migration destination |
 
 **Comparison rule applied throughout:** capabilities, behavior, contracts, data, config, security, documentation and operational requirements were compared. Filename similarity was never treated as evidence of migration, and no capability was classified obsolete without source evidence.
 

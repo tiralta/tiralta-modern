@@ -1,6 +1,6 @@
 # Final Residue Sweep — 2026-10-10 (Asia/Tehran)
 
-**System:** Agent Context System (ADR-017) · **Scope:** evidence-backed sweep Legacy `veloratrade/veloratrade@edede313` → Modern `veloratrade/velora-modern` on verified `main`.
+**System:** Agent Context System (ADR-017) · **Scope:** evidence-backed sweep Legacy `tiralta/tiralta-site@edede313` → Modern `tiralta/tiralta-modern` on verified `main`.
 **Baseline before sweep:** `77f0e17603274796073c7a16732b10cf6cac8f25` (state: ADR-019 verified, b1f90a7 in `current-state.json`)
 **Baseline after sweep:** this commit (see `current-state.json` `modern_sha`/`modern_head`)
 **Principle:** preserve valid `main` work, migrate behavioral semantics not filenames, retire obsolete/hosting material explicitly, Telegram code-ready not falsely live.
@@ -10,7 +10,7 @@
 ## 1. Git state (verified, not claimed)
 
 - Branch: `main` (dirty worktree below, no force-push, no destructive reset).
-- Remote `main` (pre-commit, verified): `77f0e17603274796073c7a16732b10cf6cac8f25` via `git ls-remote https://github.com/veloratrade/velora-modern.git refs/heads/main`.
+- Remote `main` (pre-commit, verified): `77f0e17603274796073c7a16732b10cf6cac8f25` via `git ls-remote https://github.com/tiralta/tiralta-modern.git refs/heads/main`.
 - Local `HEAD` before commit: `77f0e17` (fast-forward from `b1f90a7` state record; no divergence).
 - Dirty worktree (this sweep, `git status --porcelain=v1`):
   ```
@@ -172,7 +172,7 @@ So the correct statement is: **Telegram is code-ready for the next live deployme
 
 ## 8. References (source of truth)
 
-- Legacy reference: `veloratrade/veloratrade@edede313280f2f0e298f5ccbf5bbdd4d676c80bd` — actual `main` at sweep start, never modified.
+- Legacy reference: `tiralta/tiralta-site@edede313280f2f0e298f5ccbf5bbdd4d676c80bd` — actual `main` at sweep start, never modified.
 - Modern verified before: `77f0e17603274796073c7a16732b10cf6cac8f25`; after: this commit (see `current-state.json`).
 - Key files touched: `apps/api/src/telegram/telegramStore.ts`, `pgTelegramStore.ts`, `memoryTelegramStore.ts`, `telegramBot.ts`, `telegramUpdateHandler.ts`, `apps/api/src/ai/*`, `apps/web/src/features/trades/screenshotTime.ts`, `apps/web/src/app/(app)/trades/page.tsx`, `apps/web/messages/{en,fa}/trades.json`, `apps/web/messages/{en,fa}/intelligence.json`, `db/migrations/0034*`, `0035*`, `db/tests/*`, `apps/web/src/i18n/contentSurfaces.test.ts`.
 - No `infra/Dockerfile.api` change, no MySQL/PHP bulk copy, no secret material, no production infrastructure created.

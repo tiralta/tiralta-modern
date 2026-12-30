@@ -84,7 +84,7 @@ satisfy 0025. A drill whose first green run is its first run has not been tested
 
 ## What remains before this is production-grade DR
 
-1. **Offsite storage**: `ops/backup/upload_backup.py` → `veloratrade/velora-backups`,
+1. **Offsite storage**: `ops/backup/upload_backup.py` → `tiralta/tiralta-backups`,
    then re-read and re-hash the STORED bytes and set `storage_status=STORAGE_VERIFIED`.
    Without this the deployment gate keeps rejecting the record — correctly.
 2. **Production drill**: the same command against staging/production data, scheduled

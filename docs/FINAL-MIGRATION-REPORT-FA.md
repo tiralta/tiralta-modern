@@ -1,6 +1,6 @@
-# گزارش نهایی مهاجرت Velora — موج خودمختار (پایان: ۲۰۲۶-۱۰-۰۶)
+# گزارش نهایی مهاجرت Tiralta — موج خودمختار (پایان: ۲۰۲۶-۱۰-۰۶)
 
-**مخزن مدرن:** `veloratrade/velora-modern` (شاخه `integration/reconcile-lineages`) · **مرجع قانونی:** Legacy `veloratrade/veloratrade` @ `edede31` (فقط‌خواندنی)
+**مخزن مدرن:** `tiralta/tiralta-modern` (شاخه `integration/reconcile-lineages`) · **مرجع قانونی:** Legacy `tiralta/tiralta-site` @ `edede31` (فقط‌خواندنی)
 **اصل حاکم:** Legacy «چِه» را تعریف می‌کند، Modern «چگونه» را — مهاجرت قابلیت، نه ترجمه کد.
 
 ---

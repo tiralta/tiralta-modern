@@ -1,6 +1,6 @@
 # Round 6 — GitHub main sync, Cloudflare staging deploy, database at head, VPS portability: consolidated report
 
-Scope per the owner brief: verify the working tree, land everything relevant on `veloratrade/velora-modern`
+Scope per the owner brief: verify the working tree, land everything relevant on `tiralta/tiralta-modern`
 `main`, redeploy the Cloudflare **staging** environment with real post-deploy tests, prepare and prove the
 staging database, make the deploy path reproducible and host-portable, and report with exact evidence.
 Staging only — **no production exists and none was created.** Every claim below carries a status:
@@ -14,7 +14,7 @@ evidence) · `SKIPPED` (with reason). Mock evidence is never presented as live-p
 | Item | Evidence |
 |---|---|
 | Starting state | HEAD `354edaa`, branch `main`, tree 45 M / 48 ?? (round 5's exact closure; nothing lost) |
-| Remote configuration | `origin` was MISSING from the local clone (refs present, config absent) → re-added `https://github.com/veloratrade/velora-modern.git`; remote `main` confirmed == `354edaa` via API before any push |
+| Remote configuration | `origin` was MISSING from the local clone (refs present, config absent) → re-added `https://github.com/tiralta/tiralta-modern.git`; remote `main` confirmed == `354edaa` via API before any push |
 | Commits | 13 grouped by dependency & content (below), plus the two closure commits at the end of this file |
 | Push | `354edaa..47f4b4c  main -> main` — fast-forward; **no force, no history rewrite, no stash/reset/clean at any point**; verified from GitHub API: `remote main now: 47f4b4ccf` |
 | CI on the pushed SHA | run **39392383493** (`ci` workflow) → **completed / success** @ `47f4b4ccf` — PASS |

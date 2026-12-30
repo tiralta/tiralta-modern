@@ -29,7 +29,7 @@ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' "$B<path>"
 | `GET /api/v1/health` | same 404 envelope | Same blocker |
 
 The `/api/*` body is decisive: `Application not found` is the **fronting platform's** envelope for a
-service that is not running. The Velora API never emits that sentence (its own 404s are
+service that is not running. The Tiralta API never emits that sentence (its own 404s are
 `{"status":"error","code":"NOT_FOUND",…}` and carry `request_id` from its own kernel). So the request
 leaves the staging host and lands on a host with no service behind it.
 
@@ -148,7 +148,7 @@ never printed, never written to a file, and is not in git.
 
 `POST /api/v1/auth/login` reached **no API at all**: `next.config.ts` rewrote `/api/:path*` at BUILD time to
 `VELORA_API_ORIGIN`, which in the deployed bundle was the retired Railway host, so Cloudflare answered
-`404 Application not found` — a platform envelope the Velora API never emits (the API's own 404 is
+`404 Application not found` — a platform envelope the Tiralta API never emits (the API's own 404 is
 `{"code":"NOT_FOUND","requestId":"<uuid>"}`).
 
 ## D2. Live results on the real staging host

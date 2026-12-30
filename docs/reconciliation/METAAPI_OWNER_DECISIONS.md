@@ -1,4 +1,4 @@
-# VELORA MODERN — MetaAPI Owner Decisions (OD-M1 … OD-M4 + TZ-M1, D-1, D-2, D-3, D-4, D-5, D-7, OD-MP-1, OD-MP-2, OD-MP-3)
+# TIRALTA MODERN — MetaAPI Owner Decisions (OD-M1 … OD-M4 + TZ-M1, D-1, D-2, D-3, D-4, D-5, D-7, OD-MP-1, OD-MP-2, OD-MP-3)
 
 ## 1. Status
 
@@ -15,7 +15,7 @@ governance level only**; the implementation remains a separate, future change.
 documentation only** (no authenticated call, no provider mutation). The header-identity question
 is **settled**: the documented mechanism is **`transaction-id`**, and **`Idempotency-Key` is NOT a
 documented MetaAPI mechanism** — the legacy PHP system sends a header MetaAPI does not document.
-The **historical-sync path Velora plans has no request-level idempotency mechanism and needs
+The **historical-sync path Tiralta plans has no request-level idempotency mechanism and needs
 none.** A residual sub-question (general deduplication/retention semantics) is recorded as
 **NOT PROVEN**. No code, no schema, no migration.
 **Amended 2026-09-15 — D-5 RATIFIED (see §2D).** Governance-only: fixes how a naive MetaAPI
@@ -56,7 +56,7 @@ corresponding implementation phase.
 
 ### OD-M1 — Credential model: **OPTION C — BOTH CREDENTIAL CLASSES EXIST**
 
-1. Velora has **ONE installation/platform-level MetaAPI token**.
+1. Tiralta has **ONE installation/platform-level MetaAPI token**.
 2. Each user has their **own broker credentials**: broker/server, MT login,
    investor password, and platform (MT4 or MT5).
 3. The platform MetaAPI token is **NOT** a user credential.
@@ -453,7 +453,7 @@ amendment · no deployment · no provider contact.
 
 Two timestamps, two meanings, two columns. `time` is an **absolute instant** and reduces
 deterministically to UTC; `brokerTime` is a **wall-clock reading in an unknown zone** and reduces
-to nothing without evidence Velora does not possess. Keeping them in separate fields makes the
+to nothing without evidence Tiralta does not possess. Keeping them in separate fields makes the
 distinction structural rather than conventional: no reader has to guess which kind of value it
 holds, and no future code can accidentally promote a wall-clock string to an instant. Discarding
 `brokerTime` instead was rejected — it is the only record of what the broker itself displayed,
@@ -554,7 +554,7 @@ Verbatim from E-1/E-2:
 7. **Protection class:** the documentation describes a mechanism that **identifies a transaction
    and allows polling an in-flight one**. It does **not** state that MetaAPI stores a response and
    replays it for arbitrary duplicate submissions, and it does **not** state that reuse prevents
-   duplicate provider-side execution in the general case. **Velora must not assume exactly-once
+   duplicate provider-side execution in the general case. **Tiralta must not assume exactly-once
    provider-side execution from this header.**
 
 ### Answers to the D-7 question set
@@ -569,22 +569,22 @@ Verbatim from E-1/E-2:
 | 6 | Same value resubmitted | Documented **only** for 202 → polls the earlier request. Otherwise **NOT DOCUMENTED** | E-1 |
 | 7 | Documented safe for retries | **Yes, for the 202 polling flow specifically** | E-1, E-7 |
 | 8 | Retention / lifetime | **NOT DOCUMENTED** | — |
-| 9 | Applies to Velora's historical sync | **No — the endpoint documents no such header** | E-3 |
+| 9 | Applies to Tiralta's historical sync | **No — the endpoint documents no such header** | E-3 |
 | 10 | Prevents duplicate execution, or merely identifies? | Documentation establishes **identification + polling**; duplicate-execution prevention is **NOT PROVEN** | E-1 |
 | 11 | Documented limitations / must-not-use | Not documented as forbidden anywhere; it is simply **absent** from the read path and from deploy/delete/update | E-3…E-6 |
 
-### Velora integration implication
+### Tiralta integration implication
 
-**The sync path needs no external idempotency mechanism, and none exists.** Velora's planned
+**The sync path needs no external idempotency mechanism, and none exists.** Tiralta's planned
 historical/incremental sync reads `GET .../history-deals/time/{from}/{to}` (E-3) — a **safe,
 idempotent read** that creates no provider-side state. Re-issuing it cannot duplicate anything at
-the provider. Duplicate protection for imported fills is therefore **entirely Velora's
+the provider. Duplicate protection for imported fills is therefore **entirely Tiralta's
 responsibility**, which the D-6 substrate already discharges.
 
 **The `Idempotency-Key`/`transaction-id` mismatch is resolved as a legacy defect.** The legacy PHP
 system sends `Idempotency-Key` on three **provisioning** calls — account create, deploy and delete
 (`MetaApiService.php:809`, `:828`, `:870`). Against current documentation: the header name is wrong
-on all three, and on deploy/delete **no** such header is documented at all. Any future Velora
+on all three, and on deploy/delete **no** such header is documented at all. Any future Tiralta
 provisioning implementation must send **`transaction-id`** on account creation, **not**
 `Idempotency-Key`. **No legacy code is modified by this decision** (legacy is out of scope).
 
@@ -602,16 +602,16 @@ the stable provider idempotency key"*, `MetaApiService.php:303`). This is record
 
 ### Velora-internal vs MetaAPI-external idempotency — NOT the same thing
 
-| | **A. Velora database idempotency** | **B. MetaAPI request-level idempotency** |
+| | **A. Tiralta database idempotency** | **B. MetaAPI request-level idempotency** |
 |---|---|---|
 | Mechanism | `UNIQUE (account_id, external_deal_id)` on `sync_fills`; `trades_extdeal_unique`; `trade_events_uid_unique` | `transaction-id` header |
-| Enforced by | **Velora's PostgreSQL**, proven by executed test (D-6, 23505 on replay) | **MetaAPI**, semantics only partly documented |
+| Enforced by | **Tiralta's PostgreSQL**, proven by executed test (D-6, 23505 on replay) | **MetaAPI**, semantics only partly documented |
 | Failure mode solved | A provider deal imported twice becomes **one** domain row | A provisioning **write** retried after an ambiguous response |
 | Applies to the sync read path | **Yes** | **No** (E-3) |
 
-**These are not substitutes.** Velora's constraint is a **VERIFIED internal guarantee** and is
+**These are not substitutes.** Tiralta's constraint is a **VERIFIED internal guarantee** and is
 **never** to be presented as a MetaAPI provider-level guarantee. Conversely, `transaction-id`
-offers **no** protection against duplicate *domain* records — only Velora's constraints do.
+offers **no** protection against duplicate *domain* records — only Tiralta's constraints do.
 
 ### Explicit non-goals
 
@@ -729,7 +729,7 @@ implementation can record security-relevant lifecycle events**.
 | Action | Records | Why it is necessary |
 |---|---|---|
 | **`CREDENTIAL_USED`** | An authorized, owner-scoped consumption of a stored credential by the provisioning service. `outcome='success'` = the credential was used; `outcome='denied'` = the attempt was refused. | The security event is *use of the secret to act against an external system on the owner's behalf*, which is the event ADR-016 §"Application authority does not imply secret disclosure authority" cares about. |
-| **`ACCOUNT_BINDING_CHANGED`** | Establishment or removal of the Velora ↔ MetaAPI binding (`before_state`/`after_state` carry the binding state, never a secret). | Binding and unbinding change which external account a Velora account is attached to. The existing `before_state`/`after_state` columns already express exactly this shape, as they do for `USER_ROLE_CHANGED`. |
+| **`ACCOUNT_BINDING_CHANGED`** | Establishment or removal of the Tiralta ↔ MetaAPI binding (`before_state`/`after_state` carry the binding state, never a secret). | Binding and unbinding change which external account a Tiralta account is attached to. The existing `before_state`/`after_state` columns already express exactly this shape, as they do for `USER_ROLE_CHANGED`. |
 
 **Rationale for `CREDENTIAL_USED` over `CREDENTIAL_REVEALED` — required by the owner directive.**
 `CREDENTIAL_REVEALED` is rejected. Three reasons, each grounded in existing repository text:
@@ -787,12 +787,12 @@ Requirements binding the future implementation:
 `NOT VERIFIED — no governance decision found`. **New status: AUTHORIZED FOR FUTURE
 IMPLEMENTATION.**
 
-**A. User-facing disconnect means:** remove the Velora ↔ MetaAPI account binding; prevent future
-synchronization for that Velora account; and revoke/delete the provider-side MetaAPI account
+**A. User-facing disconnect means:** remove the Tiralta ↔ MetaAPI account binding; prevent future
+synchronization for that Tiralta account; and revoke/delete the provider-side MetaAPI account
 **only if** the future implementation explicitly performs provider deletion as part of the
 approved disconnect operation.
 
-**B. Imported trades survive disconnect.** Historical Velora trades already imported from MetaAPI
+**B. Imported trades survive disconnect.** Historical Tiralta trades already imported from MetaAPI
 **MUST NOT** be physically deleted as a side effect of disconnect.
 
 **C.** Existing immutable trade/event semantics (ADR-002 D-01: immutable ledger, correction
@@ -808,7 +808,7 @@ operation, and **only after** its exact provider-side behaviour has been determi
 
 | Operation | Effect | Not implied by the others |
 |---|---|---|
-| **Local unbinding** | Clears the Velora ↔ MetaAPI binding; stops future sync | Does not delete the provider account, does not delete the credential |
+| **Local unbinding** | Clears the Tiralta ↔ MetaAPI binding; stops future sync | Does not delete the provider account, does not delete the credential |
 | **Provider deletion** | Deletes the MetaAPI-side account | Does not by itself unbind locally, does not delete the credential |
 | **Credential deletion / revocation** | Removes the stored `user_credentials` row (existing hard delete, `CREDENTIAL_DELETED`) | Does not unbind, does not delete the provider account |
 
@@ -866,7 +866,7 @@ authorized implementation landed afterwards, in a separate commit — see the no
 **OD-M1.** The audit verified from the legacy implementation that MetaAPI authenticates
 callers with an **account-level `auth-token` header** sourced from server configuration
 (`IntegrationConfigResolver::metaApiToken()`), while the **user** supplies broker
-`server` + `mt_login` + `investorPassword`, which Velora forwards to MetaAPI at
+`server` + `mt_login` + `investorPassword`, which Tiralta forwards to MetaAPI at
 provisioning. MetaAPI's public documentation independently confirms the `auth-token`
 header and that `createAccount` takes `login`/`password`/`server`/`platform`. Two secret
 classes therefore genuinely exist. Option C records reality rather than forcing one
@@ -889,7 +889,7 @@ type, pushing provenance into `trades.source` alone and weakening the ledger's
 self-describing property (ADR-002's stated purpose).
 
 **OD-M4.** MetaAPI reports `profit`, `commission` and `swap` per deal from the broker's
-own books. Recomputing from prices asserts that Velora's formula reproduces broker
+own books. Recomputing from prices asserts that Tiralta's formula reproduces broker
 arithmetic, which the listed divergence causes make false in general. The broker's
 number is the one the user reconciles against their statement.
 
@@ -920,7 +920,7 @@ ADR-015 here. **Updated 2026-09-15:** `ADR-014-metaapi-platform-token.md` now ex
 (D-19) and discharges A-3; ADR-015 remains unused.
 
 **OD-M1 vs ADR-016 — PASS, and specifically in scope.** ADR-016 §Scope governs *"secrets
-that Velora stores **on behalf of a user** to authenticate to a third-party system"* and
+that Tiralta stores **on behalf of a user** to authenticate to a third-party system"* and
 explicitly does not govern other secret classes. The **user broker credential is squarely
 inside** that scope and keeps the existing envelope unchanged (clause 6). The **platform
 token is outside** it — so ADR-016 neither authorizes nor forbids a storage mechanism for
@@ -1030,8 +1030,8 @@ This record does **NOT** decide, and nothing below may be inferred from it:
 
 | Secret | Purpose | Owner / scope | Storage today | Governed by |
 |---|---|---|---|---|
-| **Velora encryption master key** (`CREDENTIAL_MASTER_KEY`) | Protects Velora's encrypted credential store | Installation; operators only | Environment, externally supplied, never in repo | **ADR-016** |
-| **MetaAPI platform token** | Authenticates **Velora** to MetaAPI | Installation; not attributable to any user | Environment (`METAAPI_PLATFORM_TOKEN`) — governed, **not yet implemented** | **ADR-014** |
+| **Tiralta encryption master key** (`CREDENTIAL_MASTER_KEY`) | Protects Tiralta's encrypted credential store | Installation; operators only | Environment, externally supplied, never in repo | **ADR-016** |
+| **MetaAPI platform token** | Authenticates **Tiralta** to MetaAPI | Installation; not attributable to any user | Environment (`METAAPI_PLATFORM_TOKEN`) — governed, **not yet implemented** | **ADR-014** |
 | **User broker credential** (server + login + investor password) | Authenticates/provisions the **user's** trading account through MetaAPI | Individual user | `user_credentials`, AES-256-GCM | **ADR-016** |
 
 **Different secrets, different purposes, different ownership, different lifecycles.**
@@ -1259,14 +1259,14 @@ requires a **deployment decision** that is outside implementation authority. See
   in §2 are the owner's, recorded verbatim in substance.
 - **D-7 partial ratification (2026-09-15), recorded at HEAD `9504d4f`:** external idempotency
   contract established from **official MetaAPI documentation only** — no authenticated call, no
-  provider-side mutation, no use of Velora credentials. Seven documentation pages were fetched in
+  provider-side mutation, no use of Tiralta credentials. Seven documentation pages were fetched in
   full (not search snippets): account create, replica create, history-deals read, deploy, delete,
   update, and the `AcceptedError` model. Findings: **`transaction-id` is a Required header on
   account and replica creation**; it is **absent** from deploy/delete/update and from the
   history-deals read; **`Idempotency-Key` is documented nowhere by MetaAPI**, so the legacy PHP
   header (`MetaApiService.php:809`, `:828`, `:870`) is a legacy defect. The **202-polling** retry
   semantics are documented verbatim; **general duplicate and retention semantics are NOT PROVEN**
-  and are explicitly recorded as such. Velora's `(account_id, external_deal_id)` uniqueness is
+  and are explicitly recorded as such. Tiralta's `(account_id, external_deal_id)` uniqueness is
   recorded as an **internal** guarantee and is **not** presented as a provider guarantee.
   **Governance only: no code, no schema, no migration, no ADR amendment, no legacy modification.**
 - **D-5 ratification (2026-09-15), recorded at HEAD `9d739fa`:** naive `brokerTime` evidence

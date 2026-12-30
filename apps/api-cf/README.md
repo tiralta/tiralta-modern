@@ -1,6 +1,6 @@
 # `@velora/api-cf` — the API kernel on Cloudflare Workers
 
-The Velora API (`apps/api`) served from a Worker instead of a Node process. Staging only.
+The Tiralta API (`apps/api`) served from a Worker instead of a Node process. Staging only.
 
 ## What this is
 

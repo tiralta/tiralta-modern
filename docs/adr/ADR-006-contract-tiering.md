@@ -13,7 +13,7 @@ smuggle PHP's shape into the modern system.
 ## Verified Evidence
 
 - 38 API routes exist (VERIFIED baseline §4 route table) — the vast majority are
-  consumed only by Velora's own frontend (internal tier).
+  consumed only by Tiralta's own frontend (internal tier).
 - Externally observed surfaces (VERIFIED): MetaApi webhook endpoint (HMAC),
   email links (`/verify-email#token=`, `/reset-password#token=` exact formats),
   public pages + sitemap/robots content, locale routing + `X-VELORA-Locale` header,
@@ -34,7 +34,7 @@ smuggle PHP's shape into the modern system.
    Any change to this tier = versioned migration + owner approval.
 
 2. **Internal tier:** everything else (all `/api/v1/*` app routes consumed by
-   Velora's own UI) may be redesigned freely; the modern frontend and the contracts
+   Tiralta's own UI) may be redesigned freely; the modern frontend and the contracts
    package define them.
 
 **Principle (binding):**

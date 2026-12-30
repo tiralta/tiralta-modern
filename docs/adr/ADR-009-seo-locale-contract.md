@@ -6,7 +6,7 @@ Accepted — owner decision D-14 (2026-08-29): route-map contract, locale URL st
 
 ## Context
 
-Velora's public surface is SEO-critical and bilingual fa/en. The PHP repo's own
+Tiralta's public surface is SEO-critical and bilingual fa/en. The PHP repo's own
 finding F-10 documents SEO/locale drift **within a single stack** — this is a
 contract problem, not a frontend detail. Next.js does not solve SEO automatically.
 

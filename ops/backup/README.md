@@ -1,4 +1,4 @@
-# Velora Modern — Backup + Release Gate
+# Tiralta Modern — Backup + Release Gate
 
 Implements **ADR-012 Amendment A** (owner decision, 2026-09-16).
 
@@ -18,7 +18,7 @@ create → verify → official storage → verify storage → evidence → GATE 
 
 ## Provenance — what was reused vs adapted
 
-**Reused verbatim** from `veloratrade/veloratrade :: ops/velora-mgmt/backup_gate.py`:
+**Reused verbatim** from `tiralta/tiralta-site :: ops/velora-mgmt/backup_gate.py`:
 the six-field evidence contract (`backup_id`, `release_tag`, `sha256`,
 `source_commit_sha`, `verification_status`, `environment`), the
 `db-backup-<env>-` namespace, and fail-closed semantics with no skip/force path.

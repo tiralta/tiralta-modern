@@ -1,4 +1,4 @@
-# VELORA — Frontend Closure Report
+# TIRALTA — Frontend Closure Report
 
 > **Lineage note (2026-09-26, ADR-017):** closing verification (110/110, 0 CSP
 > violations) of `docs/FRONTEND_MIGRATION_FINAL_REPORT.md`, executed 2026-09-24
@@ -8,7 +8,7 @@
 
 **Execution:** Frontend closure + local preview verification (no backend expansion, no deployment)
 **Date:** 2026-09-24 (Asia/Tehran session; verification timestamps UTC)
-**Repository:** `veloratrade/velora-modern`
+**Repository:** `tiralta/tiralta-modern`
 **Authoritative prior report:** `docs/FRONTEND_MIGRATION_FINAL_REPORT.md` (§1–22) — this report closes and verifies it; it does not replace it.
 
 ---

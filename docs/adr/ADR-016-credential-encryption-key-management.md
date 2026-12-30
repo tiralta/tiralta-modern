@@ -16,14 +16,14 @@ governing it** — a gap recorded in the C-22 implementation report and confirme
 by the Program Baseline Audit. Before that gap is closed, any subsequent change
 to credential handling would have had no written contract to violate.
 
-Scope: secrets that Velora stores **on behalf of a user** to authenticate to a
+Scope: secrets that Tiralta stores **on behalf of a user** to authenticate to a
 third-party system. It does **not** govern user passwords (ADR-005), session or
 refresh tokens, email verification or reset tokens, or webhook signature
 secrets.
 
 ## Context
 
-Velora must hold broker/integration credentials so that future server-side
+Tiralta must hold broker/integration credentials so that future server-side
 capabilities (C-27 MetaAPI connect, C-29 trade sync) can authenticate as the
 user. Such a secret is **recoverable material, not a verifier**: unlike a
 password it cannot be one-way hashed, because the integration needs the
@@ -189,7 +189,7 @@ becomes a credential extraction capability.**
 The distinction is between *managing an account* and *impersonating its owner to
 a third party*. A broker credential is the latter: disclosing it would let the
 holder act as that user against an external financial system, outside anything
-Velora can audit or reverse.
+Tiralta can audit or reverse.
 
 Any future capability that needs a credential must consume it **server-side, on
 behalf of the owning user**, and must not introduce an operator-facing reveal

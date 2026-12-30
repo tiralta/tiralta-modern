@@ -6,7 +6,7 @@ Accepted — owner decision D-03 (2026-08-29): decimal-only arithmetic + scale m
 
 ## Context
 
-Velora is a trading journal. PnL, volume, commissions, and R-multiples are the
+Tiralta is a trading journal. PnL, volume, commissions, and R-multiples are the
 product. The PHP system already treats this domain with string-based arbitrary
 precision; the modern system must not regress, and must reproduce verified
 financial verdicts exactly.

@@ -1,6 +1,6 @@
 # VELORA-MODERN — Agent Operating Contract (Governance)
 
-This is the entry-point governance file for `veloratrade/velora-modern`.
+This is the entry-point governance file for `tiralta/tiralta-modern`.
 It is deliberately **governance-only**: it does not prescribe framework internals.
 
 ## Project status

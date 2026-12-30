@@ -1,7 +1,7 @@
 # Telegram Journal Client — Finalization Report (AC-10)
 
 **Date:** 2026-10-04 · **Branch:** `feat/telegram-journal-client` · **Base:** `main` @ `0e9c4d7e6e1f984287490ce02f5681c208e35c7a`
-**Head:** `1c21b571c1056efbc99d5fa21012f872b66b849b` · **Pull request:** [#9](https://github.com/veloratrade/velora-modern/pull/9) (open, base `main`, 10 commits, 66 files)
+**Head:** `1c21b571c1056efbc99d5fa21012f872b66b849b` · **Pull request:** [#9](https://github.com/tiralta/tiralta-modern/pull/9) (open, base `main`, 10 commits, 66 files)
 **Status vocabulary used below:** IMPLEMENTED / TESTED / COMMITTED / PUSHED / PR CREATED / DEPLOYED / LIVE VERIFIED — never collapsed, and each one carries its evidence.
 
 ---

@@ -1,4 +1,4 @@
-# VELORA — Full Frontend Migration Final Report
+# TIRALTA — Full Frontend Migration Final Report
 
 > **Lineage note (2026-09-26, ADR-017):** historical record of the W0–W5
 > frontend execution on branch `feat/web-full-frontend`; that branch merged to
