@@ -1,5 +1,5 @@
 // Rehash-on-login proof — Phase B (S5) with the REAL crypto stack
-// (VeloraHasher: hash-wasm Argon2id + bcryptjs) against an in-memory user
+// (TiraltaHasher: hash-wasm Argon2id + bcryptjs) against an in-memory user
 // store double.
 //
 // EVIDENCE LABEL (test honesty rule): unit-level behavior verified at the
@@ -8,8 +8,8 @@
 // documented, not hidden. No production database exists or is claimed.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { VeloraHasher } from "./hashing.js";
-import { verifyAndRehash } from "@velora/domain";
+import { TiraltaHasher } from "./hashing.js";
+import { verifyAndRehash } from "@tiralta/domain";
 
 // Canonical PHP password_hash() example vector — an independently generated
 // PHP artifact (public documentation vector; password "rasmuslerdorf", cost
@@ -18,7 +18,7 @@ const PHP_BCRYPT_2Y_COST10 =
   "$2y$10$.vGA1O9wmRjrwAVXD98HNOgsNpDczlqm3Jq7KnEd1rVAGv3Fykk1a";
 const PHP_VECTOR_PASSWORD = "rasmuslerdorf"; // public vector password, not a credential
 
-const hasher = new VeloraHasher();
+const hasher = new TiraltaHasher();
 
 // In-memory persistence boundary double (authorized local boundary).
 const store = new Map<string, { passwordHash: string }>();

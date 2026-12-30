@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const t = createTranslator("fa", ["common", "privacy"]);
   return {
-    title: t("pages.privacy.p05.title", null, "حریم خصوصی | VELORA"),
+    title: t("pages.privacy.p05.title", null, "حریم خصوصی | TIRALTA"),
     alternates: {
       canonical: "https://veloratrade.ir/privacy",
       languages: { fa: "https://veloratrade.ir/privacy", en: "https://veloratrade.ir/en/privacy", "x-default": "https://veloratrade.ir/en/privacy" },

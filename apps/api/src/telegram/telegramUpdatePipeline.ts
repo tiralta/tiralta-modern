@@ -24,7 +24,7 @@
 //
 // WHAT IT DOES NOT OWN: any business decision. It never resolves a user, never
 // writes a journal entry and never answers a user — that is `TelegramBot`'s job.
-import { classifyUpdate, telegramUpdateSchema, type TelegramUpdate, type TelegramUpdateKind } from "@velora/contracts";
+import { classifyUpdate, telegramUpdateSchema, type TelegramUpdate, type TelegramUpdateKind } from "@tiralta/contracts";
 import type { TelegramUpdateMode } from "./telegramConfig.js";
 import type { TelegramBot, UpdateOutcome } from "./telegramBot.js";
 

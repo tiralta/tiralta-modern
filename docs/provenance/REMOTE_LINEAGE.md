@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Remote repository | `https://github.com/Veloratrade/velora-modern.git` (public) |
+| Remote repository | `https://github.com/tiralta/tiralta-modern.git` (public) |
 | Remote branch | `main` |
 | Exact remote SHA (pinned) | `99e024c829db1a9be0980d8eaf8272927aa0d25d` |
 | Commit subject at pin | `chore(ops): update structure baseline for docs ops` |

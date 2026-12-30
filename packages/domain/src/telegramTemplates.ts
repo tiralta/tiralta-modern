@@ -1,5 +1,5 @@
 // Telegram post templates — the placeholder grammar, the field catalogue it may draw on,
-// and the two built-in Velora cards.
+// and the two built-in Tiralta cards.
 //
 // WHY THIS LIVES IN THE DOMAIN PACKAGE
 // The engine has to be usable from two runtimes (the Node bot process and, later, anything
@@ -196,7 +196,7 @@ export const TEMPLATE_FIELDS: Readonly<Record<string, TemplateField>> = (() => {
     // media / analysis / user
     field("chart", "تصویر چارت", "Chart image", "image", "media"),
     field("link", "لینک معامله", "Trade link", "link", "media"),
-    field("analysis", "تحلیل VELORA", "VELORA analysis", "text", "analysis"),
+    field("analysis", "تحلیل TIRALTA", "TIRALTA analysis", "text", "analysis"),
     field("title", "عنوان", "Title", "text", "user"),
   ];
   const map: Record<string, TemplateField> = {};
@@ -533,7 +533,7 @@ export const BUILT_IN_TEMPLATES: readonly TemplateDefinition[] = [
     requires: { journal: true, checklist: true, stats: false },
     body: {
       fa: [
-        "<b>VELORA | بایاس روزانه</b>",
+        "<b>TIRALTA | بایاس روزانه</b>",
         "تاریخ: {{date}}",
         "نماد: {{symbol}} · تایم‌فریم: {{timeframe}}",
         "",
@@ -551,7 +551,7 @@ export const BUILT_IN_TEMPLATES: readonly TemplateDefinition[] = [
         "{{analysis}}",
       ].join("\n"),
       en: [
-        "<b>VELORA | Daily Bias</b>",
+        "<b>TIRALTA | Daily Bias</b>",
         "Date: {{date}}",
         "Symbol: {{symbol}} · Timeframe: {{timeframe}}",
         "",
@@ -582,7 +582,7 @@ export const BUILT_IN_TEMPLATES: readonly TemplateDefinition[] = [
     requires: { journal: true, checklist: true, stats: false },
     body: {
       fa: [
-        "<b>VELORA | چک‌لیست ستاپ</b>",
+        "<b>TIRALTA | چک‌لیست ستاپ</b>",
         "{{symbol}} · {{side}} · {{timeframe}} · {{date}}",
         "تأییدشده {{checklist.confirmed}} · نامشخص {{checklist.unknown}} · بازبینی‌نشده {{checklist.unreviewed}}",
         "",
@@ -593,7 +593,7 @@ export const BUILT_IN_TEMPLATES: readonly TemplateDefinition[] = [
         "{{analysis}}",
       ].join("\n"),
       en: [
-        "<b>VELORA | Setup Checklist</b>",
+        "<b>TIRALTA | Setup Checklist</b>",
         "{{symbol}} · {{side}} · {{timeframe}} · {{date}}",
         "Confirmed {{checklist.confirmed}} · unknown {{checklist.unknown}} · unreviewed {{checklist.unreviewed}}",
         "",
@@ -617,7 +617,7 @@ export const BUILT_IN_TEMPLATES: readonly TemplateDefinition[] = [
     requires: { journal: false, checklist: false, stats: true },
     body: {
       fa: [
-        "<b>VELORA | عملکرد</b>",
+        "<b>TIRALTA | عملکرد</b>",
         "بازه: {{stats.window}}",
         "{{stats.sampled}}",
         "",
@@ -627,7 +627,7 @@ export const BUILT_IN_TEMPLATES: readonly TemplateDefinition[] = [
         "کارمزد: {{stats.totalFees}} · میانگین سود: {{stats.averageWin}} · میانگین ضرر: {{stats.averageLoss}}",
       ].join("\n"),
       en: [
-        "<b>VELORA | Performance</b>",
+        "<b>TIRALTA | Performance</b>",
         "Window: {{stats.window}}",
         "{{stats.sampled}}",
         "",

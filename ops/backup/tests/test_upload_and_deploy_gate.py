@@ -41,7 +41,7 @@ def good_evidence(payload: bytes = PAYLOAD, env: str = "staging") -> dict:
         "storage_status": "NONE",
         "stored_at": None,
         "release_tag": None,
-        "backup_repo": "veloratrade/velora-backups",
+        "backup_repo": "tiralta/tiralta-backups",
     }
 
 
@@ -128,7 +128,7 @@ class TestUploadHappyPath(unittest.TestCase):
         self.assertEqual(out["storage_status"], STORAGE_VERIFIED)
         self.assertEqual(out["stored_at"], "2026-01-01T12:00:00Z")
         self.assertTrue(out["release_tag"])
-        self.assertEqual(out["backup_repo"], "veloratrade/velora-backups")
+        self.assertEqual(out["backup_repo"], "tiralta/tiralta-backups")
 
     def test_dump_is_never_committed_to_git(self):
         """The artifact must exist ONLY as a release asset, never as metadata."""

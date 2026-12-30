@@ -3,7 +3,7 @@
 // S1 — NO fallback secret: this module never reads the process environment,
 //      never derives or substitutes a secret, and construction without a
 //      usable secret throws. Environment policy (required in production/
-//      staging, minimum length) lives in @velora/contracts
+//      staging, minimum length) lives in @tiralta/contracts
 //      validateSecurityBoot (SC-001/002).
 // S6 — secure jti: every token carries a jti generated with
 //      crypto.randomUUID() (OS CSPRNG). Math.random() is never used for any

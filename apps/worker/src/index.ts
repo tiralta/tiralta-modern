@@ -29,8 +29,8 @@ import { createPgBossQueue } from "./queue/pgBossAdapter.js";
 import { safeLogFields } from "./observability/safeLog.js";
 import { createHandlerRegistry } from "./handlers/registry.js";
 import { createMetaApiSyncHandler } from "./handlers/metaApiSyncHandler.js";
-import { DEFAULT_JOB_POLICIES, METAAPI_SYNC_JOB_CLASS } from "@velora/contracts";
-import type { MetaApiSyncPayload } from "@velora/contracts";
+import { DEFAULT_JOB_POLICIES, METAAPI_SYNC_JOB_CLASS } from "@tiralta/contracts";
+import type { MetaApiSyncPayload } from "@tiralta/contracts";
 import { runSyncTick, SYNC_TICK_JOB_CLASS } from "./scheduler/syncScheduler.js";
 import { resolveSyncCron } from "./scheduler/syncCadence.js";
 import { runFxTick, FX_TICK_JOB_CLASS, FX_RATES_JOB_CLASS, DEFAULT_FX_CRON } from "./scheduler/fxScheduler.js";
@@ -42,9 +42,9 @@ import { COPY_TICK_JOB_CLASS, DEFAULT_COPY_CRON, runCopyTick } from "./scheduler
 import { poolAggregateQuery, recomputeUserAnalytics } from "./analytics/dailyRecompute.js";
 import { ANALYTICS_RECOMPUTE_JOB_CLASS, createAnalyticsRecomputeHandler } from "./handlers/analyticsRecomputeHandler.js";
 import { ANALYTICS_TICK_JOB_CLASS, DEFAULT_ANALYTICS_CRON, runAnalyticsTick } from "./scheduler/analyticsScheduler.js";
-import { TELEGRAM_UPDATE_JOB_CLASS } from "@velora/contracts";
+import { TELEGRAM_UPDATE_JOB_CLASS } from "@tiralta/contracts";
 import { createTelegramUpdateHandler } from "./handlers/telegramUpdateHandler.js";
-import { createTelegramUpdateProcessor } from "@velora/api/src/telegram/telegramProcessorFactory.js";
+import { createTelegramUpdateProcessor } from "@tiralta/api/src/telegram/telegramProcessorFactory.js";
 
 // Explicit registration (B10-c). MetaAPI historical sync is the first — and
 // currently only — authorized production job class.

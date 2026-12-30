@@ -34,8 +34,8 @@
 // Signal DISPATCH (signal_queue → broker) is NOT implemented: it requires the
 // copy-execution path, which is a v2.5/v3.0 worker capability and cannot be
 // verified in this pass. Relationships are recorded; nothing claims to execute.
-import { fail, ok } from "@velora/contracts";
-import { computeSummary, type MetricTrade } from "@velora/domain";
+import { fail, ok } from "@tiralta/contracts";
+import { computeSummary, type MetricTrade } from "@tiralta/domain";
 import { isCheckViolation, isUniqueViolation, type QueryFn } from "../persistence/pg.js";
 import { capabilityAbsent, unauthenticated, validation } from "../routes/responses.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";

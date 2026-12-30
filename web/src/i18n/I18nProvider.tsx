@@ -23,9 +23,9 @@ export interface I18n {
   direction: Direction;
   ready: boolean;
   t: (key: string, params?: Record<string, unknown> | null, fallback?: string) => string;
-  /** Legacy `VeloraLocale.errorMessage(error, fallbackKey)` */
+  /** Legacy `TiraltaLocale.errorMessage(error, fallbackKey)` */
   errorMessage: (error: unknown, fallbackKey?: string) => string;
-  /** Legacy `VeloraLocale.status(code)` → t('status.<code>', null, code) */
+  /** Legacy `TiraltaLocale.status(code)` → t('status.<code>', null, code) */
   status: (code: unknown) => string;
   setLocale: (locale: LocaleCode) => Promise<void>;
   /** Load extra message chunks for the current page (legacy `data-i18n-features`). */
@@ -34,7 +34,7 @@ export interface I18n {
   currency: (v: unknown, c?: string, o?: Intl.NumberFormatOptions) => string;
   percent: (v: unknown, o?: Intl.NumberFormatOptions) => string;
   date: (v: unknown, o?: Intl.DateTimeFormatOptions) => string;
-  /** Legacy `VeloraLocale.dateWall` (naive wall-clock, no tz shift) */
+  /** Legacy `TiraltaLocale.dateWall` (naive wall-clock, no tz shift) */
   dateWall: (v: unknown, o?: Intl.DateTimeFormatOptions) => string;
   dateTime: (v: unknown, o?: Intl.DateTimeFormatOptions) => string;
   tradeDate: (utc: unknown, wall: unknown, o?: Intl.DateTimeFormatOptions) => string;

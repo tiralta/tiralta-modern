@@ -11,7 +11,7 @@
  *      rendering English inside the Persian UI.
  *   2. COPY THAT STOPS BEING LEGACY'S. The five strings a user actually acts on
  *      (the four status names and the subscribe button) are asserted VERBATIM
- *      against `veloratrade/veloratrade @edede31 public/locales/{fa,en}.json`.
+ *      against `tiralta/tiralta-site @edede31 public/locales/{fa,en}.json`.
  *   3. CAPABILITY THAT QUIETLY DISAPPEARS FROM THE SCREEN. Legacy's screen had
  *      three KPIs, a split open/closed list, a thread with a reopen button, a
  *      reply box HIDDEN while closed, and a `?ticket=` deep link. Each of those

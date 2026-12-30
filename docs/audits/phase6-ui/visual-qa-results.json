@@ -237,7 +237,7 @@
     {
       "name": "a role with no console permission gets the localized refusal",
       "ok": true,
-      "detail": "VELORA\nداشبورد\nحساب‌ها\nژورنال معاملات\nعملکرد\nبازارها\nاخبار\nپشتیبانی\nهوشمندی معاملات\nکیف پول\nتنظیمات\n"
+      "detail": "TIRALTA\nداشبورد\nحساب‌ها\nژورنال معاملات\nعملکرد\nبازارها\nاخبار\nپشتیبانی\nهوشمندی معاملات\nکیف پول\nتنظیمات\n"
     },
     {
       "name": "that refusal renders no tabs and no data",
@@ -285,7 +285,7 @@
     {
       "name": "a backend outage renders the localized load-failed state",
       "ok": true,
-      "detail": "VELORA\nداشبورد\nحساب‌ها\nژورنال معاملات\nعملکرد\nبازارها\nاخبار\nپشتیبانی\nهوشمندی معاملات\nکیف پول\nتنظیمات\nمدیریت\nم\nمدیر ارشد آزمون\nadm-qa-owner-17"
+      "detail": "TIRALTA\nداشبورد\nحساب‌ها\nژورنال معاملات\nعملکرد\nبازارها\nاخبار\nپشتیبانی\nهوشمندی معاملات\nکیف پول\nتنظیمات\nمدیریت\nم\nمدیر ارشد آزمون\nadm-qa-owner-17"
     },
     {
       "name": "an outage never renders fabricated numbers",

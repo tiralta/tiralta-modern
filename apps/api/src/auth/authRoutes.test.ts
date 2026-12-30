@@ -8,7 +8,7 @@ import { createApp, listen } from "../kernel/server.js";
 import { AuthService } from "./authService.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { MemoryUserStore } from "./memoryUserStore.js";
-import { VeloraHasher } from "./hashing.js";
+import { TiraltaHasher } from "./hashing.js";
 import { JwtService } from "./jwt.js";
 
 const SECRET = "auth-routes-test-secret-0123456789abcdefghij"; // 42 chars, test-only
@@ -23,7 +23,7 @@ async function withAuthServer(
   const auth = configureAuth
     ? new AuthService({
         store: new MemoryUserStore(),
-        hasher: new VeloraHasher(),
+        hasher: new TiraltaHasher(),
         jwt: JwtService.create(SECRET),
         generateVerificationToken: () => {
           const t = `route-test-verification-token-${Math.random().toString(36).slice(2)}-0123456789`;

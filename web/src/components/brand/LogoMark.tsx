@@ -1,6 +1,6 @@
 /*
  * Legacy auth-page brand logo: gold "V" mark with lgA/lgD/lgC gradients +
- * gradient "VELORA" word-mark. Markup and inline styles preserved from
+ * gradient "TIRALTA" word-mark. Markup and inline styles preserved from
  * login/register/index.html (`.brand-logo`).
  */
 import React from 'react';
@@ -77,7 +77,7 @@ export function BrandLogo() {
           WebkitTextFillColor: 'transparent',
         }}
       >
-        VELORA
+        TIRALTA
       </span>
     </Link>
   );

@@ -1,5 +1,5 @@
 /**
- * Velora staging edge — reconstructed from live behavior, 2026-10-20.
+ * Tiralta staging edge — reconstructed from live behavior, 2026-10-20.
  *
  * The Cloudflare Worker at `velora-modern-staging.<sub>.workers.dev` (uploaded manually on
  * 2026-10-06 as version `6f7dd96b…`, #3; the source had never been in the repository — that gap is

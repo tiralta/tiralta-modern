@@ -10,7 +10,7 @@
 // same as every other capability slot). The store is the same
 // PgAchievementStore / MemoryAchievementStore that already backs the unlock
 // triggers, so no second table or second source of truth is introduced.
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import { capabilityAbsent, unauthenticated } from "../routes/responses.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";
 import { PgAchievementsService } from "./achievementsService.js";

@@ -17,7 +17,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { createEngine, migrate, type MigrationEngine } from "../migrate.ts";
 import { FixedWindowRateLimiter } from "../../apps/api/src/ratelimits/rateLimiter.ts";
-import type { RateLimitStore } from "@velora/domain";
+import type { RateLimitStore } from "@tiralta/domain";
 
 const MIGRATIONS = join(import.meta.dirname, "..", "migrations");
 

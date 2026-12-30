@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import { MemoryAuditStore } from "../auth/memoryAuditStore.js";
 import { MemoryTelegramStore } from "./memoryTelegramStore.js";
 import { TelegramLinkService, hashToken, maskTelegramUserId } from "./telegramLinkService.js";
-import { telegramDeepLink } from "@velora/contracts";
+import { telegramDeepLink } from "@tiralta/contracts";
 
 const BOT = "velora_journal_bot";
 

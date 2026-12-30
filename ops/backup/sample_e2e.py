@@ -9,7 +9,7 @@ WHAT THIS IS
 
 WHAT THIS IS NOT
     It is NOT a real database backup, NOT a real upload to
-    veloratrade/velora-backups, and NOT staging or production evidence.
+    tiralta/tiralta-backups, and NOT staging or production evidence.
     No PostgreSQL, no network, no credentials are involved. The artifact is a
     fixture, clearly labelled as such.
 
@@ -75,7 +75,7 @@ def simulate_backup(tag: str, stored_at: datetime, *, corrupt: bool = False) -> 
         "storage_status": STORAGE_VERIFIED if storage_ok else "STORED",
         "stored_at": ts,
         "size_bytes": size,
-        "backup_repo": "veloratrade/velora-backups",
+        "backup_repo": "tiralta/tiralta-backups",
     }
 
 

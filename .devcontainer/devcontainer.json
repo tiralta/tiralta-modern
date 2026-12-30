@@ -1,8 +1,8 @@
 {
-  "name": "Velora Modern — Codespaces test environment",
+  "name": "Tiralta Modern — Codespaces test environment",
   "dockerComposeFile": "docker-compose.yml",
   "service": "dev",
-  "workspaceFolder": "/workspaces/velora-modern",
+  "workspaceFolder": "/workspaces/tiralta-modern",
   "forwardPorts": [3000, 8080, 5432],
   "postCreateCommand": "npm ci && npx tsx db/migrate.ts && npx tsx tools/seed-demo.ts",
   "customizations": {

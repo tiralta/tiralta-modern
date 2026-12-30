@@ -2,7 +2,7 @@
 // domain window semantics (inc 7). Injected clock → deterministic sequences.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { RATE_LIMIT_DEFAULTS } from "@velora/contracts";
+import { RATE_LIMIT_DEFAULTS } from "@tiralta/contracts";
 import { FixedWindowRateLimiter } from "./rateLimiter.js";
 import { MemoryRateLimitStore } from "./memoryRateLimitStore.js";
 

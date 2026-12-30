@@ -103,7 +103,7 @@ test("shell: no Persian leaks into the English shell", () => {
     for (const key of keys) {
       const faValue = fa(key, null, "");
       const enValue = en(key, null, "");
-      // Strings that are identical in both locales (brand names, "VELORA") are
+      // Strings that are identical in both locales (brand names, "TIRALTA") are
       // allowed to contain anything; a *translated* pair must not put Persian
       // script in front of an English reader.
       if (faValue === enValue) continue;
@@ -122,8 +122,8 @@ test("shell: the four Legacy catalog strings used by the shell are byte-faithful
     "nav.logout": { fa: "خروج", en: "Log out" },
     "common.login.to.account.8181f948": { fa: "ورود به حساب", en: "Login to Account" },
     "pages.dashboard.are.you.sure.you.want.to.logout.16e6ca9b": {
-      fa: "مطمئن هستید که می\u200cخواهید از حساب VELORA خارج شوید؟",
-      en: "Are you sure you want to logout from VELORA?",
+      fa: "مطمئن هستید که می\u200cخواهید از حساب TIRALTA خارج شوید؟",
+      en: "Are you sure you want to logout from TIRALTA?",
     },
   };
   for (const locale of LOCALES) {

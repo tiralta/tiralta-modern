@@ -1,4 +1,4 @@
-# Velora Health Check Suite (reusable) — single home of live smoke logic.
+# Tiralta Health Check Suite (reusable) — single home of live smoke logic.
 #
 # Semantic port of the PHP `healthcheck-suite.yml` responsibility, adapted to
 # the MODERN API contract (NOT the PHP contract):
@@ -168,7 +168,7 @@ jobs:
           detail_land = f'status={st}'
           try:
               body_low = body.lower()
-              has_footer = ('velora' in body_low) or ('<footer' in body_low)
+              has_footer = ('tiralta' in body_low) or ('<footer' in body_low)
               ok_land = ok_land and has_footer and len(body) > 800
               detail_land += f'; bytes={len(body)} footer={has_footer}'
               robots = hd_low2.get('x-robots-tag', '')

@@ -19,7 +19,7 @@ import {
   type AuthorityContext,
   type AppRole,
   type Permission,
-} from "@velora/contracts";
+} from "@tiralta/contracts";
 import type { AppRoleName } from "./userStore.js";
 import { MemoryAuditStore } from "./memoryAuditStore.js";
 

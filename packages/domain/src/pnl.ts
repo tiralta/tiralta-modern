@@ -19,7 +19,7 @@
 //   money fields (gross/net/risk) are scaled to currency precision BEFORE the
 //   r-multiple division (lineages divide scale-8 intermediates); sub-cent
 //   risk is undefined (risk-is-zero) rather than a scale-8-defined quotient.
-import { SCALES, type RoundingMode } from "@velora/contracts";
+import { SCALES, type RoundingMode } from "@tiralta/contracts";
 import * as D from "./decimal.js";
 
 export interface PnlInput {

@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { createApp, listen } from "../kernel/server.js";
 import { AuthService } from "./authService.js";
 import { MemoryUserStore } from "./memoryUserStore.js";
-import { VeloraHasher } from "./hashing.js";
+import { TiraltaHasher } from "./hashing.js";
 import { JwtService } from "./jwt.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 
@@ -37,7 +37,7 @@ async function withServer(
   const auth = configureAuth
     ? new AuthService({
         store: new MemoryUserStore(),
-        hasher: new VeloraHasher(),
+        hasher: new TiraltaHasher(),
         jwt: JwtService.create(SECRET),
         mail,
         appOrigin: "https://veloratrade.ir",

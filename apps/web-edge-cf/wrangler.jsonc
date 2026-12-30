@@ -1,5 +1,5 @@
 {
-  // Staging edge for the Velora web app — the reproducible description of the Worker that had been
+  // Staging edge for the Tiralta web app — the reproducible description of the Worker that had been
   // uploaded manually on 2026-10-06 (versions #1-#3; read back from
   // GET /accounts/:acc/workers/scripts/velora-modern-staging/versions). This file is the source of
   // truth from now on; see README.md for the swap policy and the fidelity caveats.

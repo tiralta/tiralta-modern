@@ -18,7 +18,7 @@ import { MemoryUserStore } from "./memoryUserStore.js";
 import { MemoryAuthEventStore } from "./memoryAuthEventStore.js";
 import { JwtService } from "./jwt.js";
 import { clampPagination, normalizeAuthEvent } from "./authEventStore.js";
-import type { PasswordHasher } from "@velora/domain";
+import type { PasswordHasher } from "@tiralta/domain";
 import type { AuthEventStore } from "./authEventStore.js";
 
 const SECRET = "sec03-test-secret-value-0123456789";

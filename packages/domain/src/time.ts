@@ -1,5 +1,5 @@
 // Time utilities — ADR-004 (Accepted, D-11): UTC-only, injectable clock.
-import { isTimestamptzString } from "@velora/contracts";
+import { isTimestamptzString } from "@tiralta/contracts";
 
 export interface Clock {
   now(): Date;

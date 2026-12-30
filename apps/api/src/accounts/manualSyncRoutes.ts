@@ -12,7 +12,7 @@
 //
 // Documented deltas are in the service's docblock (no queue row id; an explicit
 // `up-to-date` answer instead of a no-op job; the Modern validation envelope).
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import { capabilityAbsent, notFound, unauthenticated } from "../routes/responses.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";
 import type { ManualSyncService } from "./manualSyncService.js";

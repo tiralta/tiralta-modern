@@ -1,4 +1,4 @@
-// Velora Modern — Full Guard Repair: security hardening regression suite (meaningful evidence)
+// Tiralta Modern — Full Guard Repair: security hardening regression suite (meaningful evidence)
 // Each HARDENING test must prove the control on a *really mounted* handler.
 // A 503 (capability absent) is ONLY accepted when testing explicit fail-closed.
 // Otherwise the test provisions the required capability so the assertion is real.
@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { createApp, listen } from "../kernel/server.js";
 import { AuthService } from "../auth/authService.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { JwtService } from "../auth/jwt.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import type { RateLimiter } from "../ratelimits/rateLimiter.js";
@@ -27,7 +27,7 @@ async function makeAuthHarness() {
   const store = new MemoryUserStore();
   const auth = new AuthService({
     store,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     generateVerificationToken: () => {
       const t = `hardening-token-${Math.random().toString(36).slice(2)}-${Date.now()}-0123456789`;
@@ -507,7 +507,7 @@ test("HARDENING-08: rate limiting — 429 with Retry-After (mock) and production
   );
 
   // Part B: production limiter config is frozen and wired (RATE_LIMIT_DEFAULTS + FixedWindowRateLimiter)
-  const { RATE_LIMIT_DEFAULTS } = await import("@velora/contracts");
+  const { RATE_LIMIT_DEFAULTS } = await import("@tiralta/contracts");
   assert.deepEqual(RATE_LIMIT_DEFAULTS["auth:login"], { limit: 8, windowSec: 300 }, "prod login limit frozen");
   assert.deepEqual(RATE_LIMIT_DEFAULTS["auth:register"], { limit: 5, windowSec: 3600 }, "prod register limit frozen");
   // Real integration: FixedWindowRateLimiter + MemoryRateLimitStore actually throttles after the configured limit.

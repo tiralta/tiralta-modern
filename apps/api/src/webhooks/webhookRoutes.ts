@@ -14,7 +14,7 @@
 // ported: it existed to replay a fixture through the ingest path and would be a
 // production-accessible write path guarded only by the secret. Recorded as a
 // deliberate non-port in the migration report.
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import type { MetaApiWebhookService, WebhookFailureCode } from "./metaApiWebhookService.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";
 

@@ -428,10 +428,10 @@ test("the banner rasterizer states the runtime fact instead of the intent", asyn
   const raster = await bannerRasterizer();
   assert.ok(raster !== null);
   assert.equal(raster!.fontLoaded, true);
-  assert.equal(raster!.fontSource, "package:vazirmatn", "the font Velora's UI uses is the one embedded");
+  assert.equal(raster!.fontSource, "package:vazirmatn", "the font Tiralta's UI uses is the one embedded");
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420"><rect width="1080" height="420" fill="#0e1626"/>` +
-    `<text x="40" y="200" font-size="64" fill="#d4af37" font-family="Vazirmatn">بایاس روزانه VELORA ۲۶۴۴</text></svg>`;
+    `<text x="40" y="200" font-size="64" fill="#d4af37" font-family="Vazirmatn">بایاس روزانه TIRALTA ۲۶۴۴</text></svg>`;
   const png = await raster!.toPng(svg);
   assert.ok(png !== null && png.length > 2_048, "a card with text in it is never smaller than this");
   assert.equal(png!.subarray(1, 4).toString("latin1"), "PNG");

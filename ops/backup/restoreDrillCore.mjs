@@ -197,7 +197,7 @@ export function buildEvidence({ backup, plan, parity, ledger, smoke, durationsMs
     storage_status: backup.storageStatus ?? "NONE",
     stored_at: null,
     release_tag: null,
-    backup_repo: "veloratrade/velora-backups",
+    backup_repo: "tiralta/tiralta-backups",
     creation_mechanism: "pg_dump custom+gzip via ops/backup/create_pg_backup.sh",
     restore_drill: {
       drill_id: drillId,

@@ -21,7 +21,7 @@
 // withdraw it at any time. Withdrawal clears the timestamp (it does not keep a
 // "was consented" record) — the stored insights already produced remain, which
 // matches the retention model in 0017.
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import type { QueryFn } from "../persistence/pg.js";
 import { capabilityAbsent, unauthenticated } from "../routes/responses.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";

@@ -36,7 +36,7 @@
 // constraint). DELIVERY is not implemented: FCM/APNs require a service
 // credential that does not exist in this environment, and a delivery call cannot
 // be faked. Reported as PARTIALLY_IMPLEMENTED + BLOCKED(credential).
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import type { QueryFn } from "../persistence/pg.js";
 import { capabilityAbsent } from "../routes/responses.js";

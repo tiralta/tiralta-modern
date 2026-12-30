@@ -4,13 +4,13 @@
 //
 // CAPABILITY (Legacy defines WHAT): MetaAPI history-deals are individual
 // FILLS. A position is opened by one or more DEAL_ENTRY_IN fills and closed by
-// one or more DEAL_ENTRY_OUT fills sharing a positionId. Velora's trade model
+// one or more DEAL_ENTRY_OUT fills sharing a positionId. Tiralta's trade model
 // is one CLOSED round-trip. This assembler reconstructs that model from a
 // durable fill ledger WITHOUT fabricating timestamps or prices:
 //
 //   - open instant  = EARLIEST resolved IN fill  (when the position began)
 //   - close instant = LATEST  resolved OUT fill  (when it finished — anchored
-//                     by Velora's own invariant close_time >= MAX(exits))
+//                     by Tiralta's own invariant close_time >= MAX(exits))
 //   - entry/exit    = volume-weighted average over IN / OUT fill prices
 //   - volume        = Σ IN volume (the opened position size)
 //   - profit/commission/swap = sums across ALL the position's fills (IN+OUT)

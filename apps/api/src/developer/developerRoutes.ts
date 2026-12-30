@@ -34,7 +34,7 @@
 // ML PREDICTIONS are a READ of a table a Python microservice writes; the
 // microservice itself is out of scope for this backend pass and is reported as
 // such. No prediction is ever computed here.
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import { createHash, randomBytes } from "node:crypto";
 import type { QueryFn } from "../persistence/pg.js";
 import { capabilityAbsent, unauthenticated, validation } from "../routes/responses.js";

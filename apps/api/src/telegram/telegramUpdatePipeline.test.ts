@@ -13,7 +13,7 @@
 // class: the seam under test is the handoff, not the bot.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { TelegramUpdate } from "@velora/contracts";
+import type { TelegramUpdate } from "@tiralta/contracts";
 import {
   TelegramUpdatePipeline,
   type AcceptResult,

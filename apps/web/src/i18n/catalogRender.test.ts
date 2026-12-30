@@ -60,8 +60,8 @@ test("the Persian strings are Persian and the English strings are not — checke
       const hasArabic = ARABIC_SCRIPT.test(value);
       if (locale === "fa") {
         // Brand names and pure-symbol strings are allowed to be non-Persian.
-        if (/^(Telegram|Velora|XAUUSD|\{\{.*\}\})$/.test(value)) continue;
-        assert.ok(hasArabic || /^[\s\d{}:.,!?%‑–—-]*$/.test(value) || /Start|Velora|Telegram/.test(value), `fa:${key} has no Persian text: ${JSON.stringify(value)}`);
+        if (/^(Telegram|Tiralta|XAUUSD|\{\{.*\}\})$/.test(value)) continue;
+        assert.ok(hasArabic || /^[\s\d{}:.,!?%‑–—-]*$/.test(value) || /Start|Tiralta|Telegram/.test(value), `fa:${key} has no Persian text: ${JSON.stringify(value)}`);
       } else {
         assert.ok(!hasArabic, `en:${key} contains Persian text: ${JSON.stringify(value)}`);
       }

@@ -15,9 +15,9 @@
 // MIME CONTRACT: the caller declares the type in `Content-Type`; the service
 // validates it against the whitelist and refuses anything else. The declared
 // type is what is stored (0015 constrains it to the same whitelist), and the
-// bytes are not decoded — Velora stores an opaque object, it does not process
+// bytes are not decoded — Tiralta stores an opaque object, it does not process
 // images in the request path.
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import { AttachmentError, MAX_ATTACHMENT_BYTES, type AttachmentService } from "./attachmentService.js";
 import { capabilityAbsent, notFound, unauthenticated } from "../routes/responses.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";

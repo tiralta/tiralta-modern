@@ -13,8 +13,8 @@
 // (signal, attempt) — while a signal that returns to the due set after a
 // backoff produces a NEW key and is therefore enqueued again. A key without the
 // attempt counter would be deduplicated forever and the signal would stall.
-import { DEFAULT_JOB_POLICIES } from "@velora/contracts";
-import type { SafeJobDescriptor } from "@velora/contracts";
+import { DEFAULT_JOB_POLICIES } from "@tiralta/contracts";
+import type { SafeJobDescriptor } from "@tiralta/contracts";
 import type { QueuePort } from "../queue/QueuePort.js";
 import { COPY_SIGNAL_JOB_CLASS } from "../copytrading/copyDispatchHandler.js";
 import type { DispatchableSignal, SignalQueue } from "../copytrading/signalQueue.js";

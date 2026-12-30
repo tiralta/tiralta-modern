@@ -46,7 +46,7 @@
 // `wins + losses + breakeven = trades_count` exactly (0016 allows <=, we write
 // =). Money is scale 2, ratios scale 4, and `max_drawdown` is the largest
 // peak-to-trough decline of the intra-bucket cumulative PnL series.
-import { computeAggregate, type MetricTrade } from "@velora/domain";
+import { computeAggregate, type MetricTrade } from "@tiralta/domain";
 
 /**
  * Narrow query port (the worker does not import the API's persistence layer).

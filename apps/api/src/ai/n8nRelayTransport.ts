@@ -1,11 +1,11 @@
 // The n8n Gemini relay transport — Legacy's region-block workaround, kept.
 //
-// WHY THIS EXISTS (Legacy's own words, `N8nGeminiRelayTransport.php`): "Velora
+// WHY THIS EXISTS (Legacy's own words, `N8nGeminiRelayTransport.php`): "Tiralta
 // staging cannot reach generativelanguage.googleapis.com directly (Google
 // frontend returns 403 for the host's network). The active n8n workflow
-// 'VELORA — Gemini Vision Extraction Relay' forwards requests to Gemini from n8n
+// 'TIRALTA — Gemini Vision Extraction Relay' forwards requests to Gemini from n8n
 // Cloud. This transport keeps that hop swappable: set GEMINI_ROUTE=direct (or
-// remove the route) and Velora talks to Gemini directly again — no code change,
+// remove the route) and Tiralta talks to Gemini directly again — no code change,
 // no deploy."
 //
 // That is a real operational capability, not an integration invented here: the

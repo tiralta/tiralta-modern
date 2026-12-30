@@ -12,10 +12,10 @@
 //
 // WHY THE PORT ALSO CARRIES IDENTITY + DRAFT + CHANNEL METHODS
 //   They are all "the Telegram client's own state" and they all share the same
-//   ownership rule (every row names a Velora user). Splitting them into four
+//   ownership rule (every row names a Tiralta user). Splitting them into four
 //   ports would multiply composition-root wiring without creating a boundary
 //   anything could be swapped across independently.
-import type { JournalDraftFields } from "@velora/domain";
+import type { JournalDraftFields } from "@tiralta/domain";
 
 export interface TelegramIdentityRecord {
   readonly id: string;

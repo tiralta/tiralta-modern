@@ -55,7 +55,7 @@ class FakeApi {
     return { status: this.memberStatus, canPostMessages: this.canPost, canSendMessages: this.canPost };
   }
   async getChat(chatId: string) {
-    return { id: chatId, type: "channel" as const, title: "Velora Journal" };
+    return { id: chatId, type: "channel" as const, title: "Tiralta Journal" };
   }
   async answerCallbackQuery(): Promise<void> {}
   async getFile(fileId: string) {
@@ -148,7 +148,7 @@ async function build(
     await store.upsertChannel({
       userId: USER,
       chatId: CHAT,
-      title: "Velora Journal",
+      title: "Tiralta Journal",
       chatType: "channel",
       status: "ACTIVE",
       canPost: true,

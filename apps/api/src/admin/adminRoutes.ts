@@ -30,8 +30,8 @@
 // widening a CHECK constraint would be a schema change. This pass therefore
 // does not attempt to write them; the finding is recorded for the Owner instead
 // of being resolved silently.
-import { fail, ok } from "@velora/contracts";
-import { canAct } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
+import { canAct } from "@tiralta/contracts";
 import type { QueryFn } from "../persistence/pg.js";
 import { capabilityAbsent, forbidden, unauthenticated } from "../routes/responses.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";

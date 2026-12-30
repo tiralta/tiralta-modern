@@ -4,7 +4,7 @@
 // Ownership is enforced by the (accountId, userId) read, so a foreign account is
 // the same non-disclosing 404 as a missing one — identical to every other
 // ownership-scoped resource in this codebase.
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import { capabilityAbsent, unauthenticated } from "../routes/responses.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";
 

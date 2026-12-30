@@ -1,4 +1,4 @@
-# VELORA-MODERN — Security Policy (Phase 0)
+# TIRALTA-MODERN — Security Policy (Phase 0)
 
 Mandatory baseline. Violations are release blockers, not style issues.
 

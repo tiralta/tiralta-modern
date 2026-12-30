@@ -18,7 +18,7 @@
 // for rate limits; a silent internal retry would stack latency onto a webhook
 // response and hide the limit from the caller. The client surfaces the value and
 // the caller decides.
-import type { TelegramUpdate } from "@velora/contracts";
+import type { TelegramUpdate } from "@tiralta/contracts";
 import type { SecretValue } from "./telegramConfig.js";
 
 const API_BASE = "https://api.telegram.org";
@@ -206,7 +206,7 @@ export interface TelegramBotApi {
   /**
    * `photo` is either a reference Telegram already holds (a `file_id` or an https URL — sent as JSON)
    * or bytes to upload (sent as `multipart/form-data`). The two shapes exist because a chart the user
-   * forwarded and a banner Velora just rasterized are different situations: only the second one has a
+   * forwarded and a banner Tiralta just rasterized are different situations: only the second one has a
    * reference to name.
    */
   sendPhoto(chatId: string, photo: string | PhotoUpload, options?: SendPhotoOptions): Promise<SendMessageResult>;

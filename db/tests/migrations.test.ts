@@ -33,7 +33,7 @@ test("canonical email: write-time canonicalization + plain UNIQUE (ADR-003/D-02)
     );
     // …mixed-case input converges to the canonical form BEFORE the write,
     // so it must also collide (application-layer canonicalization is the gate).
-    const { canonicalEmail } = await import("@velora/contracts");
+    const { canonicalEmail } = await import("@tiralta/contracts");
     const canonical = canonicalEmail("  Owner@Velora.IR ");
     assert.equal(canonical, "owner@velora.ir");
     await assert.rejects(
@@ -929,7 +929,7 @@ test("0037 templates and outbox posts: one current version per name, approval bo
     const otherUid = (other.rows as { id: string | number }[])[0]!.id;
     const ch = await engine.query(
       `INSERT INTO telegram_channels (user_id, chat_id, title, chat_type, status, can_post, verified_at)
-       VALUES ($1, -100123, 'Velora Test', 'channel', 'ACTIVE', true, now()) RETURNING id`,
+       VALUES ($1, -100123, 'Tiralta Test', 'channel', 'ACTIVE', true, now()) RETURNING id`,
       [uid],
     );
     const channelId = (ch.rows as { id: string }[])[0]!.id;

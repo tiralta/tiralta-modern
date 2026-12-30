@@ -25,7 +25,7 @@ import assert from "node:assert/strict";
 import { createApp, listen } from "../kernel/server.js";
 import { AuthService } from "../auth/authService.js";
 import { JwtService } from "../auth/jwt.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
 import { MemoryAuditStore } from "../auth/memoryAuditStore.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
@@ -65,7 +65,7 @@ async function withServer(
   const audit = new MemoryAuditStore();
   const auth = new AuthService({
     store,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(JWT_SECRET),
     generateVerificationToken: () => {
       const t = `console-verification-${Math.random().toString(36).slice(2)}-0123456789`;
@@ -83,12 +83,12 @@ async function withServer(
   const ownership = new OwnershipService({
     ownership: ownershipStore,
     users: store,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     audit,
   });
   const users = new AdminUserService({
     store,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     audit,
     getSystemOwnerUserId: async () => (await ownershipStore.getOwnership())?.ownerUserId ?? null,
   });

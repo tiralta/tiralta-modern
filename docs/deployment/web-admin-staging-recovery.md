@@ -216,12 +216,12 @@ Unblocking options, all owner-side (none of them invented here):
    credentials exist.
 2. **DB-level provisioning** with the owner's Neon staging credentials: a `users` row with `role='admin'`,
    `status='active'`, `email_verified_at` set and a `password_hash` produced by the app's own
-   `VeloraHasher` — so the password policy is respected rather than bypassed. Then the login/session/RBAC
+   `TiraltaHasher` — so the password policy is respected rather than bypassed. Then the login/session/RBAC
    rows above can be executed live.
 3. **A reviewed ops script** that performs (2) with the app's own hasher. Not written here: it creates an
    account, which is an owner decision, not an agent one.
 
 Still open, unrelated to the above: **migration 0042** is absent from Neon (bot post-edit/result screens,
-not the panel), and rebuilding the panel needs `npm run cf:build -w @velora/web` on a ≥4 GB machine followed
+not the panel), and rebuilding the panel needs `npm run cf:build -w @tiralta/web` on a ≥4 GB machine followed
 by `npx wrangler deploy` from `apps/web`.
 

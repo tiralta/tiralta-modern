@@ -3,8 +3,8 @@
 // (RATE_LIMIT_DEFAULTS — single source, PHP-verified values); window
 // mechanics (store upsert + decision + Retry-After) come from PHP
 // Core/RateLimiter.php via the pure domain logic.
-import { RATE_LIMIT_DEFAULTS, type RateLimitKey } from "@velora/contracts";
-import { evaluateRateLimit, type RateLimitDecision, type RateLimitStore } from "@velora/domain";
+import { RATE_LIMIT_DEFAULTS, type RateLimitKey } from "@tiralta/contracts";
+import { evaluateRateLimit, type RateLimitDecision, type RateLimitStore } from "@tiralta/domain";
 
 export interface RateLimiter {
   /** Count one attempt for the route key from this client IP and decide. */

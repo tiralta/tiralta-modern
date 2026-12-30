@@ -1,7 +1,7 @@
 // Blog content data — AC-32 (MG-FRONTEND-SURFACES + MG-I18N-COVERAGE).
 //
 // PROVENANCE: the ordered message keys below are the `data-i18n` sequence of
-// Legacy's own blog pages (veloratrade/veloratrade @edede31
+// Legacy's own blog pages (tiralta/tiralta-site @edede31
 // `blog/<slug>/index.html`), de-duplicated, with the page CHROME keys (brand,
 // login, footer) removed — those belong to the shell, not the article. The
 // strings themselves live in the `blog` + `common` catalogs (byte copies of

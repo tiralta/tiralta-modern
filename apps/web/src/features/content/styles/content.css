@@ -2,7 +2,7 @@
  * Content-page styles — AC-32 (privacy / terms / blog / checkout + the
  * performance / wallet / intelligence / markets / news app surfaces).
  *
- * Design language is the Velora system (obsidian #04050a base, gold #e9c45c,
+ * Design language is the Tiralta system (obsidian #04050a base, gold #e9c45c,
  * dark glass panels) — the same tokens the (app) shell and the landing page
  * use. Public pages live outside the (app) layout, so they carry their own
  * sheet; classes reuse the landing/auth conventions rather than inventing a

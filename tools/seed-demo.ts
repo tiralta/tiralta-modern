@@ -1,4 +1,4 @@
-// Demo-data seeder for the Velora Modern Codespaces / local test environment.
+// Demo-data seeder for the Tiralta Modern Codespaces / local test environment.
 //
 // ⚠️ TEST-ONLY. Seeds a small, deterministic set of demo users, accounts and
 // trades into the test Postgres so the stack is usable immediately after

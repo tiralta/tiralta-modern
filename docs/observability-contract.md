@@ -1,4 +1,4 @@
-# VELORA-MODERN — Observability Contract
+# TIRALTA-MODERN — Observability Contract
 
 ## Naming conventions
 

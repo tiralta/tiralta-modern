@@ -20,7 +20,7 @@
 // update has been fully handled. A crash mid-batch therefore re-delivers the
 // batch on restart, and the `telegram_updates` claim turns each re-delivery into
 // an `ignored` outcome instead of a second journal entry or a re-spent token.
-import type { TelegramUpdate } from "@velora/contracts";
+import type { TelegramUpdate } from "@tiralta/contracts";
 import type { TelegramBotApi } from "./telegramApi.js";
 import type { TelegramUpdatePipeline } from "./telegramUpdatePipeline.js";
 

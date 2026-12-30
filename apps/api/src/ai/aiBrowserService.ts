@@ -14,7 +14,7 @@
  * WHAT THIS IS NOT. It is not a proxy. The service can only be pointed at http(s) pages on hosts the
  * caller is allowed to name, the destination is vetted before the request is built (no private address,
  * no credentials in the URL, no non-http scheme), and a page's own redirects are not followed by us.
- * It never sends a Velora credential to a third-party origin: the only header on the request is the
+ * It never sends a Tiralta credential to a third-party origin: the only header on the request is the
  * browser service's own token, and the target URL carries nothing.
  */
 import { defaultToolProvider, TOOL_BUDGETS, type ToolCapabilityEvidence, type ToolProviderDefinition } from "./aiToolCatalog.js";

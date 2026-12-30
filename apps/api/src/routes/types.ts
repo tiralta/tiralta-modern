@@ -15,7 +15,7 @@
 // body readers are kernel-owned so the 1 MiB cap and the JSON-object rule stay
 // identical to the Phase C surface.
 import type { IncomingMessage } from "node:http";
-import type { AppRole } from "@velora/contracts";
+import type { AppRole } from "@tiralta/contracts";
 import type { ApiConfig } from "../kernel/server.js";
 
 /** Identical shape to the kernel's own `RouteResult`. */

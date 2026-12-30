@@ -29,9 +29,9 @@ why the current staging behavior was NOT re-painted this round: the live #3 work
 **Run it:**
 
 ```bash
-npm run types -w @velora/web-edge-cf     # tsc --noEmit
-npm run test  -w @velora/web-edge-cf     # node --test via tsx
-npm run build -w apps/web && npm run assets -w @velora/web-edge-cf   # when staging assets
+npm run types -w @tiralta/web-edge-cf     # tsc --noEmit
+npm run test  -w @tiralta/web-edge-cf     # node --test via tsx
+npm run build -w apps/web && npm run assets -w @tiralta/web-edge-cf   # when staging assets
 CONFIRM_EDGE_DEPLOY=yes TOKEN_FILE=/tmp/velora_cf_token ./deploy.sh  # the swap; owner-gated
 ```
 

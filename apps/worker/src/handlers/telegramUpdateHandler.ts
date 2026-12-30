@@ -27,7 +27,7 @@
 // enqueues, which is what makes its early 200 safe. The processor calls
 // `processClaimed` on an already-claimed update; its durable processing-start
 // marker makes a worker replay after a crash a no-op before business side effects.
-import { telegramUpdateSchema, type TelegramUpdate, type TelegramUpdatePayload } from "@velora/contracts";
+import { telegramUpdateSchema, type TelegramUpdate, type TelegramUpdatePayload } from "@tiralta/contracts";
 import type { QueuedJob } from "../queue/QueuePort.js";
 import { ClassifiedError } from "../observability/safeError.js";
 

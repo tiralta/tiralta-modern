@@ -145,7 +145,7 @@ export default function ConnectAccountPage() {
             </div>
             <div className="security-strip">
               <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 8.8 7 10 4-1.2 7-5.4 7-10V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></svg>
-              <span><b><span>{t('pages.accounts.connect.p05.read_only_access', null, 'دسترسی فقط خواندنی')}</span></b> <span>{t('pages.accounts.connect.p05.no_trade_withdrawal', null, '— VELORA هیچ‌گاه اجازه معامله یا برداشت از حساب شما را ندارد.')}</span></span>
+              <span><b><span>{t('pages.accounts.connect.p05.read_only_access', null, 'دسترسی فقط خواندنی')}</span></b> <span>{t('pages.accounts.connect.p05.no_trade_withdrawal', null, '— TIRALTA هیچ‌گاه اجازه معامله یا برداشت از حساب شما را ندارد.')}</span></span>
             </div>
           </div>
 

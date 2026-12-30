@@ -13,7 +13,7 @@
 // SAME storage scaling the service applies (prices/volume/contract at scale 8,
 // commission/swap at scale 2). If those ever diverge, this is the place to fix —
 // the API's tradeService is the other side of the same contract.
-import { computePnl, fromString, rescale, toString, type PnlResult } from "@velora/domain";
+import { computePnl, fromString, rescale, toString, type PnlResult } from "@tiralta/domain";
 
 export interface PreviewInput {
   readonly direction: "buy" | "sell";

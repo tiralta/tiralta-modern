@@ -7,7 +7,7 @@ import { AuthError } from "../auth/authService.js";
 import { AdminUserService } from "../auth/adminUserService.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
 import { MemoryAuditStore } from "../auth/memoryAuditStore.js";
-import type { AuthorityContext } from "@velora/contracts";
+import type { AuthorityContext } from "@tiralta/contracts";
 import {
   AdminConsoleService,
   MAX_RANGE_DAYS,

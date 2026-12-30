@@ -24,7 +24,7 @@ it proves nothing about any other host, and it stays true here.
 ## 3. Bare-metal / VM without Docker
 
 ```bash
-git clone https://github.com/tiralta/tiralta-modern && cd velora-modern
+git clone https://github.com/tiralta/tiralta-modern && cd tiralta-modern
 npm ci
 npm run build                                  # packages/contracts + packages/domain
 npm run build -w apps/web                      # production Next build; serve with:

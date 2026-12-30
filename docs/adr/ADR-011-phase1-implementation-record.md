@@ -17,7 +17,7 @@ Gate 3B (production hosting) remains **BLOCKED 0/20** throughout.
 | Trade ledger | Event union + ownership matrix + optimistic versioning + exit over-allocation guard + tombstones + idempotent fold; DB mirror via CHECK + trigger | ADR-002/D-01 |
 | Schema | `0001_core.sql`: canonical email UNIQUE, NUMERIC(20,8)/(20,2) scales, `timestamptz`/UTC + dual trading timestamps, append-only event log, webhook raw archive + dedupe | ADR-001/002/003/004/008 |
 | Roles | `app_readwrite` / `velora_worker` / `velora_migrator` / `velora_readonly`; append-only revokes on ledger tables | ADR-010/D-15 |
-| Auth | `VeloraHasher`: bcryptjs verify (migrated `$2y$`) + hash-wasm Argon2id **m=19456,t=2,p=1**; rehash policy in domain | ADR-005/D-04 |
+| Auth | `TiraltaHasher`: bcryptjs verify (migrated `$2y$`) + hash-wasm Argon2id **m=19456,t=2,p=1**; rehash policy in domain | ADR-005/D-04 |
 | Queue | `QueuePort` abstraction; deterministic `MemoryQueue`; pg-boss adapter (pinned major); runner enforces timeout/retry/DLQ | ADR-007/D-13 |
 | API kernel | node:http thin shell: B-8 envelope, `/health` C-01, readiness, locale+cache headers C-02/C-03, logout origin guard, CSP nonce, request-id | ADR-006/009 + C-01/02/03 |
 | Web kernel | Locale routing decisions incl. `/en` → 308 `/en/`; no alternative URL structures | ADR-009/D-14 |

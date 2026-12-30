@@ -43,7 +43,7 @@ import {
   type BannerResult,
   type TemplateLocale,
   type TemplateValues,
-} from "@velora/domain";
+} from "@tiralta/domain";
 import type { TelegramBotApi, TelegramFileRef } from "./telegramApi.js";
 import { botCanPostIn, TelegramApiError } from "./telegramApi.js";
 import type { PostClaimResult, TelegramChannelRecord, TelegramPostRecord, TelegramStore, TelegramTemplateRecord, TemplateSaveResult } from "./telegramStore.js";
@@ -814,7 +814,7 @@ export class TelegramPostError extends Error {
 function bannerTitle(key: string, locale: TemplateLocale): string {
   const found = builtinTemplate(key);
   if (found !== null) return found.name[locale];
-  return locale === "fa" ? "پست VELORA" : "VELORA post";
+  return locale === "fa" ? "پست TIRALTA" : "TIRALTA post";
 }
 
 /** The banner shows exactly the fields the card shows, in the same order — no extra claims. */
@@ -844,7 +844,7 @@ function bannerRows(values: TemplateValues, missing: readonly string[], locale: 
 }
 
 function footnote(source: TemplateSource, locale: TemplateLocale): string {
-  const label = source.kind === "builtin" ? `VELORA · ${source.key} v${source.version}` : `VELORA · ${source.key} v${source.version}`;
+  const label = source.kind === "builtin" ? `TIRALTA · ${source.key} v${source.version}` : `TIRALTA · ${source.key} v${source.version}`;
   return locale === "fa" ? `${label} · فقط دادهٔ ثبت‌شده` : `${label} · recorded data only`;
 }
 

@@ -1,4 +1,4 @@
-# Velora Health Check (staging) — manual + reusable staging smoke.
+# Tiralta Health Check (staging) — manual + reusable staging smoke.
 #
 # Port of PHP `healthcheck-staging.yml`: manual dispatch, guard probes ON by
 # default on staging (side-effect-free by construction). Target origin comes

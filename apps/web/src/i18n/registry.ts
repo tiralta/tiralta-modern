@@ -2,7 +2,7 @@
  * Locale registry — the ONE owner of per-locale presentation metadata (Stage 1 §G).
  * Values are identical to Legacy `public/assets/velora-locale-registry.js`
  * (manifest version 2026.08.30.2). The locale *set* itself is owned by
- * @velora/contracts (`Locale`); this module only adds presentation facts.
+ * @tiralta/contracts (`Locale`); this module only adds presentation facts.
  */
 import type { Locale } from "../contracts";
 

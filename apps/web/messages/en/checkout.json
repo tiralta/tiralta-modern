@@ -26,7 +26,7 @@
     "pages.checkout.p05.rial_body": "Secure rial gateway for users in Iran",
     "pages.checkout.p05.rial_result": "The secure rial gateway will open in the next step.",
     "pages.checkout.p05.rial_title": "Online rial payment",
-    "pages.checkout.p05.title": "Complete your Professional subscription — VELORA",
+    "pages.checkout.p05.title": "Complete your Professional subscription — TIRALTA",
     "surface.billingOff": "Billing is not configured on this deployment (BILLING_NOT_CONFIGURED).",
     "surface.loginRequired": "You must sign in to continue.",
     "surface.providerNote": "Modern checkout is provider-backed (Stripe). The Legacy rial and crypto methods have no connected provider and are preserved for vocabulary parity only."

@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════════════════════
--- VELORA — MODERN TARGET SCHEMA · consolidated DDL snapshot
+-- TIRALTA — MODERN TARGET SCHEMA · consolidated DDL snapshot
 -- Generated from a live PGlite (PostgreSQL 16 semantics) run of db/migrations/
 -- Migrations applied: 22 (0001_core.sql … 0022_legacy_contract_parity.sql)
 -- Tables: 37 application tables (schema_migrations omitted)

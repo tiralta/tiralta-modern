@@ -9,7 +9,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { PgCryptoHasher, PGCRYPTO_BCRYPT_COST } from "./pgCryptoHasher.js";
-import { VeloraHasher } from "../../api/src/auth/hashing.js";
+import { TiraltaHasher } from "../../api/src/auth/hashing.js";
 
 /** Records every statement and replays a scripted answer. */
 const scripted = (answers: Array<Array<Record<string, unknown>>>) => {
@@ -66,7 +66,7 @@ test("an unknown hash format never reaches the database and never verifies", asy
 
 test("legacy Argon2id rows still verify through the in-worker fallback", async () => {
   // A hash produced by the Node hasher: the Worker must accept it even though it stores bcrypt now.
-  const argon2Hash = await new VeloraHasher().hash("Correct-Horse-Battery-9");
+  const argon2Hash = await new TiraltaHasher().hash("Correct-Horse-Battery-9");
   const { hasher, calls } = scripted([]);
   assert.equal(await hasher.verify("Correct-Horse-Battery-9", argon2Hash), true);
   assert.equal(await hasher.verify("wrong-password", argon2Hash), false);

@@ -10,7 +10,7 @@
 // or trade is a single non-disclosing 404. A trade that does not exist and a
 // trade owned by somebody else are indistinguishable to the caller — which is
 // the same rule the Phase C trade routes already follow.
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import { TagError, validateTagInput, type TagStore } from "./tagService.js";
 import { capabilityAbsent, notFound, unauthenticated } from "../routes/responses.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";

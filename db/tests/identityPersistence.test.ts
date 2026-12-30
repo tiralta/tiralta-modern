@@ -15,7 +15,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { createEngine, migrate, type MigrationEngine } from "../migrate.ts";
 import { AuthService } from "../../apps/api/src/auth/authService.ts";
-import { VeloraHasher } from "../../apps/api/src/auth/hashing.ts";
+import { TiraltaHasher } from "../../apps/api/src/auth/hashing.ts";
 import { JwtService } from "../../apps/api/src/auth/jwt.ts";
 import type {
   UserStore,
@@ -361,7 +361,7 @@ async function freshHarness(): Promise<{
   const tokens: string[] = [];
   const service = new AuthService({
     store: new PgliteUserStore(engine),
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     generateVerificationToken: () => {
       const t = `pglite-verification-token-${tokens.length + 1}-0123456789abcdef`;

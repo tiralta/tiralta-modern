@@ -1,4 +1,4 @@
-# VELORA-MODERN — Production Hosting Validation Checklist (Gate 3B — NOT a deployment)
+# TIRALTA-MODERN — Production Hosting Validation Checklist (Gate 3B — NOT a deployment)
 
 **Scope (owner governance correction, 2026-08-31):** this checklist validates the
 **production** hosting environment only (Gate 3B). It **does not gate the start of
@@ -8,7 +8,7 @@ as production evidence. Nothing in this file may be marked PASS on dev/staging
 results.
 
 **Production-host status:** «No production host currently exists for
-`velora-modern`. This is a planning/infrastructure decision, not a failed
+`tiralta-modern`. This is a planning/infrastructure decision, not a failed
 validation result.»
 
 **Authorization: GRANTED** — owner decision D-09 (2026-08-29). Evidence gathering

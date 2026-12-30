@@ -203,7 +203,7 @@ The version caveat from the pre-dispatch draft is **resolved**: the battery was 
 3. Explicit persistent-volume verification.
 4. A decision on how `roles-bootstrap.sql`/`roles.sql` are applied at deploy time, and migrations running as `velora_migrator`.
 5. Backup/restore drill on the staging DB, including the re-apply-`roles.sql` step above.
-6. No real Velora user/trading data.
+6. No real Tiralta user/trading data.
 
 ---
 

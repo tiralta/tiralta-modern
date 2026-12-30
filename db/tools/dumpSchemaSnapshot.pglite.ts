@@ -18,7 +18,7 @@ const tables = (await q(`SELECT c.relname AS t FROM pg_class c JOIN pg_namespace
 const out: string[] = [];
 const applied = (await q("SELECT name FROM schema_migrations ORDER BY name")).map(r => String(r.name));
 out.push(`-- ═══════════════════════════════════════════════════════════════════════════════`,
-`-- VELORA — MODERN TARGET SCHEMA · consolidated DDL snapshot`,
+`-- TIRALTA — MODERN TARGET SCHEMA · consolidated DDL snapshot`,
 `-- Generated from a live PGlite (PostgreSQL 16 semantics) run of db/migrations/`,
 `-- Migrations applied: ${applied.length} (${applied[0]} … ${applied[applied.length-1]})`,
 `-- Tables: ${tables.length} application tables (schema_migrations omitted)`,

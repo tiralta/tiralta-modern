@@ -153,7 +153,7 @@ test("LINK RACE: two Telegram identities consume one token at the same instant �
 
     // Audit trail: EXACTLY ONE completed link — a race must not be able to write
     // two success rows. The loser of a SPENT token is deliberately NOT audited
-    // (there is no Velora actor to attribute it to, and a spent-token probe is
+    // (there is no Tiralta actor to attribute it to, and a spent-token probe is
     // unauthenticated input — the same reason a junk token writes nothing), so the
     // trail must show one success and no phantom failure.
     const audit = await h.audit.list();
@@ -395,7 +395,7 @@ test("AUDIT UNDER RACE: the trail has no gap and no duplicate when the same acti
     const audit = await h.audit.list();
     const completed = audit.filter((r) => r.action === "TELEGRAM_LINK_COMPLETED");
     assert.equal(completed.length, 1, "a double attempt must not double the success trail");
-    // The actor is the Velora ACCOUNT — never the Telegram id, which is not an
+    // The actor is the Tiralta ACCOUNT — never the Telegram id, which is not an
     // actor in this system — and no row may contain token material.
     assert.equal(completed[0]!.actorUserId, userId);
     const serialized = JSON.stringify(audit);

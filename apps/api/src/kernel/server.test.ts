@@ -6,7 +6,7 @@ import type { Server } from "node:http";
 import { AuthService } from "../auth/authService.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { JwtService } from "../auth/jwt.js";
 
 async function withKernelServer(
@@ -19,7 +19,7 @@ async function withKernelServer(
     opts.withAuth === true
       ? new AuthService({
           store: new MemoryUserStore(),
-          hasher: new VeloraHasher(),
+          hasher: new TiraltaHasher(),
           jwt: JwtService.create("server-test-auth-secret-0123456789abcdef"),
           mail: new LogMailProvider(), // explicit offline outbox — never a silent no-op
       })

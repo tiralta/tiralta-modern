@@ -16,7 +16,7 @@ owner with secret-safety rules that hold under either visibility.
 
 ## Verified Evidence
 
-- `velora-modern` verified via GitHub API (2026-08-29): **public, empty**, no branches.
+- `tiralta-modern` verified via GitHub API (2026-08-29): **public, empty**, no branches.
 - PHP delivery model (VERIFIED docs): allow-list FTP package, 11 guards, backup
   artifact, manual dispatch, Actions cost-guarded — an artifact-of-constraints
   pipeline (FTP-only host, OC-1/OC-2) that must NOT be reproduced.
@@ -29,7 +29,7 @@ owner with secret-safety rules that hold under either visibility.
 
 - Monorepo (`apps/web`, `apps/api`, `apps/worker` thin; `packages/domain` holds
   business logic; `packages/contracts` the schema source).
-- **`velora-modern` = PUBLIC — owner decision D-06 (revised 2026-08-29).**
+- **`tiralta-modern` = PUBLIC — owner decision D-06 (revised 2026-08-29).**
   PRIVATE was originally proposed; the owner explicitly revised the decision to
   keep the repository public. This is an intentional, approved posture — not a
   pending action. **Boundary that survives the revision:** visibility policy and

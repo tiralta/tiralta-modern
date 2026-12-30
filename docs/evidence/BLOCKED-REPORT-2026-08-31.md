@@ -71,6 +71,6 @@ original row IDs.)
 
 No production database touched · no DNS/TLS changes · no firewall changes ·
 no infrastructure provisioned · no n8n/MetaApi/Gemini/Resend configuration
-changed · no Velora deployment · no Phase 1 work · no push · no secrets
+changed · no Tiralta deployment · no Phase 1 work · no push · no secrets
 handled. Registry reachability, throttling, OCR-sized pull, and the PostgreSQL
 restore drill were **NOT TESTED** — they require the candidate host.

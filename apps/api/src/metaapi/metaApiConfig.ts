@@ -19,7 +19,7 @@
 //
 //   These are three distinct secrets with three distinct owners (ADR-014 §1):
 //   CREDENTIAL_MASTER_KEY protects the credential store, METAAPI_PLATFORM_TOKEN
-//   authenticates Velora to MetaAPI, and a user's broker password authenticates
+//   authenticates Tiralta to MetaAPI, and a user's broker password authenticates
 //   that user's account. This module touches only the second, and MUST NOT be
 //   used to resolve either of the others.
 

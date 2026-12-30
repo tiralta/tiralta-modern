@@ -14,7 +14,7 @@ import assert from "node:assert/strict";
 import { createApp, listen } from "../kernel/server.js";
 import { AuthService } from "../auth/authService.js";
 import { JwtService } from "../auth/jwt.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { MemoryAuditStore } from "../auth/memoryAuditStore.js";
@@ -34,7 +34,7 @@ import { TelegramUpdatePipeline } from "./telegramUpdatePipeline.js";
 import { resolveTelegramConfig } from "./telegramConfig.js";
 import { TELEGRAM_WEBHOOK_MAX_BODY_BYTES, type TelegramCapability } from "./telegramRoutes.js";
 import type { TelegramBotApi } from "./telegramApi.js";
-import type { TelegramUpdate } from "@velora/contracts";
+import type { TelegramUpdate } from "@tiralta/contracts";
 
 const JWT_SECRET = "telegram-routes-test-secret-0123456789abcdef"; // test-only
 const BOT_TOKEN = "123456789:AAHtest-token-DO-NOT-LEAK-0123456789";
@@ -100,7 +100,7 @@ async function withServer(
   const verificationTokens: string[] = [];
   const auth = new AuthService({
     store: new MemoryUserStore(),
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(JWT_SECRET),
     generateVerificationToken: () => {
       const t = `telegram-verification-${Math.random().toString(36).slice(2)}-0123456789`;

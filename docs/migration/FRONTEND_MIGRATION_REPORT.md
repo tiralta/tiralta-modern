@@ -4,7 +4,7 @@ Branch: `feature/phase-6f-frontend-parity` (11 commits on top of `main` @ 351ce1
 Legend: **FACT** = verified by command/inspection in this session · **ASSUMPTION** = inferred, not verified · **REQUIRES DECISION** = owner call.
 
 ## A. Summary
-- FACT: The legacy Tiralta app UI (auth flow, dashboard, trades, new trade, connect account, profile, markets, news, performance, wallet, intelligence, support) is re-implemented in `web/` as a Next.js 14 App Router + TypeScript app inside `velora-modern`. No Tailwind; legacy per-page CSS ported verbatim and scoped under `.pg-<route>`.
+- FACT: The legacy Tiralta app UI (auth flow, dashboard, trades, new trade, connect account, profile, markets, news, performance, wallet, intelligence, support) is re-implemented in `web/` as a Next.js 14 App Router + TypeScript app inside `tiralta-modern`. No Tailwind; legacy per-page CSS ported verbatim and scoped under `.pg-<route>`.
 - FACT: Per the owner's direction, features were rebuilt from their *concept* using the modern architecture (hooks + components + React state), not transliterated from legacy DOM/script code, while keeping identical visual values (every legacy inline style was moved into a class with the same values).
 - FACT: Zero changes outside `web/` and `docs/migration/` (`git diff --name-only main..HEAD`). Backend, Prisma, tests, Railway, auth, CSP untouched.
 - FACT: `tsc --noEmit` clean, `eslint src` 0 errors (1 pre-existing `no-page-custom-font` warning), `next build` succeeds for all 17 routes, production server returns 200 for every route.
@@ -30,7 +30,7 @@ Commits (FACT):
 ## C. Mapping (legacy feature → modern module)
 | Legacy concept | Modern implementation |
 |---|---|
-| `VeloraLocale` (t/format/setLocale, `velora.locale` + `velora_locale` cookie, latin digits) | `src/i18n/*`, `I18nProvider.tsx` (`useI18n`), `components/i18n/LocaleSwitcher` |
+| `TiraltaLocale` (t/format/setLocale, `velora.locale` + `velora_locale` cookie, latin digits) | `src/i18n/*`, `I18nProvider.tsx` (`useI18n`), `components/i18n/LocaleSwitcher` |
 | `velora-api.js` (envelope, token refresh) | `lib/api/client.ts`, `lib/auth/session.tsx` |
 | Sidebar / top bar / drawer ≤980px | `components/shell/{Sidebar,TopBar,AppShell}` |
 | Auto-hiding error boxes (700/900/4000 ms), toasts (2500/3200 ms) | `useTimedMessage` + `InlineNotice` / `Toast` |

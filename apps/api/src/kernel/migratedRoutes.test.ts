@@ -14,7 +14,7 @@ import { createHash, createHmac } from "node:crypto";
 import { createApp, listen, type ApiConfig } from "./server.js";
 import { AuthService } from "../auth/authService.js";
 import { JwtService } from "../auth/jwt.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
 import { sessionTokenFor } from "../auth/sessionTokenFixture.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
@@ -73,7 +73,7 @@ async function withServer(fn: (h: Harness) => Promise<void>, extend: Partial<Api
     checks: { database: async () => "ok" as const },
     auth: new AuthService({
       store: users,
-      hasher: new VeloraHasher(),
+      hasher: new TiraltaHasher(),
       jwt: JwtService.create(SECRET),
       mail: new LogMailProvider(),
     }),

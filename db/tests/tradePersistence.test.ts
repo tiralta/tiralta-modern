@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { createEngine, migrate, type MigrationEngine } from "../migrate.ts";
 import { TradeService, TradeError } from "../../apps/api/src/trades/tradeService.ts";
-import { fold, type LedgerEvent } from "@velora/domain";
+import { fold, type LedgerEvent } from "@tiralta/domain";
 import type {
   TradeStore, TradeRecord, NewTrade, NewTradeExit, StoredTradeEvent, TradeSearchFilter,
 } from "../../apps/api/src/trades/tradeStore.ts";

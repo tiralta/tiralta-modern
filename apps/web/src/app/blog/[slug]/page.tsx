@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {};
   const t = createTranslator("fa", ["common", "blog"]);
   return {
-    title: `${t(post.titleKey)} | VELORA`,
+    title: `${t(post.titleKey)} | TIRALTA`,
     alternates: {
       canonical: `https://veloratrade.ir/blog/${slug}`,
       languages: { fa: `https://veloratrade.ir/blog/${slug}`, en: `https://veloratrade.ir/en/blog/${slug}`, "x-default": `https://veloratrade.ir/en/blog/${slug}` },
@@ -36,7 +36,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   return (
     <main className="legal-shell">
       <header className="legal-top">
-        <a href="/" className="legal-brand">VELORA</a>
+        <a href="/" className="legal-brand">TIRALTA</a>
         <a href="/blog/" className="legal-back">{t("common.all.articles.5a07294c", null, "همه مقالات")}</a>
       </header>
       <article className="legal-doc">
@@ -46,7 +46,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         ))}
       </article>
       <footer className="legal-footer">
-        <p className="muted-xs">{t("common.2026.velora.all.rights.reserved.5d192dfd", null, "© 2026 VELORA")}</p>
+        <p className="muted-xs">{t("common.2026.velora.all.rights.reserved.5d192dfd", null, "© 2026 TIRALTA")}</p>
       </footer>
     </main>
   );

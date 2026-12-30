@@ -21,7 +21,7 @@ import { LogMailProvider } from "../mail/logMailProvider.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
 import { sessionTokenFor } from "../auth/sessionTokenFixture.js";
 import { MemoryAuthEventStore } from "../auth/memoryAuthEventStore.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { JwtService } from "../auth/jwt.js";
 import { AdminUserService } from "../auth/adminUserService.js";
 import { MemoryAuditStore } from "../auth/memoryAuditStore.js";
@@ -66,7 +66,7 @@ async function withServer(
   const events = new MemoryAuthEventStore();
   const auth = new AuthService({
     store: userStore,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     mail: new LogMailProvider(),
     authEvents: opts.events ?? events,
@@ -230,7 +230,7 @@ test("SEC-03: with no history store configured the route fails closed, not empty
   activeUsers = store;
   const auth = new AuthService({
     store,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     mail: new LogMailProvider(),
   });

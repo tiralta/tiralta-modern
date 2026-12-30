@@ -7,7 +7,7 @@
 //   * `/api/v1/telegram/*` — AUTHENTICATED, user-scoped, bearer-only. Identity is
 //     `claims.sub` in every case. No route here accepts a user id, an account id
 //     or a Telegram id from the client: the ONLY way a Telegram identity becomes
-//     a Velora user is the linking handshake, server-side.
+//     a Tiralta user is the linking handshake, server-side.
 // The registry in `extendedRoutes.ts` is a flat list of handlers, and splitting
 // the ingress into its own file purely to sit earlier in that list would add a
 // module without changing what runs. What matters — which surface authenticates
@@ -22,7 +22,7 @@
 // ABSENCE IS A CAPABILITY STATE, NOT AN ERROR. With no bot token the whole
 // Telegram surface answers 503 and `/ready` stays green: the web product is
 // unaffected, exactly as a missing MetaAPI token behaves (ADR-014 §5).
-import { fail, ok, TELEGRAM_CHANNEL_PATH, TELEGRAM_LINK_START_PATH, TELEGRAM_LINK_UNLINK_PATH, TELEGRAM_STATUS_PATH, TELEGRAM_WEBHOOK_PATH } from "@velora/contracts";
+import { fail, ok, TELEGRAM_CHANNEL_PATH, TELEGRAM_LINK_START_PATH, TELEGRAM_LINK_UNLINK_PATH, TELEGRAM_STATUS_PATH, TELEGRAM_WEBHOOK_PATH } from "@tiralta/contracts";
 import { capabilityAbsent, notFound, unauthenticated } from "../routes/responses.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";
 import type { TelegramChannelRecord, TelegramStore } from "./telegramStore.js";

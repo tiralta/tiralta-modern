@@ -4,7 +4,7 @@
 // PostgreSQL row mapper no longer silently collapses an elevated role.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalizeRole, isAppRole } from "@velora/contracts";
+import { normalizeRole, isAppRole } from "@tiralta/contracts";
 
 /**
  * The exact mapping pgUserStore applies to a raw DB row.

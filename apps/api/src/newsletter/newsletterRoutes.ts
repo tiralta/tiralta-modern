@@ -4,7 +4,7 @@
 // Validated email; idempotent insert; fail-closed when the capability is not
 // wired (503). No bearer auth is required — subscribe is open to any caller
 // and is rate-limited at dispatch if an owner adds it to THROTTLED_ROUTES.
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import { NewsletterError, NewsletterService, type SubscribeInput } from "./newsletterService.js";
 import type { NewsletterStore } from "./pgNewsletterStore.js";
 import { capabilityAbsent, validation } from "../routes/responses.js";

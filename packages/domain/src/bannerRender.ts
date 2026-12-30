@@ -1,4 +1,4 @@
-// Velora banner composer — a post card as SVG text, in the email template's own palette.
+// Tiralta banner composer — a post card as SVG text, in the email template's own palette.
 //
 // WHAT THIS IS AND WHAT IT IS NOT
 // It emits an SVG document: dark card `#0e1626`, gold `#d4af37`, the same surface tokens as
@@ -277,7 +277,7 @@ export function renderBanner(input: BannerInput): BannerResult {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${BANNER_WIDTH}" height="${height}" viewBox="0 0 ${BANNER_WIDTH} ${height}" dir="${direction}">` +
     `<rect width="${BANNER_WIDTH}" height="${height}" fill="${BANNER_PALETTE.card}"/>` +
     `<rect x="24" y="24" width="${BANNER_WIDTH - 48}" height="${height - 48}" rx="20" fill="${BANNER_PALETTE.surface}" stroke="${BANNER_PALETTE.outline}"/>` +
-    `<text x="${rtl ? innerRight : innerLeft}" y="44" font-family="${FONT_STACK}" font-size="18" letter-spacing="6" fill="${BANNER_PALETTE.gold}" text-anchor="${rtl ? "end" : "start"}">VELORA</text>` +
+    `<text x="${rtl ? innerRight : innerLeft}" y="44" font-family="${FONT_STACK}" font-size="18" letter-spacing="6" fill="${BANNER_PALETTE.gold}" text-anchor="${rtl ? "end" : "start"}">TIRALTA</text>` +
     parts.join("") +
     `</svg>`;
   return { svg, width: BANNER_WIDTH, height, rowsShown: shown.length, rowsDropped: dropped, truncatedValues: [...new Set(truncatedValues)] };

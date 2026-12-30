@@ -30,7 +30,7 @@
 // — an operator who may reply must be able to use the assist, and an AI
 // administrator is a different job.
 
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";
 import { capabilityAbsent, forbidden, unauthenticated } from "../routes/responses.js";
 import type { AiManager } from "../ai/aiManager.js";

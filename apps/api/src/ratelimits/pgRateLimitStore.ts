@@ -20,7 +20,7 @@
 // PGlite adapter's DELETE cutoff. Exactly-at-the-edge keeps the window.
 import type { Pool } from "pg";
 import { poolQuery, type QueryFn } from "../persistence/pg.js";
-import type { RateLimitStore } from "@velora/domain";
+import type { RateLimitStore } from "@tiralta/domain";
 
 /** PHP parity: stale storage bounded independently of any bucket policy. */
 const STALE_AFTER_MS = 172800 * 1000; // 48 h

@@ -12,7 +12,7 @@
  *   A Persian banner rasterized without an Arabic-script font is a rectangle of empty boxes — a
  *   plausible-looking image whose content silently failed to render. That is worse than no image, so
  *   the font is resolved and *verified*: if it cannot be loaded, the rasterizer reports itself
- *   unavailable rather than producing a decorative lie. `vazirmatn` is the font Velora's own UI uses,
+ *   unavailable rather than producing a decorative lie. `vazirmatn` is the font Tiralta's own UI uses,
  *   shipped as TTFs by the package (resvg cannot read woff2).
  */
 import { createRequire } from "node:module";

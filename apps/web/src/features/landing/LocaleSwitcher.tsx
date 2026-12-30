@@ -9,7 +9,7 @@ import { LOCALE_REGISTRY, normalizeLocale } from "../../i18n/registry";
  * Renders as a <select> inside the header (desktop) and as a menu row (mobile).
  * Behavior mirrors Legacy velora-localization.js setLocale():
  *  - write cookie `velora_locale` (Path=/, 1y, Lax) and localStorage `velora.locale`
- *  - if signed in (VeloraData.getAccessToken), PATCH /api/v1/auth/me/preferences {locale}
+ *  - if signed in (TiraltaData.getAccessToken), PATCH /api/v1/auth/me/preferences {locale}
  *  - then navigate to the alternate public URL via <link hreflang> if the
  *    current path has an explicit locale prefix that differs from the chosen one.
  *  - otherwise reload to let the server render the new locale (proxy sets html lang/dir).
@@ -43,7 +43,7 @@ export function LocaleSwitcher({
       } catch {}
       // Best-effort server persistence if signed in (mirrors Legacy persistPreference).
       try {
-        const vd = (window as unknown as { VeloraData?: { getAccessToken?: () => string | null } }).VeloraData;
+        const vd = (window as unknown as { TiraltaData?: { getAccessToken?: () => string | null } }).TiraltaData;
         const token = vd?.getAccessToken?.() ?? null;
         if (token && typeof fetch === "function") {
           const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;

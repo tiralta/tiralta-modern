@@ -1,7 +1,7 @@
-// Telegram ↔ Velora account linking (ADR-018) — the security core.
+// Telegram ↔ Tiralta account linking (ADR-018) — the security core.
 //
 // THE HANDSHAKE, IN ORDER, AND WHY EACH STEP EXISTS
-//   1. An AUTHENTICATED Velora user asks to connect Telegram. The server mints
+//   1. An AUTHENTICATED Tiralta user asks to connect Telegram. The server mints
 //      32 random bytes, stores ONLY their SHA-256, and returns a deep link. The
 //      raw token exists in exactly two places afterwards: the user's clipboard
 //      and Telegram's own payload. It is never persisted and never logged.
@@ -11,14 +11,14 @@
 //      expiry-enforcing and race-safe because the winner is decided by the
 //      engine, not by this code.
 //   4. Only after a successful consumption are the two collision rules
-//      evaluated: one live Telegram identity per Velora account, and one Velora
+//      evaluated: one live Telegram identity per Tiralta account, and one Tiralta
 //      account per Telegram identity. A refusal is a distinct, non-disclosing
 //      code.
 //   5. The link is written, the consumed transaction is bound to the identity,
 //      and the attempt is audited.
 //
 // WHAT IS DELIBERATELY IMPOSSIBLE HERE
-//   * Resolving a Velora account from a username, display name or bio — the
+//   * Resolving a Tiralta account from a username, display name or bio — the
 //     stable numeric id is the only identity, and the link is explicit.
 //   * Accepting a token that was not issued by `startLinking` for a real user.
 //   * Using a token twice, or using an expired one, or racing two deliveries.
@@ -31,8 +31,8 @@ import {
   refusalForTokenStatus,
   resolveLinkState,
   type LinkRefusalCode,
-} from "@velora/domain";
-import { telegramDeepLink, TELEGRAM_LINK_TOKEN_TTL_SECONDS, type TelegramLinkState } from "@velora/contracts";
+} from "@tiralta/domain";
+import { telegramDeepLink, TELEGRAM_LINK_TOKEN_TTL_SECONDS, type TelegramLinkState } from "@tiralta/contracts";
 import type { AuditStore } from "../auth/auditStore.js";
 import type { TelegramIdentityRecord, TelegramStore } from "./telegramStore.js";
 
@@ -98,7 +98,7 @@ export class TelegramLinkService {
   }
 
   /**
-   * Begin a linking transaction for an AUTHENTICATED Velora user.
+   * Begin a linking transaction for an AUTHENTICATED Tiralta user.
    *
    * The user id comes from the verified bearer token at the route layer; this
    * method never accepts a user id from a request body.
@@ -325,7 +325,7 @@ export class TelegramLinkService {
   }
 
   /**
-   * The AUTHORIZATION BRIDGE: Telegram identity → Velora user.
+   * The AUTHORIZATION BRIDGE: Telegram identity → Tiralta user.
    *
    * Every bot action resolves its owner through this method and never through
    * anything the message contains. A message cannot name a user id, so a

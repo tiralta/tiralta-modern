@@ -57,7 +57,7 @@ export interface ToolValidationResult {
 const SAMPLE_SVG =
   "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"120\">" +
   "<rect width=\"400\" height=\"120\" fill=\"#0e1626\"/>" +
-  "<text x=\"24\" y=\"70\" font-size=\"40\" fill=\"#d4af37\">Velora 123</text></svg>";
+  "<text x=\"24\" y=\"70\" font-size=\"40\" fill=\"#d4af37\">Tiralta 123</text></svg>";
 
 export class AiToolAdminService {
   private readonly now: () => Date;

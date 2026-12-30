@@ -89,7 +89,7 @@ jobs:
         run: |
           if [ -z "$BACKUP_REPO_TOKEN" ]; then
             echo "::error::CREDENTIAL REQUIRED: BACKUP_REPO_TOKEN is not configured."
-            echo "::error::Fine-grained token for veloratrade/velora-backups ONLY (contents:write, metadata:read)."
+            echo "::error::Fine-grained token for tiralta/tiralta-backups ONLY (contents:write, metadata:read)."
             echo "::error::GITHUB_TOKEN is deliberately NOT accepted as a fallback."
             exit 1
           fi

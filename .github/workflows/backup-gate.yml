@@ -1,4 +1,4 @@
-# Velora Modern — BACKUP GATE (reusable, fail-closed).
+# Tiralta Modern — BACKUP GATE (reusable, fail-closed).
 #
 # Enforces ADR-012 + Amendment A: no deployment or data mutation proceeds
 # without a backup that is BOTH integrity-verified AND storage-verified.

@@ -5,7 +5,7 @@ import { PRE_PAINT_LOCALE_SCRIPT } from '@/i18n/I18nProvider';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  title: 'VELORA — ژورنال هوشمند معاملات',
+  title: 'TIRALTA — ژورنال هوشمند معاملات',
   icons: {
     icon: [
       { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },

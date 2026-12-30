@@ -8,7 +8,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createApp, listen, throttleKeyFor, THROTTLED_ROUTES, THROTTLED_PATTERN_ROUTES } from "./server.js";
-import { RATE_LIMIT_DEFAULTS } from "@velora/contracts";
+import { RATE_LIMIT_DEFAULTS } from "@tiralta/contracts";
 import type { RateLimiter } from "../ratelimits/rateLimiter.js";
 
 interface Envelope<T = unknown> {

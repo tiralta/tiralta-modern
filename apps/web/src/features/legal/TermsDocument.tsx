@@ -36,7 +36,7 @@ export function TermsDocument({ locale }: { readonly locale: Locale }) {
   return (
     <main className="legal-shell">
       <header className="legal-top">
-        <a href="/" className="legal-brand">VELORA</a>
+        <a href="/" className="legal-brand">TIRALTA</a>
         <a href="/" className="legal-back">{t("pages.terms.p05.back_home")}</a>
       </header>
       <section className="legal-hero">

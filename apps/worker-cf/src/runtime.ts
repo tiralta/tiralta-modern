@@ -9,7 +9,7 @@ import {
   telegramUpdateSchema,
   TELEGRAM_WEBHOOK_PATH,
   type TelegramUpdate,
-} from "@velora/contracts";
+} from "@tiralta/contracts";
 
 import { PgAuditStore } from "../../api/src/auth/pgAuditStore.js";
 import { PgAiCoachStore } from "../../api/src/aicoach/aiCoachRoutes.js";

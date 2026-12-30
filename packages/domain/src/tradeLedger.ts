@@ -3,7 +3,7 @@
 // append-only event; state is a fold. Optimistic concurrency via expectedVersion.
 // Mutation ownership per the approved matrix — unspecified last-write-wins is
 // explicitly rejected.
-import type { LedgerEventType, MutationActor } from "@velora/contracts";
+import type { LedgerEventType, MutationActor } from "@tiralta/contracts";
 
 export class LedgerError extends Error {}
 export class VersionConflictError extends LedgerError {}

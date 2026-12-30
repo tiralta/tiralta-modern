@@ -10,10 +10,10 @@
 // consumer ever disagree about the payload shape, this file fails.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { TelegramUpdate } from "@velora/contracts";
-import { buildTelegramUpdateDescriptor } from "@velora/api/src/telegram/telegramUpdateQueue.js";
+import type { TelegramUpdate } from "@tiralta/contracts";
+import { buildTelegramUpdateDescriptor } from "@tiralta/api/src/telegram/telegramUpdateQueue.js";
 import type { QueuedJob } from "../queue/QueuePort.js";
-import type { TelegramUpdatePayload } from "@velora/contracts";
+import type { TelegramUpdatePayload } from "@tiralta/contracts";
 import {
   createTelegramUpdateHandler,
   type TelegramUpdateOutcome,

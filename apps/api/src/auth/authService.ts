@@ -16,18 +16,18 @@
 // (30 days); verification token 32 random bytes, 24h expiry, max 3 per 24h,
 // 60s retry interval; user agent capped at 250 chars.
 import { createHash, randomBytes } from "node:crypto";
-import type { PasswordHasher } from "@velora/domain";
-import { verifyAndRehash } from "@velora/domain";
-import { passwordSchema } from "@velora/contracts";
+import type { PasswordHasher } from "@tiralta/domain";
+import { verifyAndRehash } from "@tiralta/domain";
+import { passwordSchema } from "@tiralta/contracts";
 import type { UserStore, UserRecord, SessionRecord, EmailPreferences } from "./userStore.js";
 import { DEFAULT_EMAIL_PREFERENCES } from "./userStore.js";
 import type { JwtService, JwtPayload } from "./jwt.js";
 import type { MailPort } from "../mail/mailPort.js";
 import type {
   AchievementStore,
-} from "@velora/domain";
-import { ACHIEVEMENTS, unlockAchievement } from "@velora/domain";
-import { emailLocaleOrDefault, type EmailLocale } from "@velora/domain";
+} from "@tiralta/domain";
+import { ACHIEVEMENTS, unlockAchievement } from "@tiralta/domain";
+import { emailLocaleOrDefault, type EmailLocale } from "@tiralta/domain";
 import type { DeviceRegistry } from "../notifications/notificationStores.js";
 import type { NotificationService } from "../notifications/notificationService.js";
 import type { AuthEventStore, AuthEventFailureReason } from "./authEventStore.js";
@@ -747,7 +747,7 @@ export class AuthService {
     } else {
       await this.sendMailSafely({
         to: user.email,
-        subject: "Reset your VELORA TRADE password",
+        subject: "Reset your TIRALTA TRADE password",
         text:
           `A password reset was requested for your account.\n\n` +
           `${this.resetLink(token)}\n\n` +
@@ -885,7 +885,7 @@ export class AuthService {
     }
     await this.sendMailSafely({
       to,
-      subject: "Verify your VELORA TRADE email address",
+      subject: "Verify your TIRALTA TRADE email address",
       text:
         `Confirm your email address to activate your account.\n\n` +
         `${this.verificationLink(token)}\n\n` +

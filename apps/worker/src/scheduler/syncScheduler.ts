@@ -22,8 +22,8 @@
 // jobs — the correct behaviour for an installation that has not connected any
 // MetaAPI account, and the reason this producer cannot manufacture work.
 import type { Pool } from "pg";
-import { METAAPI_SYNC_JOB_CLASS, DEFAULT_JOB_POLICIES, syncWindow, SYNC_INITIAL_LOOKBACK_MS } from "@velora/contracts";
-import type { MetaApiSyncPayload, SafeJobDescriptor } from "@velora/contracts";
+import { METAAPI_SYNC_JOB_CLASS, DEFAULT_JOB_POLICIES, syncWindow, SYNC_INITIAL_LOOKBACK_MS } from "@tiralta/contracts";
+import type { MetaApiSyncPayload, SafeJobDescriptor } from "@tiralta/contracts";
 import type { QueuePort } from "../queue/QueuePort.js";
 import { listSyncableAccounts } from "../metaapi/syncRepository.js";
 
@@ -43,7 +43,7 @@ export { DEFAULT_SYNC_CRON } from "./syncCadence.js";
 /**
  * How far back a first-ever sync reaches.
  *
- * The value now lives in `@velora/contracts` with the window rule itself, so
+ * The value now lives in `@tiralta/contracts` with the window rule itself, so
  * the tick, the webhook ingress and the user-triggered sync cannot disagree
  * about what "sync this account" means. Re-exported under its historical name
  * for the callers that already import it from here.

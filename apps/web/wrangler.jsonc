@@ -1,5 +1,5 @@
 {
-  // The Velora admin panel on Cloudflare Workers, built by OpenNext.
+  // The Tiralta admin panel on Cloudflare Workers, built by OpenNext.
   //
   // The Worker NAME is deliberately the one staging already answers on
   // (`velora-modern-staging.yadgar-s-ict.workers.dev`): the API's `APP_ORIGIN` and its origin allowlist

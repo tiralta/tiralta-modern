@@ -22,7 +22,7 @@ import { createApp, listen } from "./kernel/server.js";
 import { assertBootable, BootError } from "./kernel/boot.js";
 import { AuthService } from "./auth/authService.js";
 import { JwtService } from "./auth/jwt.js";
-import { VeloraHasher } from "./auth/hashing.js";
+import { TiraltaHasher } from "./auth/hashing.js";
 import { MemoryUserStore } from "./auth/memoryUserStore.js";
 import { PgUserStore } from "./auth/pgUserStore.js";
 import { PgAuthEventStore } from "./auth/pgAuthEventStore.js";
@@ -47,7 +47,7 @@ import { PgOwnershipStore } from "./auth/pgOwnershipStore.js";
 import { MemoryAuditStore } from "./auth/memoryAuditStore.js";
 import { PgAuditStore } from "./auth/pgAuditStore.js";
 import { resolveCredentialKey } from "./credentials/credentialConfig.js";
-import { canAct } from "@velora/contracts";
+import { canAct } from "@tiralta/contracts";
 import { resolveMetaApiConfig } from "./metaapi/metaApiConfig.js";
 import { MetaApiProvisioningService } from "./metaapi/provisioningService.js";
 import { PgProvisioningStore } from "./metaapi/pgProvisioningStore.js";
@@ -118,7 +118,7 @@ import { AiToolAdminService } from "./ai/aiToolAdmin.js";
 import { AiSearchService } from "./ai/aiSearchService.js";
 import { AiBrowserService } from "./ai/aiBrowserService.js";
 import { bannerRasterizer, probeBannerRaster } from "./telegram/bannerRaster.js";
-import { BANNER_WIDTH } from "@velora/domain";
+import { BANNER_WIDTH } from "@tiralta/domain";
 import { createHash } from "node:crypto";
 import { PgIntegrationStore } from "./integrations/integrationStore.js";
 import { IntegrationService } from "./integrations/integrationService.js";
@@ -350,7 +350,7 @@ async function main(): Promise<void> {
     telegram?: import("./telegram/telegramRoutes.js").TelegramCapability;
     support?: import("./support/supportService.js").SupportService;
     /** MG-DOMAIN-LEGACY-ONLY — achievements read surface (listForUser). */
-    achievements?: import("@velora/domain").AchievementStore;
+    achievements?: import("@tiralta/domain").AchievementStore;
     /** Phase 3 newsletter backend (GAP-NL): public subscribe store. */
     newsletter?: import("./newsletter/pgNewsletterStore.js").NewsletterStore;
   } = {};
@@ -361,7 +361,7 @@ async function main(): Promise<void> {
   if (boot.jwtSecret !== undefined) {
     capabilities.auth = new AuthService({
       store: userStore,
-      hasher: new VeloraHasher(),
+      hasher: new TiraltaHasher(),
       jwt: JwtService.create(boot.jwtSecret),
       mail,
       authEvents: authEventStore,
@@ -399,12 +399,12 @@ async function main(): Promise<void> {
     capabilities.ownership = new OwnershipService({
       ownership: ownershipStore,
       users: userStore,
-      hasher: new VeloraHasher(),
+      hasher: new TiraltaHasher(),
       audit: auditStore,
     });
     capabilities.adminUsers = new AdminUserService({
       store: userStore,
-      hasher: new VeloraHasher(),
+      hasher: new TiraltaHasher(),
       getSystemOwnerUserId: async () => (await ownershipStore.getOwnership())?.ownerUserId ?? null,
       audit: auditStore,
     });
@@ -1068,7 +1068,7 @@ async function main(): Promise<void> {
       // and behaviour is unchanged. With it on and the queue unreachable, the
       // pipeline logs and falls back to the same in-process path (the update is
       // already claimed, so it is still processed exactly once).
-      let telegramEnqueue: ((update: import("@velora/contracts").TelegramUpdate) => Promise<boolean>) | undefined;
+      let telegramEnqueue: ((update: import("@tiralta/contracts").TelegramUpdate) => Promise<boolean>) | undefined;
       if (
         (process.env["TELEGRAM_QUEUE_ENABLED"] ?? "").trim() === "true" &&
         boot.persistence.databaseUrl !== undefined

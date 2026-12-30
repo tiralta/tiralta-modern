@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════════════════
--- VELORA — LOAD GATES (data-step tooling, NOT part of the schema push)
+-- TIRALTA — LOAD GATES (data-step tooling, NOT part of the schema push)
 -- ═══════════════════════════════════════════════════════════════════════════
 -- Two blocks:
 --   A. PRE-LOAD CENSUSES  → run against the LEGACY MySQL (read-only, aggregate only)

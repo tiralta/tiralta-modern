@@ -32,7 +32,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional, Protocol
 
-PRIVATE_BACKUP_REPO = "veloratrade/velora-backups"
+PRIVATE_BACKUP_REPO = "tiralta/tiralta-backups"
 ENVIRONMENTS = ("staging", "production")
 BACKUP_TYPES = ("database", "persistent_files")
 

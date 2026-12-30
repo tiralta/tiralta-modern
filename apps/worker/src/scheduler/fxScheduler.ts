@@ -10,8 +10,8 @@
 // exactly one job. `idempotencyKey` is date-scoped, so a doubled tick within the
 // same day collapses to one job under the queue's stately policy — while a
 // genuine next-day run is a new job.
-import { DEFAULT_JOB_POLICIES } from "@velora/contracts";
-import type { SafeJobDescriptor } from "@velora/contracts";
+import { DEFAULT_JOB_POLICIES } from "@tiralta/contracts";
+import type { SafeJobDescriptor } from "@tiralta/contracts";
 import type { QueuePort } from "../queue/QueuePort.js";
 
 export const FX_TICK_JOB_CLASS = "fx.ecb-tick";

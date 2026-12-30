@@ -55,7 +55,7 @@ test("RESEND: posts to the Resend API with the C-09 From identity", async () => 
   assert.equal(calls[0]!.url, "https://api.resend.com/emails");
   const sent = JSON.parse(calls[0]!.body) as Record<string, unknown>;
   assert.equal(sent["from"], MAIL_FROM);
-  assert.equal(sent["from"], "VELORA TRADE <no-reply@veloratrade.ir>");
+  assert.equal(sent["from"], "TIRALTA TRADE <no-reply@veloratrade.ir>");
   assert.deepEqual(sent["to"], ["trader@example.test"]);
 });
 

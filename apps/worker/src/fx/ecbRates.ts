@@ -44,7 +44,7 @@
 // already treats a missing pair as UNCONVERTIBLE rather than assuming parity.
 // Cross-rate generation for arbitrary bases is a roadmap-extension question, not
 // a migration gap, and is reported rather than invented.
-import { cmp, div, fromString, toString } from "@velora/domain";
+import { cmp, div, fromString, toString } from "@tiralta/domain";
 
 /**
  * The narrowest database contract this job needs.

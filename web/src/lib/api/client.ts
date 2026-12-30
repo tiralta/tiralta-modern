@@ -2,7 +2,7 @@
  * Language-neutral client data layer — TypeScript port of legacy
  * `public/assets/velora-data.js`.
  *
- * Contract preserved (and matching velora-modern `src/modules/auth`):
+ * Contract preserved (and matching tiralta-modern `src/modules/auth`):
  *  - access token + user live in memory only (SECURITY_REQUIREMENTS §30)
  *  - refresh token is an HttpOnly cookie; `POST /api/v1/auth/refresh` with
  *    `credentials: 'same-origin'` rotates it

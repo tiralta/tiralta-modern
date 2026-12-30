@@ -9,7 +9,7 @@
 | Ref | Identity | Role in this audit |
 |---|---|---|
 | `ROADMAP` | `tiralta/tiralta-modern` :: `MASTER_ROADMAP.md` (root) | Product/architecture target |
-| `PDF` | `tiralta/tiralta-site` :: `docs/pdf/Roadmap.pdf` @ `edede31` — `Velora_Master_Roadmap_v0.1_v3.0`, 17 pages | Product capability reference (PDF's MySQL/cPanel target = LEGACY REFERENCE ONLY per ROADMAP §1) |
+| `PDF` | `tiralta/tiralta-site` :: `docs/pdf/Roadmap.pdf` @ `edede31` — `Tiralta_Master_Roadmap_v0.1_v3.0`, 17 pages | Product capability reference (PDF's MySQL/cPanel target = LEGACY REFERENCE ONLY per ROADMAP §1) |
 | `LEGACY` | `tiralta/tiralta-site` (PHP) — `main` @ `edede313280f2f0e298f5ccbf5bbdd4d676c80bd`, 516 commits, 1090 tracked files | Behavioral/visual reference for production functionality |
 | `MODERN` | `tiralta/tiralta-modern` (TypeScript) — `main` @ `ffcb0e976147c753493532188a598ecb5de8d06d`, 189 commits, 515 tracked files | Migration destination |
 
@@ -239,7 +239,7 @@ Modern-only API surfaces. **Modern-only functionality is not automatically a pro
 | Analytics | Dashboard section only | `(app)/analytics` bound to `/analytics/*`; honest localized unavailable state when the capability is absent | `PARTIAL` — contract complete, content depends on PG + capability |
 | Performance / strategy detail | `performance/index.html` + `/dashboard/strategies` | `(app)/performance` GAP shell | `MISSING` |
 | Wallet / Stripe checkout | `wallet/index.html` (12 i18n keys) + thin `checkout/index.html` (9,953 bytes) — **no Stripe code anywhere** | `(app)/wallet` GAP shell | `MISSING` (legacy was a shell too; the backend is `MODERN-ONLY`) |
-| Intelligence / AI journal chat | `intelligence/index.html` — **hard-coded demo answers, no API calls** (the page's only script is `VeloraData.requireSession`) | `(app)/intelligence` GAP shell | `PARTIAL` — legacy was a static demo; modern is an honest shell; neither is a live AI surface |
+| Intelligence / AI journal chat | `intelligence/index.html` — **hard-coded demo answers, no API calls** (the page's only script is `TiraltaData.requireSession`) | `(app)/intelligence` GAP shell | `PARTIAL` — legacy was a static demo; modern is an honest shell; neither is a live AI surface |
 | Markets | `markets/index.html` — session-gated server-side | `(app)/markets` — **public** per the frozen contract (`PUBLIC_APP_PATHS`, `AppSessionGate.tsx:24`) | `PARTIAL` + `OWNER DECISION REQUIRED` (R8) |
 | News | `news/index.html` — session-gated server-side | `(app)/news` — **public** | `PARTIAL` + `OWNER DECISION REQUIRED` (R8) |
 | Support tickets | `support/index.html` + `/support/tickets*` | `(app)/support` shell, no API | `MISSING` (GAP-SUP) |
@@ -501,7 +501,7 @@ Modern: `POST /subscriptions/checkout`, `GET /subscriptions/me`, `POST /webhooks
 | Aspect | LEGACY | MODERN | Status |
 |---|---|---|---|
 | Provider | Resend only (`MAIL_DRIVER=resend`), enforced in code | Resend only (`resendMailProvider.ts`), `RESEND_ENDPOINT = https://api.resend.com/emails`, fail-closed on missing key | `COMPLETE` |
-| From identity | `no-reply@veloratrade.ir` / `VELORA TRADE` | `MAIL_FROM = "VELORA TRADE <no-reply@veloratrade.ir>"` (contract C-09, verified against `Mailer.php RESEND_FROM`) | `COMPLETE` |
+| From identity | `no-reply@veloratrade.ir` / `TIRALTA TRADE` | `MAIL_FROM = "TIRALTA TRADE <no-reply@veloratrade.ir>"` (contract C-09, verified against `Mailer.php RESEND_FROM`) | `COMPLETE` |
 | Fail-closed | — | `MailResult` never throws; `{ok:false, reason:"not-configured"\|"rejected"\|"transport-error"}` so anti-enumeration flows cannot leak provider state | `COMPLETE` (modern stronger) |
 | **Email types sent** | **10**: verification, welcome, password-reset token, admin invite, password-changed, new-device detected, first-trade, achievement-unlocked, support-new-ticket, support-reply (`NotificationService.php`) | **2**: verify-email, reset-password (`authService.ts:442,560`) | `MISSING` (8 of 10) |
 | HTML templates + inline CID icons | `EmailTemplate::render` (9,250 bytes) + `Mailer::sendWithInlineImages` + `public/assets/email-icons` | `MailMessage.html` is **optional**; the auth service sends `text` + `subject` only | `MISSING` |

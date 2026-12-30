@@ -11,7 +11,7 @@ import { LogMailProvider } from "../mail/logMailProvider.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
 import { sessionTokenFor } from "../auth/sessionTokenFixture.js";
 import { MemoryOwnershipStore } from "../auth/memoryOwnershipStore.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { JwtService } from "../auth/jwt.js";
 import { OwnershipService, OWNERSHIP_CLAIM_CONFIRMATION } from "../auth/ownershipService.js";
 import { AdminUserService } from "../auth/adminUserService.js";
@@ -45,7 +45,7 @@ async function withServer(
   const users = new MemoryUserStore();
   activeUsers = users;
   const ownershipStore = new MemoryOwnershipStore();
-  const hasher = new VeloraHasher();
+  const hasher = new TiraltaHasher();
   const auth = new AuthService({ store: users, hasher, jwt: JwtService.create(SECRET),
   mail: new LogMailProvider(), // explicit offline outbox — never a silent no-op
   });
@@ -86,7 +86,7 @@ async function seed(
 ): Promise<string> {
   const u = await users.createUser({
     email,
-    passwordHash: await new VeloraHasher().hash(PASSWORD),
+    passwordHash: await new TiraltaHasher().hash(PASSWORD),
     fullName: "Admin",
     timezone: "UTC",
     locale: "en",

@@ -115,7 +115,7 @@ test("Persian copy is Persian and English copy is not — checked on the RENDERE
   const fa = CATALOG_FILES.fa.settings.messages;
   const en = CATALOG_FILES.en.settings.messages;
   for (const [key, value] of Object.entries(fa)) {
-    if (/^(Velora|Telegram)$/.test(value)) continue;
+    if (/^(Tiralta|Telegram)$/.test(value)) continue;
     assert.ok(
       ARABIC_SCRIPT.test(value) || /^[\s\d{}:.,!?%‑–—-]*$/.test(value),
       `fa:${key} has no Persian text: ${JSON.stringify(value)}`,

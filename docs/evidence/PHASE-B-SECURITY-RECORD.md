@@ -2,7 +2,7 @@
 
 > **Follow-up verification (2026-09-12, owner-authorized): PASS WITH OPEN ITEMS.**
 > Addendum section at the bottom covers: S5 real-persistence-boundary determination,
-> S4 evidence-provenance corroboration, `@velora/config` disposition, and the
+> S4 evidence-provenance corroboration, `@tiralta/config` disposition, and the
 > follow-up regression battery. No code changes were required by the follow-up.
 
 **Owner authorization:** Phase B ONLY — audit, fix, and prove closure of security
@@ -52,7 +52,7 @@ tree exists.
 ## Verification battery (executed 2026-09-12, this branch)
 
 - `npm run typecheck` — 0 errors (script repaired first: dead `packages/config`
-  reference removed — pre-existing defect since b6228ef; `@velora/config` stub
+  reference removed — pre-existing defect since b6228ef; `@tiralta/config` stub
   remains untouched pending owner decision)
 - `npm test` — **154/154 pass** (89 baseline + 65 new security tests)
 - `npm run test:migrations` — 5/5 pass (unchanged)
@@ -130,11 +130,11 @@ documentation example identity, not a credential.
 **Determination: S4 stays CLOSED** — provenance upgraded from "documented in
 test header" to "independently corroborated public documentation".
 
-### `@velora/config` — disposition
+### `@tiralta/config` — disposition
 
 **VERIFIED FACTS:** the package is a stub (only `package.json`; its `main`
 points to `tsconfig.base.json`, which does not exist inside the package). A
-repository-wide search finds ZERO imports of `@velora/config` (matches: its own
+repository-wide search finds ZERO imports of `@tiralta/config` (matches: its own
 `package.json`, the lockfile, and this record). It was created in the scaffold
 commit `b6228ef` and was only ever referenced by the root `typecheck`/`build`
 scripts (dead reference repaired in Phase B `440919b`).
@@ -156,5 +156,5 @@ stub. Not implemented here.
 | `npm run lint` | N/A — no lint script exists |
 
 **Result: PHASE B FOLLOW-UP: PASS WITH OPEN ITEMS** — S5's Phase C/D deferral
-and the `@velora/config` owner decision are the open items; they are documented
+and the `@tiralta/config` owner decision are the open items; they are documented
 boundaries, not unverified claims.

@@ -15,7 +15,7 @@ import assert from "node:assert/strict";
 import { MemoryTradeStore } from "../trades/memoryTradeStore.js";
 import { TradeService } from "../trades/tradeService.js";
 import { MemoryTelegramStore } from "../telegram/memoryTelegramStore.js";
-import { CHECKLIST_ITEMS, CHECKLIST_KEY_FOR_ITEM, serializeChecklist, resolveChatDate } from "@velora/domain";
+import { CHECKLIST_ITEMS, CHECKLIST_KEY_FOR_ITEM, serializeChecklist, resolveChatDate } from "@tiralta/domain";
 import { JournalApplicationService, JournalDraftError } from "./journalApplicationService.js";
 
 const TZ = "Asia/Tehran";

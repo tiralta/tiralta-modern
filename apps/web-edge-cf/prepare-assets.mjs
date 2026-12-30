@@ -17,7 +17,7 @@ const out = join(here, "dist-assets");
 const nextStatic = join(web, ".next", "static");
 if (!existsSync(nextStatic)) {
   console.error(
-    "apps/web/.next/static is missing — run `npm run build -w apps/web` before `npm run assets -w @velora/web-edge-cf`.",
+    "apps/web/.next/static is missing — run `npm run build -w apps/web` before `npm run assets -w @tiralta/web-edge-cf`.",
   );
   process.exit(1);
 }

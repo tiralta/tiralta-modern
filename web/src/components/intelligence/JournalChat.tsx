@@ -16,7 +16,7 @@ function SeedAnswer() {
   const { t, percent, currency } = useI18n();
   return (
     <>
-      <b className="ai-head">{t('pages.intelligence.velora.ai.analysis.fc20477c', null, '✦ تحلیل هوش مصنوعی VELORA AI:')}</b>
+      <b className="ai-head">{t('pages.intelligence.velora.ai.analysis.fc20477c', null, '✦ تحلیل هوش مصنوعی TIRALTA AI:')}</b>
       <span>{t('pages.intelligence.the.main.causes.of.this.month.s.c7a3da5c', null, 'عامل اصلی افت عملکرد شما در این ماه، ورود خارج از سشن معاملاتی ثبت‌شده و نقض حد ضرر روزانه است.')}</span>
       <div className="ai-evidence">
         <b>{t('pages.intelligence.verifiable.evidence.from.journal.11e76a00', null, 'شواهد قابل بررسی از ژورنال:')}</b>
@@ -58,7 +58,7 @@ export function JournalChat() {
         {chat.messages.map((m, i) => m.role === 'user'
           ? <div className="ai-msg user" key={i}><b>{m.seed ? t('common.why.did.i.lose.this.month.eedf2355', null, 'چرا این ماه ضرر کردم؟') : m.text}</b></div>
           : <div className="ai-msg ai" key={i}>{m.kind === 'seed' ? <SeedAnswer /> : <>
-              <b className="ai-head tight">{t('pages.intelligence.velora.ai.analysis.fc20477c', null, '✦ تحلیل هوش مصنوعی VELORA AI:')}</b>
+              <b className="ai-head tight">{t('pages.intelligence.velora.ai.analysis.fc20477c', null, '✦ تحلیل هوش مصنوعی TIRALTA AI:')}</b>
               <span>{t('pages.intelligence.simulatedAnswer', null, 'پاسخ شما بر اساس معاملات ثبت‌شده در ژورنال و قوانین مدیریت ریسک محاسبه و ارائه خواهد شد.')}</span>
             </>}</div>)}
       </div>

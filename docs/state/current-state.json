@@ -1,5 +1,5 @@
 {
-  "$comment": "VELORA-MODERN machine-readable current project state — twin of docs/state/CURRENT_STATE.md (update both in the same change). Read and verified by tools/agent-context.mjs at every session start (ADR-017).",
+  "$comment": "TIRALTA-MODERN machine-readable current project state — twin of docs/state/CURRENT_STATE.md (update both in the same change). Read and verified by tools/agent-context.mjs at every session start (ADR-017).",
   "schema_version": 1,
   "system": "velora-agent-context",
   "last_updated": "2026-11-18",
@@ -28,11 +28,11 @@
       "closure_gates_note": "Audit's own score line (§19.1): 1 PARTIAL, 14 FAIL. The §19.1 table itself marks gates 8 and 11 as PARTIAL — recorded as-is; see MG-OBS-1 in the gap register."
     },
     "modern": {
-      "repo": "veloratrade/velora-modern",
+      "repo": "tiralta/tiralta-modern",
       "sha": "ffcb0e976147c753493532188a598ecb5de8d06d"
     },
     "legacy": {
-      "repo": "veloratrade/veloratrade",
+      "repo": "tiralta/tiralta-site",
       "sha": "edede313280f2f0e298f5ccbf5bbdd4d676c80bd",
       "role": "read-only reference — never modified by modernization work"
     }
@@ -141,7 +141,7 @@
     ],
     "pull_request": {
       "number": 8,
-      "url": "https://github.com/veloratrade/velora-modern/pull/8",
+      "url": "https://github.com/tiralta/tiralta-modern/pull/8",
       "state": "open",
       "awaiting": "owner review (OD-10); merge NOT authorized"
     },

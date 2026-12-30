@@ -20,8 +20,8 @@
 // LEGACY ARGON2ID ROWS STILL VERIFY — through `WorkersHasher`, which is slow here. That is a deliberate
 // fallback for rows created before this change (and by the Node server), not a path anyone should stay on:
 // `PgCryptoHasher` rewrites them to bcrypt on their next successful login for the hosts that allow it.
-import { identifyHash } from "@velora/domain";
-import type { PasswordHasher } from "@velora/domain";
+import { identifyHash } from "@tiralta/domain";
+import type { PasswordHasher } from "@tiralta/domain";
 
 import { WorkersHasher } from "./workersHasher.js";
 

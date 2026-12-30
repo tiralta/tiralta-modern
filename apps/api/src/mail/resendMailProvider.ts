@@ -3,7 +3,7 @@
 // Behavioral reference: Legacy api/src/Core/Mailer.php (VERIFIED)
 //   - endpoint: https://api.resend.com/emails
 //   - auth:     Authorization: Bearer <RESEND_API_KEY>
-//   - from:     'VELORA TRADE <no-reply@veloratrade.ir>'  (C-09 identity)
+//   - from:     'TIRALTA TRADE <no-reply@veloratrade.ir>'  (C-09 identity)
 //   - the Legacy mailer redacts `Bearer <token>` before logging; this adapter
 //     goes further and never logs request material at all.
 //

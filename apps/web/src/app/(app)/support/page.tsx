@@ -1,6 +1,6 @@
 "use client";
 // Support Center — Phase 5. Legacy's `/support` ticket center, migrated by
-// capability (source: `veloratrade/veloratrade @edede31 support/index.html`
+// capability (source: `tiralta/tiralta-site @edede31 support/index.html`
 // lines 522-671 + `api/src/Support/*`), on the Modern design system.
 //
 // WHAT LEGACY'S SCREEN DID, AND WHAT THIS ONE DOES:

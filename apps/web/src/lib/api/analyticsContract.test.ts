@@ -11,7 +11,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { computeSummary, computePerStrategy, computeEquityCurve } from "@velora/domain";
+import { computeSummary, computePerStrategy, computeEquityCurve } from "@tiralta/domain";
 import { ANALYTICS_SUMMARY_FIELDS } from "./resources.js";
 
 test("the client's summary fields are exactly the domain's summary keys", () => {

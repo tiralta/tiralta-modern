@@ -135,7 +135,7 @@ export class AiSearchService {
    */
   async validateConnection(provider?: string): Promise<{ ok: boolean; provider: SearchProvider; status: "VALID" | "INVALID_CREDENTIAL" | "QUOTA_EXCEEDED" | "RATE_LIMITED" | "NETWORK_ERROR" | "UNKNOWN"; latencyMs: number; errorCode: string | null; retryAfterSeconds: number | null }> {
     const started = this.now().getTime();
-    const out = await this.search({ query: "velora telegram bot test", maxResults: 1 }, provider);
+    const out = await this.search({ query: "tiralta telegram bot test", maxResults: 1 }, provider);
     const latencyMs = Math.max(0, this.now().getTime() - started);
     if (out.ok === true) {
       return { ok: true, provider: out.provider, status: "VALID", latencyMs, errorCode: null, retryAfterSeconds: null };

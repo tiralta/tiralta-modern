@@ -1,4 +1,4 @@
-# Velora Modern — BACKUP RETENTION (scheduled, dry-run by default).
+# Tiralta Modern — BACKUP RETENTION (scheduled, dry-run by default).
 #
 # Operationalises the owner-approved 14-day retention law that
 # `ops/backup/retention.py` already encodes. This workflow is transport and

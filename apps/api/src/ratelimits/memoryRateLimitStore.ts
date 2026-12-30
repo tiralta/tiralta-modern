@@ -4,7 +4,7 @@
 // swappable seam. Semantics mirror PHP Core/RateLimiter.php: window anchored
 // at the first hit, preserved on increment, reset only after the bucket's OWN
 // window expires, plus an opportunistic 48h stale sweep.
-import type { RateLimitStore } from "@velora/domain";
+import type { RateLimitStore } from "@tiralta/domain";
 
 /** PHP parity: stale storage bounded independently of any bucket policy. */
 const STALE_AFTER_MS = 172800 * 1000; // 48 h

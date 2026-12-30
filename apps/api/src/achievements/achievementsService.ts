@@ -14,7 +14,7 @@
 // BEHAVIOUR: listAchievements(userId) → achievements ordered achievedAt DESC
 // (PG ORDER BY achieved_at DESC, memory sort identical). Fail-closed only on
 // driver failure (500); an empty list is a valid state (no achievements yet).
-import type { AchievementStore, UnlockedAchievement } from "@velora/domain";
+import type { AchievementStore, UnlockedAchievement } from "@tiralta/domain";
 
 export interface AchievementsService {
   listAchievements(userId: string): Promise<UnlockedAchievement[]>;

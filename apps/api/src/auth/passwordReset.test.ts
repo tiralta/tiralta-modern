@@ -1,6 +1,6 @@
 // Password reset + verification resend — Phase 3B-1 unit evidence.
 //
-// Uses the REAL crypto stack (VeloraHasher + JwtService) with the in-memory
+// Uses the REAL crypto stack (TiraltaHasher + JwtService) with the in-memory
 // UserStore and the log MailPort, so token/session behavior is exercised for
 // real while nothing leaves the process.
 //
@@ -15,7 +15,7 @@ import assert from "node:assert/strict";
 
 import { AuthService, AuthError, PASSWORD_RESET_TOKEN_TTL_MS } from "./authService.js";
 import { MemoryUserStore } from "./memoryUserStore.js";
-import { VeloraHasher } from "./hashing.js";
+import { TiraltaHasher } from "./hashing.js";
 import { JwtService } from "./jwt.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 
@@ -42,7 +42,7 @@ function makeService(start = new Date("2026-09-14T10:00:00Z")): Harness {
 
   const service = new AuthService({
     store,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET, { now: () => Math.floor(now().getTime() / 1000) }),
     now,
     mail,
@@ -106,7 +106,7 @@ test("FORGOT: mail transport failure is NOT observable (would leak existence)", 
   };
   const svc = new AuthService({
     store: h.store,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     mail: throwing,
     appOrigin: "https://app.velora.example",

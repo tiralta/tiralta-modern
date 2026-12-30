@@ -36,7 +36,7 @@ typecheck 0 errors (after the documented workspace-restore rebuild) · full batt
 
 | Field | Value |
 |---|---|
-| Workflow run | `34755425479` — https://github.com/veloratrade/velora-modern/actions/runs/34755425479 |
+| Workflow run | `34755425479` — https://github.com/tiralta/tiralta-modern/actions/runs/34755425479 |
 | Commit under test (`head_sha`) | `5e36d3fe514145c68953074f507f276a847dd02e` (D3 implementation `3a73d2d` + this record's parent) |
 | Run window | 2026-09-13T11:49:09Z → 11:49:49Z, conclusion **success** (all steps) |
 | Database | disposable `postgres:16-alpine` service container — PostgreSQL 16.15 — test-only credentials, destroyed with the job; no production/staging; no real user data; no secrets |
@@ -60,7 +60,7 @@ ok 4 - PG: D3 DB failure surfaces as failure — never a false success or false 
 
 ### Access and pre-deploy safety verification (all VERIFIED via `backboard.railway.app/graphql/v2`, Bearer account token)
 
-The UUID the owner provided (`3b26e514-…`) authenticated as a **Railway account token**. Identity sweep before any change: workspace `veloratrade's Projects`; project **Velora**; two environments — **staging** `9e50b277-…` (trigger branch `staging`) and **production** `a4df12df-…` (trigger `main`). Per the owner's rule the production environment was **never touched** (not even read beyond the identity sweep). All work was staging-scoped: a fresh `postgres` service (`postgres:16-alpine`, test-only credentials `velora_test`, no production or trading data — the database was created empty by this verification), a service domain `velora-modern-staging.up.railway.app`, and staging variables (names: `APP_ENV`, `APP_ORIGIN`, `PERSISTENCE=postgres`, `DATABASE_URL` → internal `postgres.railway.internal:5432`, `JWT_SECRET`, `HOST=0.0.0.0`, `PORT=8080`). Secret values are never recorded here.
+The UUID the owner provided (`3b26e514-…`) authenticated as a **Railway account token**. Identity sweep before any change: workspace `veloratrade's Projects`; project **Tiralta**; two environments — **staging** `9e50b277-…` (trigger branch `staging`) and **production** `a4df12df-…` (trigger `main`). Per the owner's rule the production environment was **never touched** (not even read beyond the identity sweep). All work was staging-scoped: a fresh `postgres` service (`postgres:16-alpine`, test-only credentials `velora_test`, no production or trading data — the database was created empty by this verification), a service domain `velora-modern-staging.up.railway.app`, and staging variables (names: `APP_ENV`, `APP_ORIGIN`, `PERSISTENCE=postgres`, `DATABASE_URL` → internal `postgres.railway.internal:5432`, `JWT_SECRET`, `HOST=0.0.0.0`, `PORT=8080`). Secret values are never recorded here.
 
 ### Deployment ledger (branch `reconcile/foundation-first`; production never deployed)
 

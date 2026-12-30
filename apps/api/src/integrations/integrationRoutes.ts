@@ -20,7 +20,7 @@
 // NO SECRET EVER LEAVES in the response: writes return safe status + fingerprint,
 // reads return configured/has*/safe host — never the token/password/key.
 
-import { fail, ok, canAct, type AuthorityContext } from "@velora/contracts";
+import { fail, ok, canAct, type AuthorityContext } from "@tiralta/contracts";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";
 import { capabilityAbsent, forbidden, unauthenticated } from "../routes/responses.js";
 import { IntegrationService, ValidationError, MasterKeyMissingError } from "./integrationService.js";

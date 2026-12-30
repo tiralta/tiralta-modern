@@ -7,7 +7,7 @@
 //   * the 24 permission identifiers Legacy actually declares
 //     (`api/src/Auth/Role.php` — supplied below as a literal, because the Legacy
 //     tree is a read-only reference and must not be a build dependency), and
-//   * Modern's own permission vocabulary (`@velora/contracts`), so a row cannot
+//   * Modern's own permission vocabulary (`@tiralta/contracts`), so a row cannot
 //     claim an ENFORCED status for a permission that does not exist in code.
 //
 // What it catches: a Legacy permission silently missing from the map, a row
@@ -18,7 +18,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { PERMISSIONS, ROLE_PERMISSIONS, can, APP_ROLES } from "@velora/contracts";
+import { PERMISSIONS, ROLE_PERMISSIONS, can, APP_ROLES } from "@tiralta/contracts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MAP_PATH = join(HERE, "..", "..", "..", "..", "docs", "security", "RBAC-CAPABILITY-MAP.md");

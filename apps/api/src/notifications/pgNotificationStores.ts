@@ -18,7 +18,7 @@
 // unlock.
 
 import type { Pool } from "pg";
-import type { AchievementStore, UnlockedAchievement } from "@velora/domain";
+import type { AchievementStore, UnlockedAchievement } from "@tiralta/domain";
 import {
   deviceFingerprint,
   type DeviceRegistry,

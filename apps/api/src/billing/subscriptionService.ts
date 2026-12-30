@@ -105,7 +105,7 @@ export interface SubscriptionStore {
    * cancelled user's access.
    */
   effectivePlan(userId: string): Promise<string>;
-  /** Resolve the Velora user a provider customer belongs to (checkout linking). */
+  /** Resolve the Tiralta user a provider customer belongs to (checkout linking). */
   findUserByCustomer(provider: string, customerId: string): Promise<string | null>;
   /** Link a provider customer to a user at checkout completion. */
   linkCustomer(input: {

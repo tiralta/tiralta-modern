@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""VELORA MODERN — UNIFIED BACKUP / RELEASE GATE (ADR-012 enforcement).
+"""TIRALTA MODERN — UNIFIED BACKUP / RELEASE GATE (ADR-012 enforcement).
 
 PROVENANCE (audit-first note)
 =============================
 The six-field evidence contract below is ADOPTED VERBATIM from the Reference
-implementation `veloratrade/veloratrade :: ops/velora-mgmt/backup_gate.py`
+implementation `tiralta/tiralta-site :: ops/velora-mgmt/backup_gate.py`
 (@ `a8eabac`), which ADR-012 already ports as law into Modern:
 
     backup_id            non-empty, prefixed `db-backup-<environment>-`

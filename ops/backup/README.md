@@ -71,7 +71,7 @@ excuse a missing database backup — enforced by test `test_22b`.
 ```bash
 DATABASE_URL=… ENVIRONMENT=staging SOURCE_COMMIT_SHA=$(git rev-parse HEAD) \
   bash ops/backup/create_pg_backup.sh ./backup-artifacts
-# then upload to veloratrade/velora-backups and set storage_status=STORAGE_VERIFIED
+# then upload to tiralta/tiralta-backups and set storage_status=STORAGE_VERIFIED
 
 EXPECTED_ENV=staging \
 EXPECTED_COMMIT_SHA=$(git rev-parse HEAD) \

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# VELORA MODERN — PostgreSQL backup producer (create -> verify -> evidence).
+# TIRALTA MODERN — PostgreSQL backup producer (create -> verify -> evidence).
 #
 # AUDIT-FIRST NOTE
 # ================
-# The Reference producer (veloratrade/veloratrade :: velora-db-backup.yml +
+# The Reference producer (tiralta/tiralta-site :: velora-db-backup.yml +
 # probe/db_backup_probe.php.tmpl) is deliberately NOT ported: it is MySQL-
 # specific (SHOW CREATE TABLE / information_schema via PDO), it ships a one-use
 # PHP probe over FTP into a cPanel docroot, and reaching it would violate the
@@ -79,7 +79,7 @@ cat > "$EVIDENCE" <<JSON
   "storage_status": "NONE",
   "stored_at": null,
   "release_tag": null,
-  "backup_repo": "veloratrade/velora-backups",
+  "backup_repo": "tiralta/tiralta-backups",
   "creation_mechanism": "pg_dump custom+gzip via ops/backup/create_pg_backup.sh"
 }
 JSON
@@ -90,7 +90,7 @@ echo "size:     ${SIZE_BYTES} bytes"
 echo "evidence: ${EVIDENCE}"
 echo
 echo "NOTE: storage_status=NONE. The gate will REJECT this evidence until an"
-echo "      uploader stores the artifact in veloratrade/velora-backups and sets"
+echo "      uploader stores the artifact in tiralta/tiralta-backups and sets"
 echo "      storage_status=STORAGE_VERIFIED after re-hashing the stored bytes."
 
 if [ -n "${GITHUB_OUTPUT:-}" ]; then

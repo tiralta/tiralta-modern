@@ -13,8 +13,8 @@
 // scheduled tick still performs the sync. A lost queue can therefore delay
 // convergence; it can never lose it. This is the reason the ingress records
 // first and dispatches second (never the other way round).
-import { DEFAULT_JOB_POLICIES, METAAPI_SYNC_JOB_CLASS } from "@velora/contracts";
-import type { MetaApiSyncPayload } from "@velora/contracts";
+import { DEFAULT_JOB_POLICIES, METAAPI_SYNC_JOB_CLASS } from "@tiralta/contracts";
+import type { MetaApiSyncPayload } from "@tiralta/contracts";
 
 export interface SyncRequest {
   readonly accountId: string;

@@ -8,7 +8,7 @@ import {
 } from "./registry.js";
 import { MemoryQueue } from "../queue/memoryQueue.js";
 import { WorkerRunner } from "../runner.js";
-import type { JobDescriptor } from "@velora/contracts";
+import type { JobDescriptor } from "@tiralta/contracts";
 
 const noop = async () => {};
 

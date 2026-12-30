@@ -25,7 +25,7 @@
 //   - Legacy's 422 `VALIDATION_ERROR` for a non-MetaAPI account becomes the
 //     Modern envelope's canonical validation shape (400 `VALIDATION_FAILED`)
 //     with the SAME machine-readable detail (`account: METAAPI_REQUIRED`).
-import { syncWindow, type SyncWindow } from "@velora/contracts";
+import { syncWindow, type SyncWindow } from "@tiralta/contracts";
 import type { QueryFn } from "../persistence/pg.js";
 
 /** The three fields the decision needs — nothing else is read. */

@@ -14,7 +14,7 @@
  *  - unset or malformed ⇒ refuse everybody (fail closed), foreign or unattested ⇒ 200/drop so
  *    Telegram stops redelivering and the Free-plan request ceiling is not burned on refusals.
  */
-import type { TelegramUpdate } from "@velora/contracts";
+import type { TelegramUpdate } from "@tiralta/contracts";
 
 /** Deliberately structural: the gate does not depend on the whole `Env`, only on its one secret. */
 

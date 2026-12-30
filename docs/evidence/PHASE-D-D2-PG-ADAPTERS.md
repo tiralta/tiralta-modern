@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Workflow run | `34732967635` — https://github.com/veloratrade/velora-modern/actions/runs/34732967635 |
+| Workflow run | `34732967635` — https://github.com/tiralta/tiralta-modern/actions/runs/34732967635 |
 | Commit under test (`head_sha`) | `76713647612779e8102939b5ec6b11a636fb6642` |
 | Run window | 2026-09-13T02:24:24Z → 02:24:56Z, conclusion **success** (all steps) |
 | Database | disposable `postgres:16-alpine` service container — **PostgreSQL 16.15** — test-only credentials, destroyed with the job; no production/staging system touched; no real user data; no secrets |

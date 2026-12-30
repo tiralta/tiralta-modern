@@ -12,7 +12,7 @@
 // AUTHORIZATION: server-side, permission-checked before body read.
 // No secret ever leaves. Validation is fail-closed (422 with structured details).
 
-import { fail, ok, canAct, type AuthorityContext, type Permission } from "@velora/contracts";
+import { fail, ok, canAct, type AuthorityContext, type Permission } from "@tiralta/contracts";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";
 import { capabilityAbsent, forbidden, unauthenticated } from "../routes/responses.js";
 import { AdminPlatformService, ValidationError } from "./adminPlatformService.js";

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// VELORA-MODERN — Agent Context verifier (ADR-017).
+// TIRALTA-MODERN — Agent Context verifier (ADR-017).
 //
 // Session-start tool. Answers, from repository evidence alone:
 //   1. Is the historical audit baseline present and byte-intact?
@@ -237,7 +237,7 @@ if (asJson) {
 } else {
   const line = "─".repeat(72);
   console.log(line);
-  console.log("VELORA AGENT CONTEXT — session-start state verification");
+  console.log("TIRALTA AGENT CONTEXT — session-start state verification");
   console.log(line);
   console.log(`Historical audit : ${report.audit.date} — integrity ${report.audit_integrity}`);
   console.log(`  ${report.audit.path}`);

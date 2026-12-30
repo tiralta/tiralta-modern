@@ -248,7 +248,7 @@ test("rtl/ltr is derived from the locale, and Persian digits in copy are untouch
 });
 
 // ───────────────────────────── banner composition ─────────────────────────────
-test("banner: Velora identity tokens and a real RTL document", () => {
+test("banner: Tiralta identity tokens and a real RTL document", () => {
   const b = renderBanner({
     title: "بایاس روزانه",
     subtitle: "XAUUSD",

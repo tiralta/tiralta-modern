@@ -1,4 +1,4 @@
-# VELORA-MODERN — Migration Strategy (MySQL → PostgreSQL) — Phase 0 Spec
+# TIRALTA-MODERN — Migration Strategy (MySQL → PostgreSQL) — Phase 0 Spec
 
 Principle: **rehearsed, validated, reversible.** No production cutover without a
 full-dress rehearsal inside the downtime budget (Phase 4).

@@ -600,7 +600,7 @@ deduplicate — the approach legacy already documents (*"Provision once or recon
 the stable provider idempotency key"*, `MetaApiService.php:303`). This is recorded as a
 **constraint on future implementation**, not as authorization to build it.
 
-### Velora-internal vs MetaAPI-external idempotency — NOT the same thing
+### Tiralta-internal vs MetaAPI-external idempotency — NOT the same thing
 
 | | **A. Tiralta database idempotency** | **B. MetaAPI request-level idempotency** |
 |---|---|---|
@@ -1041,7 +1041,7 @@ Compromise of any one does not imply compromise of the others. Specifically:
   credential for an external API**. Using one as the other would be a category error.
 - **Reusing `CREDENTIAL_MASTER_KEY` as the MetaAPI token, or deriving one from the other,
   is prohibited.**
-- The platform token authenticates Velora-as-a-customer; the user broker credential
+- The platform token authenticates Tiralta-as-a-customer; the user broker credential
   authenticates a specific person's brokerage account. Conflating them would let a
   platform-level compromise reach user brokerage accounts directly.
 

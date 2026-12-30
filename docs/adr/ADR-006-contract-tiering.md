@@ -75,7 +75,7 @@ Cutover only has to preserve the frozen tier externally; everything else switche
 
 ## Open Questions
 
-1. Whether `content-translations/lookup` payload shape is consumed by third parties (assumed Velora-frontend-only — NEEDS VERIFICATION before freeze classification is final).
+1. Whether `content-translations/lookup` payload shape is consumed by third parties (assumed Tiralta-frontend-only — NEEDS VERIFICATION before freeze classification is final).
 
 ## Phase
 

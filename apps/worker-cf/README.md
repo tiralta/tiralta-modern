@@ -198,11 +198,11 @@ Every number below was measured in this Workspace against the shipped code; the
 disposable database is a local `initdb` cluster, never a real one.
 
 ```
-npm -w @velora/worker-cf run types     # tsc, no emit                                  → 0 errors
-npm -w @velora/worker-cf run bundle    # wrangler --dry-run, reports the real size     → 482.01 KiB / 107.64 KiB gzip (with D1)
-npm -w @velora/worker-cf test          # D1 store 12 + access gate 18 + deferred work 7 → 37/37
-IT_DATABASE_URL=postgres://… npm -w @velora/worker-cf run it    # real-PG harness      → 61/68 checks
-LEAST_PRIVILEGE_DATABASE_URL=… SEED_DATABASE_URL=… npm -w @velora/worker-cf run lp    # bot role only → 25/25
+npm -w @tiralta/worker-cf run types     # tsc, no emit                                  → 0 errors
+npm -w @tiralta/worker-cf run bundle    # wrangler --dry-run, reports the real size     → 482.01 KiB / 107.64 KiB gzip (with D1)
+npm -w @tiralta/worker-cf test          # D1 store 12 + access gate 18 + deferred work 7 → 37/37
+IT_DATABASE_URL=postgres://… npm -w @tiralta/worker-cf run it    # real-PG harness      → 61/68 checks
+LEAST_PRIVILEGE_DATABASE_URL=… SEED_DATABASE_URL=… npm -w @tiralta/worker-cf run lp    # bot role only → 25/25
 npm run typecheck                      # whole repo                                      → 0 errors
 npm test                               # whole repo                                        → exit 0 (1409/1409 + PGlite 73/73)
 npm run test:migrations                # migration runner on PGlite                       → 19/19
