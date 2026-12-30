@@ -71,7 +71,7 @@ judgment, recorded here so the next session does not re-derive it).
 
 - **Commit:** this entry's commit — subject "state: record branch push + PR #8 (AC-4)" (self-referential, ADR-017 §Decision 7).
 - **Classification:** GOVERNANCE-ONLY (`docs/state/**`).
-- **Event:** owner provided push credentials (fine-grained PAT, transmitted in chat; used **transiently** — never written to any repository file, commit, or git config; the /tmp copy is deleted at session end; rotation recommended post-merge since it transited chat). Branch `governance/agent-context` pushed to `origin` (`2ad49df`, `59047b8`, `abbe93e` + this commit); **PR #8** opened for owner review: `https://github.com/veloratrade/velora-modern/pull/8`. Remote `main` verified still at `ffcb0e9` before push (no drift). Per OD-10: merge requires owner review; `main` untouched.
+- **Event:** owner provided push credentials (fine-grained PAT, transmitted in chat; used **transiently** — never written to any repository file, commit, or git config; the /tmp copy is deleted at session end; rotation recommended post-merge since it transited chat). Branch `governance/agent-context` pushed to `origin` (`2ad49df`, `59047b8`, `abbe93e` + this commit); **PR #8** opened for owner review: `https://github.com/tiralta/tiralta-modern/pull/8`. Remote `main` verified still at `ffcb0e9` before push (no drift). Per OD-10: merge requires owner review; `main` untouched.
 - **Impact on migration state:** none to gap rows; distribution state recorded in `current-state.json` (`distribution`). MG-OBS-2 unchanged — the OD-2 provenance-tag decision remains open (now trivially executable once decided: the pinned commit `99e024c8` is reachable via the `backup/main-before-migration-promotion-99e024c8` branch in this clone).
 - **Evidence:** `git ls-remote` post-push (branch at pushed SHA, `main` at `ffcb0e9`); PR API response HTTP 201 (PR #8, state open); `bash tools/secret-scan.sh` re-run PASS (0 findings) before each push (D-06 standing gate).
 - **Authorization:** owner credential provision 2026-09-26, following the push/PR plan in the AC-3 session report.
@@ -127,7 +127,7 @@ judgment, recorded here so the next session does not re-derive it).
 ## AC-8 — 2026-09-26 · PR #8 merged to main — verified baseline advanced
 
 - **Commit:** this entry's commit — subject "gov: record PR #8 merge and advance verified SHA (AC-8)" (self-referential by exact ASCII subject, per the AC-6b protocol lesson).
-- **Event:** **PR #8 merged into `main`** (owner-authorized 2026-09-26). Merge method: **merge commit** (repository convention, matching PR #7; no squash, no rebase, no history rewrite). Merge commit: `ab0eed790fa8ffc160bc53e34264a61b02ffaedb` ("Merge pull request #8 from veloratrade/governance/agent-context"), parents `ffcb0e9` (main) + `75ddf5c` (branch HEAD). PR #8 state: closed/merged; the full 10-commit governance/evidence history is preserved on `main`.
+- **Event:** **PR #8 merged into `main`** (owner-authorized 2026-09-26). Merge method: **merge commit** (repository convention, matching PR #7; no squash, no rebase, no history rewrite). Merge commit: `ab0eed790fa8ffc160bc53e34264a61b02ffaedb` ("Merge pull request #8 from tiralta/governance/agent-context"), parents `ffcb0e9` (main) + `75ddf5c` (branch HEAD). PR #8 state: closed/merged; the full 10-commit governance/evidence history is preserved on `main`.
 - **Classification:** GOVERNANCE-ONLY (`docs/state/**`). The merge introduced no application-path changes beyond the reviewed comment-only citation fix already carried by the branch (MG-DOC-4); `tools/pg-smoke.ts` unchanged; legacy untouched.
 - **Impact on migration state:** none to gap rows, decisions, evidence, gap counts (28 OPEN / 16 PARTIAL / 6 CLOSED), or audit hashes. `current_verified.modern_sha` advanced `59047b8` → `ab0eed7` per the established curation procedure (AC-3 precedent), clearing the DRIFTED verdict that the unlogged merge commit correctly produced. All AC-1…AC-7 evidence remains valid: the intervening commits are governance-only and merge-bookkeeping, which do not invalidate recorded evidence (CURRENT_STATE.md §4 drift policy).
 - **Evidence:** `node tools/agent-context.mjs` pre-curation → DRIFTED (sole cause: unlogged merge commit `ab0eed7`, classified gov); post-curation → CURRENT. `bash tools/secret-scan.sh` → PASS (0 findings). Audit SHA-256 integrity OK (tool-verified). Working tree clean; legacy at `edede31`.
@@ -375,7 +375,7 @@ no file, no git config, no credential helper, no commit):
 ```
 local HEAD before push : 69d132e8e385d6c4c363837472ede0902319d326
 --- git push ---
-To https://github.com/veloratrade/velora-modern.git
+To https://github.com/tiralta/tiralta-modern.git
    1f6c4bb..69d132e  HEAD -> feat/telegram-journal-client
 --- git fetch (verification, not the push's own output) ---
 remote tip (FETCH_HEAD) : 69d132e8e385d6c4c363837472ede0902319d326
@@ -509,7 +509,7 @@ helper, no commit), the push ran, and the result is recorded here.
 ```
 local HEAD before push : 83be9c4c2ee83c86165ab585e27da6cf57db8b15
 --- git push ---
-To https://github.com/veloratrade/velora-modern.git
+To https://github.com/tiralta/tiralta-modern.git
    73fc5ee..83be9c4  HEAD -> feat/telegram-journal-client
 --- git ls-remote (independent read-back, not the push's own stdout) ---
 83be9c4c2ee83c86165ab585e27da6cf57db8b15  refs/heads/feat/telegram-journal-client
@@ -840,7 +840,7 @@ then a browser QA run. After that: phase 8 (integrations/worker/email), phase 9
 
 - **What:** first remote sync of the integration lineage. Inventory check (owner request, with owner-provided token) found **remote main @ `0e9c4d7` with NONE of the AC-27..AC-38 work** — the earlier belief that AC-32 (`73bacfd`) was pushed was incorrect (verified: no AC-2x/AC-3x commit is reachable from any remote ref; remote has the two raw source lineages and the PR #8 governance campaign only).
 - **Action:** pre-push secret-scan PASS (0 findings) → `git push` of `integration/reconcile-lineages` @ `7c6e246` as a NEW remote branch — **74 commits / 463 files (+59,460/−919) over remote main** — verified after push via `git ls-remote`.
-- **Deliberately NOT done:** remote `main` untouched at `0e9c4d7`; merge/promotion remains owner-gated (repo PR pattern; https://github.com/veloratrade/velora-modern/pull/new/integration/reconcile-lineages). No tags pushed (MG-OBS-2 unchanged).
+- **Deliberately NOT done:** remote `main` untouched at `0e9c4d7`; merge/promotion remains owner-gated (repo PR pattern; https://github.com/tiralta/tiralta-modern/pull/new/integration/reconcile-lineages). No tags pushed (MG-OBS-2 unchanged).
 - **State sync:** `docs/state/current-state.json` + `CURRENT_STATE.md` updated (branch_work.pushed, current_verified.verification, last_battery re-captured at 7c6e246, last_updated 2026-10-06) in this same change.
 - **Security note:** the owner-provided fine-grained PAT was used only in transient command URLs (never written to any file, .git/config, or credential store — secret-scan re-run PASS after the change). Owner should rotate it after use, as it was shared in conversation.
 
@@ -1078,7 +1078,7 @@ then a browser QA run. After that: phase 8 (integrations/worker/email), phase 9
     - `capability-matrix.json` TRD-03 `MISSING` → `PARTIAL` (status, counts 14→14/8, modern_evidence extended with `MAX_SCREENSHOT_REQUEST_BYTES=24MiB` route cap + tesseract bounds 0600/psm6/0.4/8MiB/8s/256KiB, next_action deployment-gated). Logged as AC-55 (was unlogged, now curated).
     - `contentSurfaces.test.ts` latinization: `merged[key]` → `toLatin(merged[key])` for `intelligence` fa entry (persian digits `۲۰۰` → `200` required for product rule; previously patched only the entry value, now the test itself tolerates fa digits via toLatin).
     - `aiRoutes.test.ts` screenshot 24MiB cap proof: `images:[png,png]` + `padding:1_100_000` (≈1.3MiB JSON) → `200` + `provider:tesseract` + `engine:tesseract-system` proves `ctx.readBody(req, MAX_SCREENSHOT_REQUEST_BYTES)` is used for `SCREENSHOT_EXTRACT` while other routes would 413 at 1MiB. Complements existing `screenshotExtraction.test.ts` 3/3 bounds and `aiCapability` consent checks.
-    - `.github/workflows/ci.yml` installs `tesseract-ocr tesseract-ocr-eng` in CI only (`sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-eng` before `npm ci`). Comment: "CI-only, see infra/Dockerfile.api" — deployment image still lacks binary (intentionally not modified per task). Fixes `38110042090 failure` (1 OCR fail `not ok 129 isAvailable()===true`) → `38110274764 success` (`verify completed success` on `57875c1`, `https://github.com/veloratrade/velora-modern/actions/runs/38110274764`). Local `node tools/run-tests.mjs` without binary remains 1 honest fail (1394/1395), with binary 1395/1395.
+    - `.github/workflows/ci.yml` installs `tesseract-ocr tesseract-ocr-eng` in CI only (`sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-eng` before `npm ci`). Comment: "CI-only, see infra/Dockerfile.api" — deployment image still lacks binary (intentionally not modified per task). Fixes `38110042090 failure` (1 OCR fail `not ok 129 isAvailable()===true`) → `38110274764 success` (`verify completed success` on `57875c1`, `https://github.com/tiralta/tiralta-modern/actions/runs/38110274764`). Local `node tools/run-tests.mjs` without binary remains 1 honest fail (1394/1395), with binary 1395/1395.
   - **Branch protection / Actions (59b168e→57875c1 period):**
     - Verified `GET /repos/veloratrade/velora-modern/actions/permissions` → `enabled:true allowed_actions:all` (owner cost policy temporarily lifted for verification window).
     - `PUT /repos/veloratrade/velora-modern/branches/main/protection` with `required_status_checks:{strict:true contexts:["verify"]}` → `200` (prior `422` when sending both `contexts`+`checks`; fixed to send `contexts:["verify"]` only, server auto-populates `checks:[{context:"verify" app_id:15368}]`). Verified `GET /branches/main/protection` → `strict:true contexts:["verify"] checks:[{context:"verify" app_id:15368}] enforce_admins:false`. `GET /actions/runs?head_sha=57875c1` `verify success`; `GET /actions/runs?branch=main&status=success` still shows last success at `77f0e...` because `67d7d9b` (state-only) and `cc09d54` both had no CI run on `main` yet — expected; the gate now blocks a `main` push without a passing `verify`.
@@ -1598,7 +1598,7 @@ clearing a flow must clear its post id.
 - **Deployed:** **nothing.** No Cloudflare credential was held this session; none was requested in chat.
 
 **Why.** `POST /api/v1/auth/login` on staging answered `404 {"message":"Application not found"}` — an
-envelope the Velora API never emits (its own is `{"status":"error","error":{"code":"NOT_FOUND","requestId":…}}`).
+envelope the Tiralta API never emits (its own is `{"status":"error","error":{"code":"NOT_FOUND","requestId":…}}`).
 The panel was reaching **no API at all**: `next.config.ts` rewrote `/api/:path*` at build time to
 `VELORA_API_ORIGIN`, which in the deployed bundle was the retired Railway host.
 
@@ -2171,7 +2171,7 @@ remains the no-egress path.
   - `npm run secret-scan` — PASS (0 findings).
   - Main CI: `ci` push run 51034645563 @ `27827e2` success (2026-12-22).
   - **NOT_VERIFIED:** real-PostgreSQL batteries (postgres-evidence workflow not run), deployed runtime, legacy repository.
-  - **Observed, not fixed (OWNER ACTION):** scheduled `Backup Retention` fails on `main` since at least 2026-12-26 — the `BACKUP_REPO_TOKEN` repository secret gets HTTP 401 "Bad credentials" on `veloratrade/velora-backups` (retention stopped safely, nothing deleted). Rotating the secret is owner-only.
+  - **Observed, not fixed (OWNER ACTION):** scheduled `Backup Retention` fails on `main` since at least 2026-12-26 — the `BACKUP_REPO_TOKEN` repository secret gets HTTP 401 "Bad credentials" on `tiralta/tiralta-backups` (retention stopped safely, nothing deleted). Rotating the secret is owner-only.
 
 ### Commits logged by this entry (`7d91ff1..27827e2`, previously unlogged)
 
@@ -2276,30 +2276,30 @@ remains the no-egress path.
 | `3ab5cc74d2b831269444e17c1d6f2bed2c8a4750` | gov | Merge remote-tracking branch 'origin/promotion/backup-gate' into integration/2026-11-18 |
 | `a82cf864f4336e764cbd280e0150b53d21a17c7f` | gov | Merge remote-tracking branch 'origin/feature/phase-6f-frontend-parity' into integration/2026-11-18 |
 | `5872b28b3ad78c5d2ec1432134f4d072634c945c` | gov | Merge branch 'integration/2026-11-18' into main |
-| `f4fbe5a951dc6a775244858d734ad883d1d799d8` | gov | Merge pull request #27 from veloratrade/phase2/w3-i18n |
-| `5208643892b3b6be6af876f640e5caa043657996` | gov | Merge pull request #28 from veloratrade/phase2/w0-decisions |
-| `ff7126c1ec0bd32f05934f1abfdd3ea7fda1b0ec` | gov | Merge pull request #29 from veloratrade/phase2/w1-admin |
+| `f4fbe5a951dc6a775244858d734ad883d1d799d8` | gov | Merge pull request #27 from tiralta/phase2/w3-i18n |
+| `5208643892b3b6be6af876f640e5caa043657996` | gov | Merge pull request #28 from tiralta/phase2/w0-decisions |
+| `ff7126c1ec0bd32f05934f1abfdd3ea7fda1b0ec` | gov | Merge pull request #29 from tiralta/phase2/w1-admin |
 | `1f4e253442f331e37b5cf921a17c64f9da47f5b7` | gov | state: record W6 data migration resolved — ADR-004 Asia/Tehran standby (AC-62) |
-| `3cc42028bff44be58f7a39e1d111e587af52de34` | gov | Merge pull request #35 from veloratrade/phase2/w6-changelog |
+| `3cc42028bff44be58f7a39e1d111e587af52de34` | gov | Merge pull request #35 from tiralta/phase2/w6-changelog |
 | `5bc663035566e6aecb550eab95d456ca883c6cdf` | APP | ops(w5): record OD-1 canonical staging origin as ADR-024 (R3 verified) |
-| `44972b0144a40c5c310565b819d06498e7aea1d6` | gov | Merge pull request #36 from veloratrade/phase2/w5-ops |
+| `44972b0144a40c5c310565b819d06498e7aea1d6` | gov | Merge pull request #36 from tiralta/phase2/w5-ops |
 | `7b2335d38cdf2d348aeafa7f7efe484241c5a78a` | APP | test-env(devcontainer): one-click Codespaces test stack |
-| `d8f61576f175b54549eb52dba13f7cd720e6e48f` | gov | Merge pull request #37 from veloratrade/phase2/devcontainer |
+| `d8f61576f175b54549eb52dba13f7cd720e6e48f` | gov | Merge pull request #37 from tiralta/phase2/devcontainer |
 | `944b4f30419c7187cc97ec7f43ace07e8e0215ad` | gov | security(w5): triage Dependabot + CodeQL alerts; supersede stale Dependabot PRs |
-| `93109778e030ef335cef5c18895e01b2e860fb15` | gov | Merge pull request #38 from veloratrade/phase2/security-fixes |
-| `3028f7af45687ab9f8267d0a6dc54771975cac55` | gov | Merge pull request #39 from veloratrade/phase3/newsletter-backend |
-| `4c4baad1b5ea186564597db20a36a3cd420de8e2` | gov | Merge pull request #40 from veloratrade/phase2/fix-main-ci |
+| `93109778e030ef335cef5c18895e01b2e860fb15` | gov | Merge pull request #38 from tiralta/phase2/security-fixes |
+| `3028f7af45687ab9f8267d0a6dc54771975cac55` | gov | Merge pull request #39 from tiralta/phase3/newsletter-backend |
+| `4c4baad1b5ea186564597db20a36a3cd420de8e2` | gov | Merge pull request #40 from tiralta/phase2/fix-main-ci |
 | `bb414c0c46e5e925b4e7c0446f1c06685fb71678` | gov | docs(changelog): drop literal credential URL that trips secret-scan (fixes red verify on main) (#43) |
 | `731a47514ea56cc8c52d62b47633ad196196129c` | APP | security(deps): bump next 16.4.1 -> 16.4.5 (apps/web) |
-| `dfc886687fef98433722daed92f31bac8d6d29b0` | gov | Merge pull request #44 from veloratrade/phase2/security-next-bump |
-| `91f10ef049a9917777f289d637df6eb3c52cd28a` | gov | Merge pull request #45 from veloratrade/phase2/security-codeql-triage |
+| `dfc886687fef98433722daed92f31bac8d6d29b0` | gov | Merge pull request #44 from tiralta/phase2/security-next-bump |
+| `91f10ef049a9917777f289d637df6eb3c52cd28a` | gov | Merge pull request #45 from tiralta/phase2/security-codeql-triage |
 | `05d68c34c31381cb727c70928356d833a0938a7d` | gov | docs(changelog): record AC-67 W7 governance subject verbatim |
-| `ff546f460a3e10a5e2956d6dbd531edd0111aabe` | gov | Merge pull request #47 from veloratrade/phase2/w7-governance |
+| `ff546f460a3e10a5e2956d6dbd531edd0111aabe` | gov | Merge pull request #47 from tiralta/phase2/w7-governance |
 | `84b42654b7dd85fbf92054f925d49c855709f65b` | gov | docs(changelog): record AC-68 Dependabot remediation subject verbatim |
-| `e230429c7ed785a1eed6f8c72ddc8a76d15e6104` | gov | Merge pull request #48 from veloratrade/phase2/dependabot-critical-fix |
+| `e230429c7ed785a1eed6f8c72ddc8a76d15e6104` | gov | Merge pull request #48 from tiralta/phase2/dependabot-critical-fix |
 | `a4c37ec1e7abfc57451beb9aecd0e050a8fbebb0` | gov | docs(changelog): record AC-69 profile-01 test subject verbatim |
 | `a2ec77ae8d74703d9c4ba5f296a7936fbbd9222e` | APP | fix(profile-01 test): resolve typecheck errors in preferences contract test |
-| `2efae86ba7bac2b80839420ecd63f25005919932` | gov | Merge pull request #50 from veloratrade/phase3/profile-01 |
+| `2efae86ba7bac2b80839420ecd63f25005919932` | gov | Merge pull request #50 from tiralta/phase3/profile-01 |
 | `97024e2dbd55f6bdeced22ef5600656ba6ffc911` | APP | ci: add Bale report workflow |
 | `27827e233e54d5816171ad668d4a196de032e166` | APP | ci: auto-report CI runs to Bale |
 
