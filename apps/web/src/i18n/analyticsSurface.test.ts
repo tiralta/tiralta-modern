@@ -23,3 +23,12 @@ test("every catalog key the analytics page uses resolves in fa and en", () => {
     for (const k of keys) assert.notEqual(t(k), k, `${locale}:${k}`);
   }
 });
+
+test("VM-10: by-symbol table renders API strings without client recomputation", () => {
+  assert.ok(SRC.includes("getBySymbol"));
+  assert.ok(!/Number\(|parseFloat\(|\.reduce\(/.test(SRC));
+  for (const locale of ["fa", "en"] as const) {
+    const t = createTranslator(locale, ["common", "errors", "performance"]);
+    assert.notEqual(t("surface.bySymbol"), "surface.bySymbol");
+  }
+});
