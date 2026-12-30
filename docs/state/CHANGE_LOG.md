@@ -2434,3 +2434,9 @@ remains the no-egress path.
 - **Also:** `telegramPostPort.ts` checklist loop gets an explicit entry type; `apps/api-cf` (now in CI) inferred `unknown` there (TS18046).
 - **Migration impact:** none (workflow only).
 - **Evidence:** VERIFIED locally: `npm run typecheck` (6 projects). Remaining CI result: see PR.
+
+## AC-86 — 2026-12-31 · docs: README refresh (VM-12)
+
+- **Change:** README migration range now `0001…0045`, ADR range `001…014, 016…024`, mentions the `*-cf` Cloudflare hosts, and the web dev command is `npm run dev --workspace apps/web` (root has no `dev` script).
+- **Migration impact:** none (doc only).
+- **Evidence:** VERIFIED: latest migration 0045, latest ADR 024, root scripts checked in package.json. NOT_VERIFIED: full test battery (doc-only; CI will run).
