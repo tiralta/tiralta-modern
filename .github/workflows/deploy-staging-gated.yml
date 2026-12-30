@@ -36,12 +36,9 @@ on:
         required: false
         default: true
         type: boolean
-  # Push runs the FULL chain (CI -> backup -> verify -> store -> storage-verify
-  # -> gate) as continuous proof that the pipeline works. It can NEVER deploy:
-  # see the `deploy_effective` guard below. Deploying requires an explicit
-  # workflow_dispatch with dry_run=false.
-  push:
-    branches: ['reconcile/foundation-first']
+  # No push trigger: the former `reconcile/foundation-first` branch no longer
+  # exists on the remote. Deploying requires an explicit workflow_dispatch
+  # with dry_run=false (see the `deploy_effective` guard below).
 
 permissions:
   contents: read
