@@ -24,3 +24,9 @@ export function compareDecimalDesc(a: unknown, b: unknown, scale = 8): number {
   const y = toScaled(b, scale);
   return x === y ? 0 : x < y ? 1 : -1;
 }
+
+// Exact a - b for decimal strings (ADR-001).
+export function subDecimal(a: unknown, b: unknown, scale = 2): string {
+  const nb = String(b ?? "0").trim();
+  return sumDecimal([a, nb.startsWith("-") ? nb.slice(1) : "-" + nb.replace(/^\+/, "")], scale);
+}

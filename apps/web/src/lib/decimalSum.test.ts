@@ -17,3 +17,10 @@ test("compareDecimalDesc orders exactly", () => {
   const xs = ["1000000000000000.10", "1000000000000000.20", "-3", "0"];
   assert.deepEqual([...xs].sort(compareDecimalDesc), ["1000000000000000.20", "1000000000000000.10", "0", "-3"]);
 });
+
+import { subDecimal } from "./decimalSum.js";
+test("subDecimal is exact", () => {
+  assert.equal(subDecimal("0.3", "0.1"), "0.20");
+  assert.equal(subDecimal("1000000000000000.30", "1000000000000000.10"), "0.20");
+  assert.equal(subDecimal("1", "-2.5"), "3.50");
+});

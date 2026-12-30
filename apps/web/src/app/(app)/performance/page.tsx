@@ -13,6 +13,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { createTranslator } from "../../../i18n/catalog";
 import { getAnalyticsSummary, getEquityCurve } from "../../../lib/api/resources";
 import type { AnalyticsSummary, AnalyticsCurvePoint } from "../../../lib/api/resources";
+import { sumDecimal, subDecimal } from "../../../lib/decimalSum";
 import type { Locale } from "../../../contracts/locale";
 
 function useLocale(): Locale {
@@ -99,19 +100,19 @@ export default function PerformancePage() {
 
   // Net P&L booked per Jalali month, from the user's real cumulative curve.
   const monthly = useMemo(() => {
-    if (!curve || curve.length === 0) return [] as { label: string; net: number }[];
-    const byMonth = new Map<string, { sort: number; end: number; month: number }>();
+    if (!curve || curve.length === 0) return [] as { label: string; net: string }[];
+    const byMonth = new Map<string, { sort: number; end: string; month: number }>();
     for (const p of curve) {
       const jm = jalaliMonthIndex(p.day);
       if (jm === null) continue;
       const key = `${jm.year}-${String(jm.month).padStart(2, "0")}`;
-      byMonth.set(key, { sort: jm.year * 12 + jm.month, end: Number(p.cumulativePnl), month: jm.month });
+      byMonth.set(key, { sort: jm.year * 12 + jm.month, end: String(p.cumulativePnl), month: jm.month });
     }
     const order = [...byMonth.entries()].sort((a, b) => a[1].sort - b[1].sort);
-    const out: { label: string; net: number }[] = [];
-    let prevEnd: number | null = null;
+    const out: { label: string; net: string }[] = [];
+    let prevEnd: string | null = null;
     for (const [, e] of order) {
-      const net = prevEnd === null ? e.end : e.end - prevEnd;
+      const net = prevEnd === null ? sumDecimal([e.end]) : subDecimal(e.end, prevEnd);
       out.push({ label: jalaliMonthLabel(e.month, locale), net });
       prevEnd = e.end;
     }
@@ -181,9 +182,9 @@ export default function PerformancePage() {
                     <small className="muted-xs">{row.label}</small>
                     <b
                       className="stat-value"
-                      style={{ color: row.net >= 0 ? "var(--green, #4CD39A)" : "var(--red, #f87171)" }}
+                      style={{ color: !row.net.startsWith("-") ? "var(--green, #4CD39A)" : "var(--red, #f87171)" }}
                     >
-                      {`${row.net >= 0 ? "+" : ""}${row.net.toFixed(2)}`}
+                      {`${row.net.startsWith("-") ? "" : "+"}${row.net}`}
                     </b>
                   </div>
                 ))}
