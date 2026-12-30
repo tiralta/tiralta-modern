@@ -2394,3 +2394,18 @@ remains the no-egress path.
 - **Why:** `analytics/page.tsx` hard-coded English labels, showed endpoint strings and a raw JSON dump, and printed `winRate*100` via `toFixed` (MG-I18N-COVERAGE, MG-FRONTEND-SURFACES).
 - **What changed:** page now uses the `common`/`errors`/`performance` catalog keys (no new keys, so fa/en parity is unchanged), formats ratio/money decimal strings with `fmtPercent`/`fmtDecimal`/`fmtMoney`, localises the 503 state, shows only fields `AnalyticsSummary` returns. New `apps/web/src/i18n/analyticsSurface.test.ts` guards: no JSON dump/endpoint text/inline English, and all keys resolve in fa and en.
 - **Evidence:** typecheck, web i18n tests (58 pass), secret-scan 0 findings: VERIFIED locally. Full `npm test` result recorded in the PR. **NOT_VERIFIED:** visual screenshots (headless screenshot not taken this run), deployed runtime.
+
+## AC-81 — 2026-12-30 · state: log AC-78/79/80 commits and advance verified SHA to fcbb49e
+
+- **Branch:** `auto/state-drift-ac81` (from `main` @ `fcbb49e`). Autopilot run under the owner's standing instruction of 2026-12-28.
+- **Why:** `node tools/agent-context.mjs` reported DRIFTED: three commits unlogged by SHA.
+- **What changed (docs/state only):** this entry; verified SHA `a0440ca` → `fcbb49e` in `current-state.json` and `CURRENT_STATE.md`. No gap row changed.
+- **Commits logged:**
+
+| SHA | Class | Subject |
+|---|---|---|
+| `5ab5a91e2039` | gov | state: log AC-77 merge commit and advance verified SHA to a0440ca (AC-78) (#67) |
+| `ba7bf89d2654` | APP | test(ai): retry real-tesseract OCR test once on PROVIDER_TIMEOUT (AC-80) (#69) |
+| `fcbb49e9e818` | APP | web(analytics): localised, formatted summary; remove raw JSON and endpoint text (AC-79, VM-09) (#70) |
+
+- **Evidence:** main `ci` @ `fcbb49e` success (RECORDED_RUNTIME on GitHub Actions). **NOT_VERIFIED:** real-PG batteries, deployed runtime, legacy repo.
