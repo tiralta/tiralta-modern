@@ -2427,3 +2427,10 @@ remains the no-egress path.
 - **Change:** performance page monthly net P&L subtracted cumulative values with `Number()`; now exact `subDecimal` (BigInt-scaled) and string rendering, with unit test.
 - **Migration impact:** none (UI-only).
 - **Evidence:** see PR (typecheck, decimalSum tests, secret-scan). NOT_VERIFIED: deployed runtime.
+
+## AC-85 — 2026-12-30 · ci: typecheck parity (VM-04)
+
+- **Change:** `ci.yml` Typecheck step now runs `npm run typecheck`, which also covers `apps/api-cf` (previously omitted from CI).
+- **Also:** `telegramPostPort.ts` checklist loop gets an explicit entry type; `apps/api-cf` (now in CI) inferred `unknown` there (TS18046).
+- **Migration impact:** none (workflow only).
+- **Evidence:** VERIFIED locally: `npm run typecheck` (6 projects). Remaining CI result: see PR.

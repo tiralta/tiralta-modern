@@ -43,7 +43,7 @@ export function createPostDataPort(deps: PostPortDeps): PostDataPort {
       // checklist whose eleven items all happen to be unreviewed.
       if (day === null || day.stored === false) return null;
       const items: Record<string, { state: string; value: string | null }> = {};
-      for (const [item, entry] of Object.entries(day.list.values)) {
+      for (const [item, entry] of Object.entries(day.list.values) as Array<[string, { state: string; value: string | null }]>) {
         items[item] = { state: entry.state, value: entry.value };
       }
       return {
