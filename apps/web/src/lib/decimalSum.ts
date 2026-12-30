@@ -17,3 +17,10 @@ export function sumDecimal(values: readonly unknown[], scale = 2): string {
   const frac = abs.slice(abs.length - scale);
   return (neg ? "-" : "") + int + (scale > 0 ? "." + frac : "");
 }
+
+// Exact descending comparator for decimal-string amounts (ADR-001): no float rounding on ties/large values.
+export function compareDecimalDesc(a: unknown, b: unknown, scale = 8): number {
+  const x = toScaled(a, scale);
+  const y = toScaled(b, scale);
+  return x === y ? 0 : x < y ? 1 : -1;
+}

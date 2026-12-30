@@ -26,6 +26,7 @@ import type { AnalyticsSummary, AnalyticsCurvePoint, AnalyticsSymbolRow } from "
 import { createTranslator } from "../../../i18n/catalog";
 import type { Locale } from "../../../contracts/locale";
 import { fmtDecimal, fmtMoney, fmtPercent } from "../../../i18n/format";
+import { compareDecimalDesc } from "../../../lib/decimalSum";
 
 function useLocale(): Locale {
   return typeof window !== "undefined" && window.location.pathname.startsWith("/en") ? "en" : "fa";
@@ -136,9 +137,9 @@ export default function DashboardPage() {
     })
     .join(" ");
   const bestStrategy = s?.byStrategy?.length
-    ? [...s.byStrategy].sort((a, b) => Number(b.totalPnl) - Number(a.totalPnl))[0]
+    ? [...s.byStrategy].sort((a, b) => compareDecimalDesc(a.totalPnl, b.totalPnl))[0]
     : undefined;
-  const bestSymbol = bySymbol?.length ? [...bySymbol].sort((a, b) => Number(b.totalPnl) - Number(a.totalPnl))[0] : undefined;
+  const bestSymbol = bySymbol?.length ? [...bySymbol].sort((a, b) => compareDecimalDesc(a.totalPnl, b.totalPnl))[0] : undefined;
 
   return (
     <div>
@@ -239,7 +240,7 @@ export default function DashboardPage() {
             {s?.byStrategy?.length ? (
               s.byStrategy
                 .slice()
-                .sort((a, b) => Number(b.totalPnl) - Number(a.totalPnl))
+                .sort((a, b) => compareDecimalDesc(a.totalPnl, b.totalPnl))
                 .slice(0, 6)
                 .map((row) => (
                   <div key={row.strategy} className="card-alt flex-between">
@@ -266,7 +267,7 @@ export default function DashboardPage() {
             {bySymbol?.length ? (
               bySymbol
                 .slice()
-                .sort((a, b) => Number(b.totalPnl) - Number(a.totalPnl))
+                .sort((a, b) => compareDecimalDesc(a.totalPnl, b.totalPnl))
                 .slice(0, 6)
                 .map((row) => (
                   <div key={row.symbol} className="card-alt flex-between">
