@@ -32,3 +32,11 @@ test("VM-10: by-symbol table renders API strings without client recomputation", 
     assert.notEqual(t("surface.bySymbol"), "surface.bySymbol");
   }
 });
+
+test("VM-10: heatmap table renders API cells with localised headings", () => {
+  assert.ok(SRC.includes("getHeatmap"));
+  for (const locale of ["fa", "en"] as const) {
+    const t = createTranslator(locale, ["common", "errors", "performance"]);
+    for (const k of ["surface.heatmap", "surface.weekday", "surface.hour"]) assert.notEqual(t(k), k, `${locale}:${k}`);
+  }
+});
