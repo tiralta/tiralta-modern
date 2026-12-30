@@ -5,11 +5,16 @@
  * (never printed raw), no endpoint text or raw JSON shown to the user.
  */
 import React, { useEffect, useState } from "react";
-import { getAnalyticsSummary, getBySymbol } from "../../../lib/api/resources";
-import type { AnalyticsSummary, AnalyticsSymbolRow } from "../../../lib/api/resources";
+import { getAnalyticsSummary, getBySymbol, getHeatmap } from "../../../lib/api/resources";
+import type { AnalyticsSummary, AnalyticsSymbolRow, AnalyticsHeatmapCell } from "../../../lib/api/resources";
 import { createTranslator } from "../../../i18n/catalog";
 import { fmtDecimal, fmtMoney, fmtPercent } from "../../../i18n/format";
 import type { Locale } from "../../../contracts/locale";
+
+/** Postgres DOW: 0 = Sunday. 2024-01-07 is a Sunday (UTC). */
+function weekdayName(locale: Locale, dow: number): string {
+  return new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + dow)));
+}
 
 function useLocale(): Locale {
   return typeof window !== "undefined" && window.location.pathname.startsWith("/en") ? "en" : "fa";
@@ -20,6 +25,7 @@ export default function AnalyticsPage() {
   const t = createTranslator(locale, ["common", "errors", "performance"]);
   const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
   const [rows, setRows] = useState<AnalyticsSymbolRow[]>([]);
+  const [cells, setCells] = useState<AnalyticsHeatmapCell[]>([]);
   const [err, setErr] = useState("");
   const [capAbsent, setCapAbsent] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -28,6 +34,7 @@ export default function AnalyticsPage() {
       try {
         setSummary(await getAnalyticsSummary());
         try { setRows((await getBySymbol()).symbols); } catch { /* optional table; KPIs still render */ }
+        try { setCells((await getHeatmap()).cells); } catch { /* optional table; KPIs still render */ }
       } catch (e: any) {
         if (e?.code === "SERVICE_UNAVAILABLE") setCapAbsent(true);
         else setErr(e?.message ?? t("errors.api", null, "Error"));
@@ -74,6 +81,31 @@ export default function AnalyticsPage() {
                   <td className="v-latn-num">{String(r.tradeCount)}</td>
                   <td className="v-latn-num">{fmtPercent(locale, r.winRate)}</td>
                   <td className="v-latn-num">{fmtMoney(locale, r.totalPnl)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {cells.length > 0 && (
+        <div className="card">
+          <h2 className="card-title">{t("surface.heatmap")}</h2>
+          <table className="table">
+            <thead><tr>
+              <th>{t("surface.weekday")}</th>
+              <th>{t("surface.hour")}</th>
+              <th>{t("surface.totalTrades")}</th>
+              <th>{t("pages.performance.total.win.rate.9294474a", null, "Total Win Rate")}</th>
+              <th>{t("surface.totalPnl")}</th>
+            </tr></thead>
+            <tbody>
+              {cells.map((c) => (
+                <tr key={`${c.weekday}:${c.hour}`}>
+                  <td>{weekdayName(locale, c.weekday)}</td>
+                  <td className="v-latn-num">{String(c.hour).padStart(2, "0")}:00</td>
+                  <td className="v-latn-num">{String(c.metrics.tradeCount)}</td>
+                  <td className="v-latn-num">{fmtPercent(locale, c.metrics.winRate)}</td>
+                  <td className="v-latn-num">{fmtMoney(locale, c.metrics.totalPnl)}</td>
                 </tr>
               ))}
             </tbody>
