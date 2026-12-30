@@ -2421,3 +2421,9 @@ remains the no-egress path.
 - **Change:** dashboard strategy/symbol PnL sorts used `Number()` subtraction; now `compareDecimalDesc` (BigInt-scaled) with unit test.
 - **Migration impact:** none (UI-only).
 - **Evidence:** see PR (typecheck, decimalSum tests, secret-scan). NOT_VERIFIED: deployed runtime.
+
+## AC-84 — 2026-12-30 · web(performance): exact decimal monthly net (ADR-001)
+
+- **Change:** performance page monthly net P&L subtracted cumulative values with `Number()`; now exact `subDecimal` (BigInt-scaled) and string rendering, with unit test.
+- **Migration impact:** none (UI-only).
+- **Evidence:** see PR (typecheck, decimalSum tests, secret-scan). NOT_VERIFIED: deployed runtime.
