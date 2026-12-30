@@ -1,37 +1,60 @@
-
 "use client";
+/**
+ * Analytics — VM-09 (MG-I18N-COVERAGE). Localised labels from the shared catalogs,
+ * only fields `/analytics/summary` returns, decimal strings formatted for display
+ * (never printed raw), no endpoint text or raw JSON shown to the user.
+ */
 import React, { useEffect, useState } from "react";
-import { getAnalyticsSummary, getEquityCurve, getHeatmap, getBySymbol } from "../../../lib/api/resources";
+import { getAnalyticsSummary } from "../../../lib/api/resources";
+import type { AnalyticsSummary } from "../../../lib/api/resources";
+import { createTranslator } from "../../../i18n/catalog";
+import { fmtDecimal, fmtMoney, fmtPercent } from "../../../i18n/format";
+import type { Locale } from "../../../contracts/locale";
+
+function useLocale(): Locale {
+  return typeof window !== "undefined" && window.location.pathname.startsWith("/en") ? "en" : "fa";
+}
 
 export default function AnalyticsPage() {
-  const locale = typeof window!=="undefined" && window.location.pathname.startsWith("/en") ? "en":"fa";
-  const [summary, setSummary] = useState<any>(null);
+  const locale = useLocale();
+  const t = createTranslator(locale, ["common", "errors", "performance"]);
+  const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
   const [err, setErr] = useState("");
   const [capAbsent, setCapAbsent] = useState(false);
   const [loading, setLoading] = useState(true);
-  useEffect(()=>{ (async()=>{ try{ const s:any = await getAnalyticsSummary(); setSummary(s); }catch(e:any){ if (e?.code === "SERVICE_UNAVAILABLE") setCapAbsent(true); else setErr(e.message);} finally{ setLoading(false);} })(); }, []);
-  if (loading) return <div className="empty"><h3>{locale==="fa"?"در حال بارگذاری":"Loading"}</h3><p>/analytics/summary</p></div>;
+  useEffect(() => {
+    (async () => {
+      try {
+        setSummary(await getAnalyticsSummary());
+      } catch (e: any) {
+        if (e?.code === "SERVICE_UNAVAILABLE") setCapAbsent(true);
+        else setErr(e?.message ?? t("errors.api", null, "Error"));
+      } finally {
+        setLoading(false);
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const title = t("common.performance.a68933d2", null, "Performance");
+  if (loading) return <div className="empty"><h3>{t("common.loading", null, "Loading")}</h3></div>;
   if (capAbsent) return (
     <div>
-      <div className="page-head"><div><h1 className="page-title">{locale==="fa"?"تحلیل عملکرد":"Performance Analytics"}</h1></div><span className="badge badge-disconnected">503 SERVICE_UNAVAILABLE</span></div>
+      <div className="page-head"><div><h1 className="page-title">{title}</h1></div></div>
       <div className="card"><div className="empty">
-        <h3>{locale==="fa"?"تحلیل‌ها در دسترس نیست":"Analytics unavailable"}</h3>
-        <p>{locale==="fa"?"این قابلیت در این محیط در دسترس نیست (analytics). در استقرار با پایگاه‌داده PostgreSQL فعال می‌شود.":"This capability is not available in this environment (analytics). It becomes active in deployments with PostgreSQL."}</p>
-        <p className="muted-xs mt-8">GET /api/v1/analytics/* → 503 capabilityAbsent (PgAnalyticsStore requires DATABASE_URL).</p>
+        <p>{t("errors.api", null, "The analytics capability is not configured on this deployment.")}</p>
       </div></div>
     </div>
   );
   if (err) return <div className="card text-error">{err}</div>;
   return (
     <div>
-      <div className="page-head"><div><h1 className="page-title">{locale==="fa"?"تحلیل عملکرد":"Performance Analytics"}</h1><p className="page-sub">GET /analytics/* — summary, equity-curve, heatmap, by-symbol (all keyed by your user id, optional account_id filter)</p></div></div>
+      <div className="page-head"><div><h1 className="page-title">{title}</h1></div></div>
       <div className="kpi-grid">
-        <div className="kpi"><div className="kpi-label">Total</div><div className="kpi-value v-latn-num">{summary?.totalTrades ?? summary?.total ?? 0}</div></div>
-        <div className="kpi"><div className="kpi-label">Win Rate</div><div className="kpi-value v-latn-num">{summary?.winRate ? (summary.winRate*100).toFixed(1)+"%" : "0%"}</div></div>
-        <div className="kpi"><div className="kpi-label">Profit Factor</div><div className="kpi-value v-latn-num">{summary?.profitFactor ?? "—"}</div></div>
-        <div className="kpi"><div className="kpi-label">PnL</div><div className="kpi-value v-latn-num">{summary?.totalPnL ?? "0"}</div></div>
+        <div className="kpi"><div className="kpi-label">{t("surface.totalTrades")}</div><div className="kpi-value v-latn-num">{summary ? String(summary.tradeCount) : "—"}</div></div>
+        <div className="kpi"><div className="kpi-label">{t("pages.performance.total.win.rate.9294474a", null, "Total Win Rate")}</div><div className="kpi-value v-latn-num">{summary ? fmtPercent(locale, summary.winRate) : "—"}</div></div>
+        <div className="kpi"><div className="kpi-label">{t("common.profit.factor.4f05d40f", null, "Profit Factor")}</div><div className="kpi-value v-latn-num">{summary ? (summary.profitFactor === null ? t("surface.infinite") : fmtDecimal(locale, summary.profitFactor, 2)) : "—"}</div></div>
+        <div className="kpi"><div className="kpi-label">{t("surface.totalPnl")}</div><div className="kpi-value v-latn-num">{summary ? fmtMoney(locale, summary.totalPnl) : "—"}</div></div>
       </div>
-      <div className="card mt-16"><h3 className="label text-gold">Details — raw summary JSON (Modern contract, no invented fields)</h3><pre className="v-latn-num code-block mt-8">{JSON.stringify(summary, null, 2)}</pre></div>
     </div>
   );
 }
