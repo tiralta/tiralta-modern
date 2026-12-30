@@ -131,7 +131,7 @@ test("the cost/contract fields and the live preview are present in the form sour
 
 test("the preview uses the domain engine in the API's mode, not a private formula", () => {
   const src = readFileSync(PREVIEW, "utf8");
-  assert.ok(src.includes('from "@velora/domain"'), "the preview must reuse the domain package");
+  assert.ok(src.includes('from "@tiralta/domain"'), "the preview must reuse the domain package");
   assert.ok(src.includes("computePnl("), "the preview must call the domain's computePnl");
   assert.ok(src.includes('"half-even"'), "the preview must use the same rounding mode the API uses for a new trade");
   assert.ok(src.includes("rescale(fromString(value), 8") || src.includes("scale(entry, 8)"), "prices/volume/contract must be scaled like the API does");

@@ -14,7 +14,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Pool } from "pg";
-import type { JobDescriptor } from "@velora/contracts";
+import type { JobDescriptor } from "@tiralta/contracts";
 import { createPgBossQueue } from "../../apps/worker/src/queue/pgBossAdapter.js";
 import { WorkerRunner } from "../../apps/worker/src/runner.js";
 import { safeLogFields } from "../../apps/worker/src/observability/safeLog.js";

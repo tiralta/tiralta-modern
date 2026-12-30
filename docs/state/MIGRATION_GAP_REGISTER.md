@@ -1,4 +1,4 @@
-# VELORA-MODERN — Migration Gap Register (Canonical)
+# TIRALTA-MODERN — Migration Gap Register (Canonical)
 
 **System:** Agent Context System (ADR-017) · **Created:** 2026-09-26
 **Source of truth for gap content:** the immutable audit

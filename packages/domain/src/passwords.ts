@@ -2,7 +2,7 @@
 // Migration contract: bcrypt $2y$ (cost 12, verified PHP) verifies as-is;
 // successful logins rehash transparently to Argon2id m=19456,t=2,p=1;
 // change/reset hash with Argon2id; NEVER bulk-rewrite.
-import { ARGON2ID_PARAMS } from "@velora/contracts";
+import { ARGON2ID_PARAMS } from "@tiralta/contracts";
 
 export interface PasswordHasher {
   /** Returns an Argon2id hash string (D-04 parameters). */

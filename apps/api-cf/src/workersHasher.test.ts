@@ -1,6 +1,6 @@
 // Cross-verification: the Worker hasher and the Node hasher must agree in BOTH directions.
 //
-// This is the test that would have caught the outage. `VeloraHasher` (Node) uses hash-wasm; a deployed
+// This is the test that would have caught the outage. `TiraltaHasher` (Node) uses hash-wasm; a deployed
 // Worker refuses runtime WebAssembly, so the Worker host needs an implementation that does not. The only
 // way "same algorithm" is true rather than intended is to hash with one and verify with the other.
 import test from "node:test";
@@ -9,25 +9,25 @@ import assert from "node:assert/strict";
 import bcrypt from "bcryptjs";
 
 import { WorkersHasher, parseArgon2id } from "./workersHasher.js";
-import { VeloraHasher } from "../../api/src/auth/hashing.js";
+import { TiraltaHasher } from "../../api/src/auth/hashing.js";
 
 const PASSWORD = "Correct-Horse-Battery-9";
 
 test("a hash made by the Worker hasher verifies with the NODE hasher", async () => {
   const fromWorker = await new WorkersHasher().hash(PASSWORD);
   assert.ok(fromWorker.startsWith("$argon2id$v=19$m=19456,t=2,p=1$"), fromWorker.slice(0, 40));
-  assert.equal(await new VeloraHasher().verify(PASSWORD, fromWorker), true);
-  assert.equal(await new VeloraHasher().verify("wrong-password", fromWorker), false);
+  assert.equal(await new TiraltaHasher().verify(PASSWORD, fromWorker), true);
+  assert.equal(await new TiraltaHasher().verify("wrong-password", fromWorker), false);
 });
 
 test("a hash made by the NODE hasher verifies with the Worker hasher", async () => {
-  const fromNode = await new VeloraHasher().hash(PASSWORD);
+  const fromNode = await new TiraltaHasher().hash(PASSWORD);
   assert.equal(await new WorkersHasher().verify(PASSWORD, fromNode), true, "the two encodings must agree");
   assert.equal(await new WorkersHasher().verify("wrong-password", fromNode), false);
 });
 
 test("the encoded shape is byte-for-byte the same in both directions", async () => {
-  const fromNode = await new VeloraHasher().hash(PASSWORD);
+  const fromNode = await new TiraltaHasher().hash(PASSWORD);
   const fromWorker = await new WorkersHasher().hash(PASSWORD);
   const shape = (hash: string) => hash.split("$").map((part, i) => (i >= 4 ? `<${part.length}>` : part));
   // Salts differ per hash (that is the point), so compare the parts that must be identical: the id, the
@@ -45,7 +45,7 @@ test("bcrypt hashes verify on the Worker path too — including the Legacy $2y$ 
 });
 
 test("an argon2id hash with OTHER parameters still verifies (parameters come from the hash, not a constant)", async () => {
-  const node = new VeloraHasher();
+  const node = new TiraltaHasher();
   const hashFromNode = await node.hash(PASSWORD);
   const parsed = parseArgon2id(hashFromNode);
   assert.ok(parsed !== null);

@@ -18,7 +18,7 @@ import {
 } from "./analyticsScheduler.js";
 import { DEFAULT_WINDOW_DAYS } from "../analytics/dailyRecompute.js";
 import type { AggregateQuery } from "../analytics/dailyRecompute.js";
-import type { JobDescriptor } from "@velora/contracts";
+import type { JobDescriptor } from "@tiralta/contracts";
 import type { QueuePort } from "../queue/QueuePort.js";
 
 function fakeQueue(): { queue: QueuePort; enqueued: JobDescriptor[] } {

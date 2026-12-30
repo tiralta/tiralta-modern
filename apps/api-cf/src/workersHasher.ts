@@ -1,6 +1,6 @@
 // The password hasher for the Worker host — same algorithm, same encoded format, no WebAssembly.
 //
-// WHY THIS FILE EXISTS. `VeloraHasher` (apps/api, used by the Node server) hashes with `hash-wasm`,
+// WHY THIS FILE EXISTS. `TiraltaHasher` (apps/api, used by the Node server) hashes with `hash-wasm`,
 // which compiles WebAssembly at runtime. A deployed Worker refuses that: the runtime answers
 // `WebAssembly.compile(): Wasm code generation disallowed by embedder`. Measured on staging
 // 2026-10-20 — `POST /api/v1/auth/register` returned 500, and login could not have succeeded either,
@@ -24,8 +24,8 @@
 import { argon2id } from "@noble/hashes/argon2.js";
 import bcrypt from "bcryptjs";
 
-import { ARGON2ID_PARAMS } from "@velora/contracts";
-import { identifyHash, type PasswordHasher } from "@velora/domain";
+import { ARGON2ID_PARAMS } from "@tiralta/contracts";
+import { identifyHash, type PasswordHasher } from "@tiralta/domain";
 
 const SALT_BYTES = 16;
 const HASH_BYTES = 32;

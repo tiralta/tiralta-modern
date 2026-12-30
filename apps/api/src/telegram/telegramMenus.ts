@@ -6,7 +6,7 @@
 // database, no clock. `telegramBot.ts` supplies the values and owns the side effects.
 //
 // WHAT "NO FAKE BUTTON" MEANS HERE. Every `callbackData` below parses against the closed vocabulary in
-// `@velora/contracts` (`CALLBACK_ACTIONS` + `MENU_TARGETS`), and `telegramMenus.test.ts` walks every
+// `@tiralta/contracts` (`CALLBACK_ACTIONS` + `MENU_TARGETS`), and `telegramMenus.test.ts` walks every
 // screen and asserts exactly that. A button whose action has no handler is therefore a failing test
 // rather than a dead tap in production.
 //
@@ -14,7 +14,7 @@
 // the Posts section (so the user is not left wondering where it went) and says in one sentence that
 // it is unavailable here. The same rule covers PNG rendering: it is reported as unavailable, not
 // silently dropped and not faked.
-import { buildCallbackData, MENU_TARGETS } from "@velora/contracts";
+import { buildCallbackData, MENU_TARGETS } from "@tiralta/contracts";
 import type { InlineKeyboardButton } from "./telegramApi.js";
 import type { TelegramCopy } from "./telegramCopy.js";
 import type { TelegramPostPreferences, TelegramTemplateRecord } from "./telegramStore.js";

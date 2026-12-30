@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""VELORA MODERN — backup retention chain (owner-approved law, 2026-09-16).
+"""TIRALTA MODERN — backup retention chain (owner-approved law, 2026-09-16).
 
 WHY THIS MODULE EXISTS (audit-first note)
 =========================================
-The Reference repository (`veloratrade/veloratrade`) already implements backup
+The Reference repository (`tiralta/tiralta-site`) already implements backup
 retention in `ops/velora-mgmt/backup.py::plan_retention_cleanup`. That
 implementation is reused CONCEPTUALLY (keep-newest, never-delete-on-failure,
 multiple historical backups) but it CANNOT be reused verbatim, because its

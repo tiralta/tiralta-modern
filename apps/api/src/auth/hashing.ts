@@ -4,10 +4,10 @@
 import { randomBytes } from "node:crypto";
 import { argon2id, argon2Verify } from "hash-wasm";
 import bcrypt from "bcryptjs";
-import { ARGON2ID_PARAMS } from "@velora/contracts";
-import { identifyHash, type PasswordHasher } from "@velora/domain";
+import { ARGON2ID_PARAMS } from "@tiralta/contracts";
+import { identifyHash, type PasswordHasher } from "@tiralta/domain";
 
-export class VeloraHasher implements PasswordHasher {
+export class TiraltaHasher implements PasswordHasher {
   async hash(password: string): Promise<string> {
     return argon2id({
       password,

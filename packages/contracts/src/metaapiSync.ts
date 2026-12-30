@@ -6,7 +6,7 @@
 //     which documents ONLY the `auth-token` header. There is no documented
 //     request-level idempotency mechanism on this path, so none is modelled:
 //     no `Idempotency-Key`, no `transaction-id`. Duplicate protection is
-//     Velora-internal — UNIQUE (account_id, external_deal_id).
+//     Tiralta-internal — UNIQUE (account_id, external_deal_id).
 //   - D-2 (§2A): sync is credential-free. The only provider identity in these
 //     types is the NON-SECRET `metaapiAccountId`. A broker login, investor
 //     password, credential ciphertext or CREDENTIAL_MASTER_KEY must never
@@ -31,7 +31,7 @@ export const METAAPI_SYNC_JOB_CLASS = "metaapi.sync-account";
  * no token field, no credential field, and no provider-response field.
  */
 export interface MetaApiSyncPayload extends SafeJobPayload {
-  /** Velora `trading_accounts.id`. Ownership is re-derived from it server-side. */
+  /** Tiralta `trading_accounts.id`. Ownership is re-derived from it server-side. */
   readonly accountId: string;
   /** NON-SECRET MetaAPI provider account identifier (D-2). Never a credential. */
   readonly metaapiAccountId: string;

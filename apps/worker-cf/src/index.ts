@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker entry for the Velora Telegram bot, in private test mode.
+ * Cloudflare Worker entry for the Tiralta Telegram bot, in private test mode.
  *
  * Deliberately thin, and with a reason: workerd treats every named export of a Worker's entry
  * module as a candidate entrypoint, so the gate, the composition and the D1 test path live in
@@ -19,7 +19,7 @@ import {
   telegramUpdateSchema,
   TELEGRAM_WEBHOOK_PATH,
   type TelegramUpdate,
-} from "@velora/contracts";
+} from "@tiralta/contracts";
 
 import { accessState, decideAccess } from "./privateAccess.js";
 import {

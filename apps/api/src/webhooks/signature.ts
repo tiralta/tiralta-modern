@@ -15,7 +15,7 @@
 // The secrets are read through a thunk so a caller can supply a value that is
 // resolved at request time (and so no module-scope string ever holds it).
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { WEBHOOK_TOLERANCE_MS_DEFAULT } from "@velora/contracts";
+import { WEBHOOK_TOLERANCE_MS_DEFAULT } from "@tiralta/contracts";
 
 /** Header names accepted for the body signature — Legacy order, verbatim. */
 export const BODY_SIGNATURE_HEADERS: readonly string[] = [

@@ -1,7 +1,7 @@
 /* ==== Ported verbatim from legacy inline block 55466e76 (unified sidebar/top-bar) ==== */
 
 /* ============================================================
-   VELORA UNIFIED LUXURY SIDEBAR (DESKTOP & MOBILE DRAWER)
+   TIRALTA UNIFIED LUXURY SIDEBAR (DESKTOP & MOBILE DRAWER)
    Saturated Royal Gold Icons & Text on Rich Dark Navy Background
    ============================================================ */
 .sidebar {
@@ -232,7 +232,7 @@
 /* ==== Ported verbatim from legacy inline block ee3c44d9 (luxury top nav bar) ==== */
 
 /* ============================================================
-   VELORA LUXURY TOP NAVIGATION & BACK-BAR (DESKTOP & MOBILE)
+   TIRALTA LUXURY TOP NAVIGATION & BACK-BAR (DESKTOP & MOBILE)
    Frosted Glass · Saturated Royal Gold · Interactive Breadcrumbs
    ============================================================ */
 .velora-top-nav-bar {
@@ -385,9 +385,9 @@
 }
 
 /* ==== Ported verbatim from legacy public/assets/velora-sidebar-icons.css ==== */
-/* VELORA sidebar — glass + warmer gold, still restrained */
+/* TIRALTA sidebar — glass + warmer gold, still restrained */
 aside.sidebar,
-.sidebar#veloraSidebar {
+.sidebar#tiraltaSidebar {
   background:
     linear-gradient(180deg, rgba(255, 236, 180, .08), transparent 24%),
     linear-gradient(165deg, rgba(22, 28, 42, .82), rgba(8, 10, 16, .88) 52%, rgba(28, 22, 10, .78)) !important;
@@ -548,7 +548,7 @@ html.velora-locale-booting :where([data-i18n],[data-i18n-title],[data-i18n-place
 @media(prefers-reduced-motion:reduce){.velora-locale-switcher{backdrop-filter:none}}
 
 /* ==== Ported verbatim from legacy public/assets/velora-latin-digits.css ==== */
-/* VELORA — numerals are always Latin, including live data. */
+/* TIRALTA — numerals are always Latin, including live data. */
 html, body, input, textarea, select, button, td, th, span, b, strong, small {
   -webkit-locale: "en";
   font-feature-settings: "locl" 0, "tnum" 1;

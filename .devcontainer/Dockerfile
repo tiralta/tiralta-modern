@@ -1,4 +1,4 @@
-# Dev container image for Velora Modern Codespaces test environment.
+# Dev container image for Tiralta Modern Codespaces test environment.
 #
 # Provides Node 22 plus the client tools the workspace needs at development
 # time (postgres-client for `psql`/diagnostics, git, curl). The application
@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
   && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /workspaces/velora-modern
+WORKDIR /workspaces/tiralta-modern
 
 ENV NODE_ENV=development
 

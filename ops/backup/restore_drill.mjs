@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// VELORA MODERN — PostgreSQL RESTORE DRILL (MG-BACKUP-RESTORE, MG-G13).
+// TIRALTA MODERN — PostgreSQL RESTORE DRILL (MG-BACKUP-RESTORE, MG-G13).
 //
 // WHAT IT PROVES, IN ORDER
 //   1. a REAL backup of a REAL database is produced by the project's own producer

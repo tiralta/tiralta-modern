@@ -17,7 +17,7 @@ import { join } from "node:path";
 import { AuthService } from "./authService.js";
 import { MemoryUserStore } from "./memoryUserStore.js";
 import { JwtService } from "./jwt.js";
-import { VeloraHasher } from "./hashing.js";
+import { TiraltaHasher } from "./hashing.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { NotificationService } from "../notifications/notificationService.js";
 import {
@@ -69,7 +69,7 @@ function makeHarness(opts: { preferences?: () => Promise<{
   const tokens: string[] = [];
   const service = new AuthService({
     store: users,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create("test-secret-not-real"),
     mail,
     appOrigin: "https://veloratrade.ir",
@@ -114,7 +114,7 @@ test("wiring: FIRST verification → welcome + EMAIL_VERIFIED achievement mail; 
   // verification + welcome + achievement = 3 sends
   assert.equal(h.mail.outbox.length, 3, `expected 3 sends, got ${h.mail.outbox.length}`);
   const subjects = h.mail.outbox.map((m) => m.subject);
-  assert.ok(subjects.some((s) => s.includes("VELORA")), subjects.join(" | "));
+  assert.ok(subjects.some((s) => s.includes("TIRALTA")), subjects.join(" | "));
   assert.equal(h.notificationLog.count("WELCOME_EMAIL"), 1);
   assert.equal(h.notificationLog.count("ACHIEVEMENT_UNLOCKED"), 1);
   // the achievement ledger recorded EMAIL_VERIFIED exactly once

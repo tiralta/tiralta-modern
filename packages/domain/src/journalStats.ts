@@ -20,7 +20,7 @@
 //   keeps `metrics.ts`'s three-way semantics (number / null for infinite / "0" for no trades at
 //   all). Callers render "not enough data" from `flags`, never from a NaN check.
 import * as D from "./decimal.js";
-import { SCALES, type RoundingMode } from "@velora/contracts";
+import { SCALES, type RoundingMode } from "@tiralta/contracts";
 import {
   CHECKLIST_ITEMS,
   type ChecklistCoverage,

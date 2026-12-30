@@ -6,8 +6,8 @@
 // interpreted in the USER's profile timezone (ADR-004 D-11 — intentional
 // divergence from Remote's server-local parse and PHP's account-TZ policy).
 import { randomUUID } from "node:crypto";
-import { computePnl, applyEvent, VersionConflictError, TombstoneError, OverAllocationError, type LedgerEvent, type TradeState } from "@velora/domain";
-import * as D from "@velora/domain";
+import { computePnl, applyEvent, VersionConflictError, TombstoneError, OverAllocationError, type LedgerEvent, type TradeState } from "@tiralta/domain";
+import * as D from "@tiralta/domain";
 import {
   type TradeStore, type TradeRecord, type NewTrade, type NewTradeExit, type TradeExitType, type StoredTradeEvent, type TradeSearchFilter,
   type TradeExitRecord, type TradeFinancialRecompute,

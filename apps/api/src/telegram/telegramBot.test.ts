@@ -30,10 +30,10 @@ import { TelegramPostService } from "./telegramPostService.js";
 import { TelegramLinkService } from "./telegramLinkService.js";
 import type { InlineKeyboardButton, SendPhotoOptions, SentMessageOptions, TelegramBotApi } from "./telegramApi.js";
 import { copyFor } from "./telegramCopy.js";
-import { CALLBACK_ACTIONS, MENU_TARGETS, parseCallbackData, RATE_LIMIT_DEFAULTS } from "@velora/contracts";
-import { CHECKLIST_ITEMS, CHECKLIST_KEY_FOR_ITEM, CHECKLIST_PROMPT_LINES, evaluateRateLimit } from "@velora/domain";
-import type { RateLimitKey, TelegramUpdate } from "@velora/contracts";
-import type { RateLimitDecision } from "@velora/domain";
+import { CALLBACK_ACTIONS, MENU_TARGETS, parseCallbackData, RATE_LIMIT_DEFAULTS } from "@tiralta/contracts";
+import { CHECKLIST_ITEMS, CHECKLIST_KEY_FOR_ITEM, CHECKLIST_PROMPT_LINES, evaluateRateLimit } from "@tiralta/domain";
+import type { RateLimitKey, TelegramUpdate } from "@tiralta/contracts";
+import type { RateLimitDecision } from "@tiralta/domain";
 import type { RateLimiter } from "../ratelimits/rateLimiter.js";
 import { TELEGRAM_CAPTION_LIMIT, TELEGRAM_MAX_DOWNLOAD_BYTES, TELEGRAM_MAX_UPLOAD_BYTES, isSendablePhotoRef, type PhotoUpload } from "./telegramApi.js";
 
@@ -538,7 +538,7 @@ test("/settings reports the connection and the channel, and /unlink asks before 
   assert.equal(await store.findLiveIdentityByTelegramUserId("555"), null);
   // After unlinking, the next message is onboarding again — the gate re-closed.
   await bot.handleUpdate(messageUpdate(83, "/last"));
-  assert.ok(api.lastText.includes("ولورا") || api.lastText.includes("اتصال"));
+  assert.ok(api.lastText.includes("تیرالتا") || api.lastText.includes("اتصال"));
 });
 
 test("the /channel command verifies with Telegram before trusting a chat id, and refuses without rights", async () => {
@@ -661,7 +661,7 @@ function voiceUpdate(updateId: number, fromId = 555): TelegramUpdate {
   };
 }
 
-test("the limiter is keyed by the TELEGRAM identity, not the Velora user id", async () => {
+test("the limiter is keyed by the TELEGRAM identity, not the Tiralta user id", async () => {
   const limiter = new SelectiveLimiter([]);
   const { bot, links } = makeBot({ limiter });
   await linkAccount(links, "velora-user-77", "9090");
@@ -837,7 +837,7 @@ test("another user's trade id is a not-found sentence and no write", async () =>
   const { bot, api, journal, links, store } = makeBot();
   await linkAccount(links);
   const id = await oneConfirmedTrade(journal);
-  // A second Telegram identity, linked to a DIFFERENT Velora account.
+  // A second Telegram identity, linked to a DIFFERENT Tiralta account.
   await linkAccount(links, "2", "999");
   const before = store.drafts.length;
   await bot.handleUpdate(messageUpdateWithId(340, "/trade " + id, 999));
@@ -1973,7 +1973,7 @@ test("an agent search answers with the provider's sources, escaped, and says it 
   assert.ok(answer.includes("Gold holds bid"), "the provider's wording, minus its markup");
   assert.ok(!answer.includes("<b>"), "no markup from a third-party page reaches the message we render as HTML");
   assert.ok(answer.includes("3 hours ago"), "a relative date is shown as the provider wrote it");
-  assert.ok(answer.includes("not Velora") || answer.includes("ولورا"), "the answer labels itself as unverified external content");
+  assert.ok(answer.includes("not Tiralta") || answer.includes("تیرالتا"), "the answer labels itself as unverified external content");
   // Only the private chat was written to: a research answer is not something to broadcast.
   assert.deepEqual([...new Set(api.sent.map((m) => m.chatId))], ["555"]);
   assert.equal(browserNet.calls.length, 0, "a search does not open a browser");

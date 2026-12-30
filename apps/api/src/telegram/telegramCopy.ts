@@ -4,7 +4,7 @@
 //   Every string the bot can send is here, in both locales, as a pure function of
 //   its inputs. There is no runtime lookup that can fail, and a reviewer reads
 //   the exact text a user will see. The product's primary locale is Persian, so
-//   `fa` is the default for a user whose Velora profile has not been consulted
+//   `fa` is the default for a user whose Tiralta profile has not been consulted
 //   (an unlinked visitor has no profile yet) and the profile locale governs once
 //   the account is known.
 //
@@ -12,9 +12,9 @@
 // so every value that came from a user (a note, a transcript, a broker symbol)
 // passes through `esc()` before it is interpolated. A note containing `<` must
 // render as text, and a note containing a tag must not become markup.
-import { TELEGRAM_MAX_MESSAGE_CHARS } from "@velora/contracts";
+import { TELEGRAM_MAX_MESSAGE_CHARS } from "@tiralta/contracts";
 import type { JournalDraftView } from "../journal/journalApplicationService.js";
-import type { ChecklistCoverage, ChecklistItem, DailyChecklist, JournalStats } from "@velora/domain";
+import type { ChecklistCoverage, ChecklistItem, DailyChecklist, JournalStats } from "@tiralta/domain";
 
 export type Locale = "fa" | "en";
 
@@ -56,8 +56,8 @@ export interface TelegramCopyOptions {
 }
 
 const FA = {
-  menuTitle: "🏛 <b>ولورا — ژورنال معاملاتی</b>",
-  menuBody: "دستیار ژورنال ولورا. یکی از گزینه‌ها را انتخاب کنید:",
+  menuTitle: "🏛 <b>تیرالتا — ژورنال معاملاتی</b>",
+  menuBody: "دستیار ژورنال تیرالتا. یکی از گزینه‌ها را انتخاب کنید:",
   btnNewJournal: "📝 ژورنال جدید",
   btnLastTrade: "📊 آخرین معامله",
   btnHistory: "📚 تاریخچه ژورنال",
@@ -66,37 +66,37 @@ const FA = {
   btnConfirm: "✅ تأیید",
   btnEdit: "✏️ ویرایش",
   btnCancel: "✖️ لغو",
-  btnConnect: "🔐 اتصال امن به Velora",
+  btnConnect: "🔐 اتصال امن به Tiralta",
   btnChannelTest: "📤 ارسال آزمایشی به کانال",
 
   // ── Onboarding (the security explanation; deliberate wording) ──────────────
-  onboardingTitle: "🔐 <b>اتصال حساب ولورا</b>",
+  onboardingTitle: "🔐 <b>اتصال حساب تیرالتا</b>",
   onboardingBody: [
-    "این حساب تلگرام به هیچ حساب ولورایی متصل نیست.",
-    "برای دسترسی به ژورنال معاملاتی، ابتدا باید حساب ولورای خود را متصل کنید. این کار برای محافظت از داده‌های معاملاتی شما انجام می‌شود: بدون اتصال، هیچ راه امنی برای تشخیص اینکه ژورنال به کدام کاربر تعلق دارد وجود ندارد.",
+    "این حساب تلگرام به هیچ حساب تیرالتایی متصل نیست.",
+    "برای دسترسی به ژورنال معاملاتی، ابتدا باید حساب تیرالتای خود را متصل کنید. این کار برای محافظت از داده‌های معاملاتی شما انجام می‌شود: بدون اتصال، هیچ راه امنی برای تشخیص اینکه ژورنال به کدام کاربر تعلق دارد وجود ندارد.",
     "<b>مراحل اتصال:</b>",
-    "۱. روی دکمهٔ زیر بزنید تا وارد وب‌سایت رسمی ولورا شوید.",
+    "۱. روی دکمهٔ زیر بزنید تا وارد وب‌سایت رسمی تیرالتا شوید.",
     "۲. اگر وارد نشده‌اید، با ایمیل و رمز عبور خود وارد شوید.",
     "۳. در صفحهٔ اتصال، روی «اتصال تلگرام» بزنید تا یک لینک یک‌بار‌مصرف ساخته شود.",
     "۴. با همان لینک به تلگرام بازگردید؛ اتصال به‌صورت خودکار انجام می‌شود.",
     "<b>نکات امنیتی:</b>",
     "• رمز عبور خود را هرگز در تلگرام (و نه برای این ربات) ارسال نکنید.",
-    "• ولورا هیچ‌وقت رمز عبور، کد تأیید یا توکن نشست شما را در تلگرام درخواست نمی‌کند.",
+    "• تیرالتا هیچ‌وقت رمز عبور، کد تأیید یا توکن نشست شما را در تلگرام درخواست نمی‌کند.",
     "• لینک اتصال کوتاه‌مدت و یک‌بار‌مصرف است و پس از استفاده باطل می‌شود.",
   ].join("\n"),
   onboardingUnavailable:
-    "🔐 <b>اتصال حساب ولورا</b>\n\nاین حساب تلگرام به هیچ حساب ولورایی متصل نیست. در حال حاضر امکان ساخت لینک اتصال روی این نصب فراهم نیست؛ لطفاً از طریق وب‌سایت ولورا وارد شوید و از بخش تنظیمات، تلگرام را متصل کنید.",
+    "🔐 <b>اتصال حساب تیرالتا</b>\n\nاین حساب تلگرام به هیچ حساب تیرالتایی متصل نیست. در حال حاضر امکان ساخت لینک اتصال روی این نصب فراهم نیست؛ لطفاً از طریق وب‌سایت تیرالتا وارد شوید و از بخش تنظیمات، تلگرام را متصل کنید.",
 
   linkedWelcome: "✅ اتصال حساب شما برقرار است. خوش آمدید 👋",
-  linkSuccess: "✅ <b>اتصال با موفقیت انجام شد.</b>\nحساب تلگرام شما به حساب ولورای شما متصل شد.",
+  linkSuccess: "✅ <b>اتصال با موفقیت انجام شد.</b>\nحساب تلگرام شما به حساب تیرالتای شما متصل شد.",
   linkAlready: "✅ اتصال شما از قبل برقرار است.",
-  linkFailUnknown: "❌ این لینک معتبر نیست. لطفاً از تنظیمات وب‌سایت ولورا یک لینک جدید بسازید.",
-  linkFailExpired: "⌛️ این لینک منقضی شده است. لطفاً از تنظیمات وب‌سایت ولورا یک لینک جدید بسازید.",
+  linkFailUnknown: "❌ این لینک معتبر نیست. لطفاً از تنظیمات وب‌سایت تیرالتا یک لینک جدید بسازید.",
+  linkFailExpired: "⌛️ این لینک منقضی شده است. لطفاً از تنظیمات وب‌سایت تیرالتا یک لینک جدید بسازید.",
   linkFailUsed: "❌ این لینک قبلاً استفاده شده است. برای اتصال مجدد یک لینک جدید بسازید.",
   linkFailRevoked: "❌ این لینک باطل شده است. لطفاً یک لینک جدید بسازید.",
-  linkFailIdentityTaken: "❌ این حساب تلگرام از قبل به یک حساب ولورای دیگر متصل است. ابتدا آن اتصال را از طرف مقابل قطع کنید.",
-  linkFailAccountTaken: "❌ حساب ولورای شما از قبل به یک حساب تلگرام دیگر متصل است. ابتدا اتصال فعلی را قطع کنید.",
-  linkFailPartner: "❌ انجام اتصال ممکن نشد. لطفاً دوباره تلاش کنید یا از طریق وب‌سایت ولورا اقدام کنید.",
+  linkFailIdentityTaken: "❌ این حساب تلگرام از قبل به یک حساب تیرالتای دیگر متصل است. ابتدا آن اتصال را از طرف مقابل قطع کنید.",
+  linkFailAccountTaken: "❌ حساب تیرالتای شما از قبل به یک حساب تلگرام دیگر متصل است. ابتدا اتصال فعلی را قطع کنید.",
+  linkFailPartner: "❌ انجام اتصال ممکن نشد. لطفاً دوباره تلاش کنید یا از طریق وب‌سایت تیرالتا اقدام کنید.",
 
   // ── Journal ───────────────────────────────────────────────────────────────
   journalPrompt: (o: TelegramCopyOptions) =>
@@ -105,7 +105,7 @@ const FA = {
     "🤔 از این پیام چیزی برای ثبت پیدا نکردم.\nنماد، جهت، ورود، خروج و حجم را ذکر کنید. مثال:\n«XAUUSD خرید، ورود ۲۶۵۰، خروج ۲۶۶۰، حجم ۰٫۵»",
   confirmTitle: "📋 <b>پیش‌نویس ژورنال</b>",
   confirmAsk: "ثبت شود؟",
-  confirmSaved: (id: string) => `✅ ژورنال ثبت شد (شناسه: <code>${id}</code>).\nهمین معامله در وب‌سایت ولورا هم قابل مشاهده است.`,
+  confirmSaved: (id: string) => `✅ ژورنال ثبت شد (شناسه: <code>${id}</code>).\nهمین معامله در وب‌سایت تیرالتا هم قابل مشاهده است.`,
   confirmAlready: "ℹ️ این ژورنال قبلاً ثبت شده است.",
   confirmInProgress: "⏳ این ژورنال در حال ثبت است. لطفاً چند لحظه صبر کنید.",
   confirmedRejected: (field: string) => `⚠️ مقدار «${field}» پذیرفته نشد. لطفاً مقدار درست را بفرستید.`,
@@ -170,7 +170,7 @@ const FA = {
   // ── AI analysis ───────────────────────────────────────────────────────────
   analyzeWorking: "🧠 در حال تحلیل...",
   analyzeDisabled: "🧠 تحلیل هوش‌مصنوعی روی این نصب فعال نیست (کلید ارائه‌دهنده تنظیم نشده است).",
-  analyzeConsent: "🔒 برای تحلیل، ابتدا باید رضایت پردازش هوش‌مصنوعی را در وب‌سایت ولورا (بخش تنظیمات) ثبت کنید.",
+  analyzeConsent: "🔒 برای تحلیل، ابتدا باید رضایت پردازش هوش‌مصنوعی را در وب‌سایت تیرالتا (بخش تنظیمات) ثبت کنید.",
   analyzeEmpty: "🧠 داده‌ای برای تحلیل وجود ندارد.",
   analyzeTitle: "🧠 <b>تحلیل ژورنال</b>",
   analyzeFailed: "⚠️ تحلیل با خطا مواجه شد. لطفاً بعداً تلاش کنید.",
@@ -187,7 +187,7 @@ const FA = {
 
   // ── Settings / channel / unlink ───────────────────────────────────────────
   settingsTitle: "⚙️ <b>تنظیمات</b>",
-  settingsBody: (username: string) => `اتصال ولورا: ✅ متصل${username}\n\nبرای قطع اتصال از دکمهٔ زیر استفاده کنید.`,
+  settingsBody: (username: string) => `اتصال تیرالتا: ✅ متصل${username}\n\nبرای قطع اتصال از دکمهٔ زیر استفاده کنید.`,
   settingsNoChannel: "کانال ژورنال: تعیین نشده",
   settingsChannel: (title: string) => `کانال ژورنال: ${title}`,
   channelHint:
@@ -203,10 +203,10 @@ const FA = {
   channelPublishFailed: "ℹ️ ژورنال ثبت شد، اما ارسال به کانال انجام نشد.",
   channelNone: "ℹ️ کانالی تنظیم نشده است.",
 
-  unlinkConfirm: "⚠️ با قطع اتصال، دسترسی این حساب تلگرام به ژورنال ولورا پایان می‌یابد.\nآیا مطمئن هستید؟",
+  unlinkConfirm: "⚠️ با قطع اتصال، دسترسی این حساب تلگرام به ژورنال تیرالتا پایان می‌یابد.\nآیا مطمئن هستید؟",
   btnUnlinkYes: "بله، قطع کن",
   btnUnlinkNo: "انصراف",
-  unlinkDone: "✅ اتصال حساب تلگرام قطع شد. داده‌های ژورنال شما در ولورا محفوظ است.",
+  unlinkDone: "✅ اتصال حساب تلگرام قطع شد. داده‌های ژورنال شما در تیرالتا محفوظ است.",
   unlinkNothing: "ℹ️ اتصالی برای قطع کردن وجود ندارد.",
 
   helpTitle: "❓ <b>راهنما</b>",
@@ -226,7 +226,7 @@ const FA = {
     "/trade <id> — جزئیات یک معامله و دکمهٔ حذف",
     "/edit <id> <strategy|emotion|notes> <مقدار> — اصلاح برچسب/احساس/یادداشت",
     "/settings — وضعیت اتصال و کانال",
-    "/link — اتصال حساب ولورا",
+    "/link — اتصال حساب تیرالتا",
     "/unlink — قطع اتصال",
     "/channel — تعیین کانال ژورنال",
     // این بلوک فقط وقتی تبلیغ می‌شود که سرویس پست در این استقرار سیم‌کشی شده باشد؛ هر خط کاری را
@@ -241,7 +241,7 @@ const FA = {
           "/channel use <شناسه> — انتخاب کانال فعال از کانال‌های تأییدشده",
           `نوشتن آزاد هم کار می‌کند: «آمار این هفته» یا «کارت بایاس دیروز را آماده کن».${
             o.tools?.search === true ? " جست‌وجوی وب در دسترس است: «آخرین خبر X را پیدا کن»." : ""
-          }${o.tools?.capture === true ? " گرفتن تصویر چارت از میزبان‌های مورد تأیید ولورا در دسترس است." : ""}${
+          }${o.tools?.capture === true ? " گرفتن تصویر چارت از میزبان‌های مورد تأیید تیرالتا در دسترس است." : ""}${
             o.tools?.search === true && o.tools?.capture === true
               ? ""
               : ` ${[o.tools?.search === true ? null : "جست‌وجوی وب", o.tools?.capture === true ? null : "تصویر چارت"].filter((x) => x !== null).join(" و ")} در این runtime در دسترس ${o.tools?.search === true || o.tools?.capture === true ? "نیست" : "نیستند"}.`
@@ -255,7 +255,7 @@ const FA = {
     ].join("\n"),
 
   rateLimited: "⏳ تعداد درخواست‌های شما زیاد است. لطفاً کمی بعد تلاش کنید.",
-  notLinkedAction: "🔐 برای این بخش باید حساب ولورا متصل باشد.",
+  notLinkedAction: "🔐 برای این بخش باید حساب تیرالتا متصل باشد.",
   genericError: "⚠️ خطایی رخ داد. لطفاً دوباره تلاش کنید.",
   voiceNote: "🎙 پیام صوتی",
   screenshotNote: "🖼 تصویر چارت",
@@ -386,10 +386,10 @@ const FA = {
   postBannerImage: "پیش‌نمایش بنر",
   postBannerNotRendered: "بنر متنی است: این محیط تصویرساز ندارد، پس پیش‌نمایش/ارسال تصویر ساخته نشد.",
   searchHeader: (count: number, provider: string, latency: string) =>
-    `جست‌وجوی وب — ${count} نتیجه از ${provider} (${latency}). این‌ها منبع‌های بیرونی‌اند؛ ولورا آن‌ها را راستی‌آزمایی نکرده است.`,
+    `جست‌وجوی وب — ${count} نتیجه از ${provider} (${latency}). این‌ها منبع‌های بیرونی‌اند؛ تیرالتا آن‌ها را راستی‌آزمایی نکرده است.`,
   searchNoDate: "تاریخ: نامشخص",
   searchNoResults: "جست‌وجوی وب نتیجه‌ای نداشت.",
-  searchFooter: "متن نتیجه‌ها عیناً از سرویس جست‌وجو است، نه تحلیل ولورا و نه توصیهٔ معاملاتی.",
+  searchFooter: "متن نتیجه‌ها عیناً از سرویس جست‌وجو است، نه تحلیل تیرالتا و نه توصیهٔ معاملاتی.",
   chartCaptured: (source: string) => `تصویر چارت گرفته شد — ${source}`,
   chartObserved: (observed: string, missing: string) => `خوانده‌شده از تصویر: ${observed}. ${missing}`,
   chartMissing: (fields: string) => `خوانده‌نشده: ${fields}.`,
@@ -432,7 +432,7 @@ const FA = {
   // ── navigable menu (round 7) ──
   // Every label here is wired to a handler in `telegramBot.ts`; `telegramMenus.test.ts` asserts that
   // every button the menu renders parses back into a known action, so a decorative button cannot ship.
-  navTitle: "🏛 <b>ولورا</b>",
+  navTitle: "🏛 <b>تیرالتا</b>",
   navHome: "منوی اصلی — یک بخش را انتخاب کنید:",
   btnHome: "🏠 منوی اصلی",
   btnBack: "◀️ بازگشت",
@@ -529,8 +529,8 @@ const FA = {
 };
 
 const EN: typeof FA = {
-  menuTitle: "🏛 <b>Velora — Trading Journal</b>",
-  menuBody: "Velora journal assistant. Choose an option:",
+  menuTitle: "🏛 <b>Tiralta — Trading Journal</b>",
+  menuBody: "Tiralta journal assistant. Choose an option:",
   btnNewJournal: "📝 New Journal",
   btnLastTrade: "📊 Last Trade",
   btnHistory: "📚 Journal History",
@@ -539,36 +539,36 @@ const EN: typeof FA = {
   btnConfirm: "✅ Confirm",
   btnEdit: "✏️ Edit",
   btnCancel: "✖️ Cancel",
-  btnConnect: "🔐 Connect to Velora securely",
+  btnConnect: "🔐 Connect to Tiralta securely",
   btnChannelTest: "📤 Send test to channel",
 
-  onboardingTitle: "🔐 <b>Connect your Velora account</b>",
+  onboardingTitle: "🔐 <b>Connect your Tiralta account</b>",
   onboardingBody: [
-    "This Telegram account is not connected to a Velora account.",
-    "To use the trading journal, connect your Velora account first. This protects your trading data: without a connection there is no secure way to know which journal belongs to which user.",
+    "This Telegram account is not connected to a Tiralta account.",
+    "To use the trading journal, connect your Tiralta account first. This protects your trading data: without a connection there is no secure way to know which journal belongs to which user.",
     "<b>Steps:</b>",
-    "1. Tap the button below to open the official Velora website.",
+    "1. Tap the button below to open the official Tiralta website.",
     "2. Sign in if you are not already signed in.",
     "3. On the connection page press “Connect Telegram” to create a single-use link.",
     "4. Return to Telegram with that link — the connection completes automatically.",
     "<b>Security notes:</b>",
     "• Never send your password to Telegram or to this bot.",
-    "• Velora never asks for your password, a verification code or a session token in Telegram.",
+    "• Tiralta never asks for your password, a verification code or a session token in Telegram.",
     "• The linking link is short-lived, single-use, and invalidated once used.",
   ].join("\n"),
   onboardingUnavailable:
-    "🔐 <b>Connect your Velora account</b>\n\nThis Telegram account is not connected to a Velora account. Creating a linking link is not available on this installation right now; please sign in on the Velora website and connect Telegram from Settings.",
+    "🔐 <b>Connect your Tiralta account</b>\n\nThis Telegram account is not connected to a Tiralta account. Creating a linking link is not available on this installation right now; please sign in on the Tiralta website and connect Telegram from Settings.",
 
   linkedWelcome: "✅ Your account is connected. Welcome 👋",
-  linkSuccess: "✅ <b>Connection completed.</b>\nYour Telegram account is now linked to your Velora account.",
+  linkSuccess: "✅ <b>Connection completed.</b>\nYour Telegram account is now linked to your Tiralta account.",
   linkAlready: "✅ Your account is already connected.",
-  linkFailUnknown: "❌ This link is not valid. Please create a new one from Velora Settings.",
-  linkFailExpired: "⌛️ This link has expired. Please create a new one from Velora Settings.",
+  linkFailUnknown: "❌ This link is not valid. Please create a new one from Tiralta Settings.",
+  linkFailExpired: "⌛️ This link has expired. Please create a new one from Tiralta Settings.",
   linkFailUsed: "❌ This link was already used. Create a new one to reconnect.",
   linkFailRevoked: "❌ This link was revoked. Please create a new one.",
-  linkFailIdentityTaken: "❌ This Telegram account is already linked to a different Velora account. Unlink it there first.",
-  linkFailAccountTaken: "❌ Your Velora account is already linked to a different Telegram account. Disconnect the current one first.",
-  linkFailPartner: "❌ The connection could not be completed. Please try again or use the Velora website.",
+  linkFailIdentityTaken: "❌ This Telegram account is already linked to a different Tiralta account. Unlink it there first.",
+  linkFailAccountTaken: "❌ Your Tiralta account is already linked to a different Telegram account. Disconnect the current one first.",
+  linkFailPartner: "❌ The connection could not be completed. Please try again or use the Tiralta website.",
 
   journalPrompt: (o: TelegramCopyOptions) =>
     `📝 Describe your trade in your own words${o.media ? ", or send a voice message" : ""}. Example:\n“XAUUSD buy, entry 2650, stop 2644, target 2665”`,
@@ -576,7 +576,7 @@ const EN: typeof FA = {
     "🤔 I could not find anything to record in that message.\nInclude symbol, direction, entry, exit and volume. Example:\n“XAUUSD buy, entry 2650, exit 2660, volume 0.5”",
   confirmTitle: "📋 <b>Journal draft</b>",
   confirmAsk: "Save this entry?",
-  confirmSaved: (id: string) => `✅ Journal saved (id: <code>${id}</code>).\nThe same entry is visible in the Velora web application.`,
+  confirmSaved: (id: string) => `✅ Journal saved (id: <code>${id}</code>).\nThe same entry is visible in the Tiralta web application.`,
   confirmAlready: "ℹ️ This entry was already saved.",
   confirmInProgress: "⏳ This entry is being saved. Please wait a moment.",
   confirmedRejected: (field: string) => `⚠️ The value for “${field}” was rejected. Please send a valid value.`,
@@ -639,7 +639,7 @@ const EN: typeof FA = {
 
   analyzeWorking: "🧠 Analyzing...",
   analyzeDisabled: "🧠 AI analysis is not enabled on this installation (no provider credential configured).",
-  analyzeConsent: "🔒 Analysis requires AI-processing consent, which you can grant in Velora Settings.",
+  analyzeConsent: "🔒 Analysis requires AI-processing consent, which you can grant in Tiralta Settings.",
   analyzeEmpty: "🧠 There is no data to analyze yet.",
   analyzeTitle: "🧠 <b>Journal analysis</b>",
   analyzeDisclaimer: "ℹ️ Generated by AI from your own journal. It is not investment advice and it never modifies your trading records.",
@@ -649,7 +649,7 @@ const EN: typeof FA = {
   analyzeTimeout: "⌛ The model did not answer within the deadline, so no partial analysis was stored. Please try again.",
 
   settingsTitle: "⚙️ <b>Settings</b>",
-  settingsBody: (username: string) => `Velora connection: ✅ connected${username}\n\nUse the button below to disconnect.`,
+  settingsBody: (username: string) => `Tiralta connection: ✅ connected${username}\n\nUse the button below to disconnect.`,
   settingsNoChannel: "Journal channel: not set",
   settingsChannel: (title: string) => `Journal channel: ${title}`,
   channelHint:
@@ -665,10 +665,10 @@ const EN: typeof FA = {
   channelPublishFailed: "ℹ️ The entry was saved, but publishing to the channel failed.",
   channelNone: "ℹ️ No channel is configured.",
 
-  unlinkConfirm: "⚠️ Disconnecting ends this Telegram account's access to your Velora journal.\nAre you sure?",
+  unlinkConfirm: "⚠️ Disconnecting ends this Telegram account's access to your Tiralta journal.\nAre you sure?",
   btnUnlinkYes: "Yes, disconnect",
   btnUnlinkNo: "Cancel",
-  unlinkDone: "✅ The Telegram connection was removed. Your journal data stays in Velora.",
+  unlinkDone: "✅ The Telegram connection was removed. Your journal data stays in Tiralta.",
   unlinkNothing: "ℹ️ There is no connection to remove.",
 
   helpTitle: "❓ <b>Help</b>",
@@ -688,7 +688,7 @@ const EN: typeof FA = {
     "/trade <id> — one trade with its delete action",
     "/edit <id> <strategy|emotion|notes> <value> — fix a tag, emotion or note",
     "/settings — connection and channel",
-    "/link — connect a Velora account",
+    "/link — connect a Tiralta account",
     "/unlink — disconnect",
     "/channel — set the journal channel",
     // Mirrors the Farsi block: lines exist only for what this deployment can do, and the two blocked
@@ -702,7 +702,7 @@ const EN: typeof FA = {
           "/channel use <id> — pick the active channel among the verified ones",
           `Free text works too: “stats for this week” or “prepare yesterday’s bias card” are handled as commands.${
             o.tools?.search === true ? " Web research is available: “find the latest news on X”." : ""
-          }${o.tools?.capture === true ? " Chart capture is available for Velora's approved chart hosts." : ""}${
+          }${o.tools?.capture === true ? " Chart capture is available for Tiralta's approved chart hosts." : ""}${
             o.tools?.search === true && o.tools?.capture === true
               ? ""
               : ` ${[o.tools?.search === true ? null : "Web search", o.tools?.capture === true ? null : "chart capture"].filter((x) => x !== null).join(" and ")} ${[o.tools?.search === true ? null : "chart capture", o.tools?.capture === true ? null : "web search"].filter((x) => x !== null).length > 1 ? "are" : "is"} not available in this runtime.`
@@ -716,7 +716,7 @@ const EN: typeof FA = {
     ].join("\n"),
 
   rateLimited: "⏳ Too many requests. Please try again shortly.",
-  notLinkedAction: "🔐 This requires a connected Velora account.",
+  notLinkedAction: "🔐 This requires a connected Tiralta account.",
   genericError: "⚠️ Something went wrong. Please try again.",
   voiceNote: "🎙 Voice message",
   screenshotNote: "🖼 Chart image",
@@ -830,10 +830,10 @@ const EN: typeof FA = {
   postBannerImage: "Banner preview",
   postBannerNotRendered: "The banner stays text: this runtime has no rasterizer, so no image was previewed or sent.",
   searchHeader: (count: number, provider: string, latency: string) =>
-    `Web search — ${count} results from ${provider} (${latency}). These are external sources; Velora has not verified them.`,
+    `Web search — ${count} results from ${provider} (${latency}). These are external sources; Tiralta has not verified them.`,
   searchNoDate: "date: not given",
   searchNoResults: "The web search returned nothing.",
-  searchFooter: "The result text is verbatim from the search service — not Velora's analysis and not trade advice.",
+  searchFooter: "The result text is verbatim from the search service — not Tiralta's analysis and not trade advice.",
   chartCaptured: (source: string) => `Chart captured — ${source}`,
   chartObserved: (observed: string, missing: string) => `Read from the image: ${observed}. ${missing}`,
   chartMissing: (fields: string) => `Not read: ${fields}.`,
@@ -875,7 +875,7 @@ const EN: typeof FA = {
     `The next step asked for a “${arg}” that never appeared in this conversation or in a tool result, so it was not run. Please give the target yourself.`,
   mediaUnavailable: "Live media processing is not enabled in this runtime; the text is recorded as a note.",
   // ── navigable menu (round 7) ──
-  navTitle: "🏛 <b>Velora</b>",
+  navTitle: "🏛 <b>Tiralta</b>",
   navHome: "Main menu — pick a section:",
   btnHome: "🏠 Main menu",
   btnBack: "◀️ Back",

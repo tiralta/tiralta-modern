@@ -37,7 +37,7 @@ import {
   positionGroupKey,
   type AssemblyFill,
   type AssemblySkipReason,
-} from "@velora/domain";
+} from "@tiralta/domain";
 import type { SyncAccount } from "./syncRepository.js";
 
 /** Legacy's terminal set — a later fill can never repair these. */

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "کیف پول | VELORA",
+  title: "کیف پول | TIRALTA",
   robots: { index: false, follow: false },
 };
 

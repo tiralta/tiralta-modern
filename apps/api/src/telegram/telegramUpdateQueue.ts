@@ -34,13 +34,13 @@
 // queue handoff is the durable execution record; its job row survives an API
 // process crash, and the `stately` singleton key converges duplicate webhooks.
 
-import type { SafeJobDescriptor } from "@velora/contracts";
+import type { SafeJobDescriptor } from "@tiralta/contracts";
 import {
   DEFAULT_JOB_POLICIES,
   TELEGRAM_UPDATE_JOB_CLASS,
   type TelegramUpdatePayload,
-} from "@velora/contracts";
-import type { TelegramUpdate } from "@velora/contracts";
+} from "@tiralta/contracts";
+import type { TelegramUpdate } from "@tiralta/contracts";
 
 /**
  * The minimal queue surface the API needs — one method, one job class.

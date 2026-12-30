@@ -180,7 +180,7 @@ webhook is what makes `getUpdates` answer 409.
 
 | Direction | Path |
 |---|---|
-| Telegram-first (onboarding) | `/start` offers `[ 🔐 اتصال امن به Velora ]` → deep link → press **Start** |
+| Telegram-first (onboarding) | `/start` offers `[ 🔐 اتصال امن به Tiralta ]` → deep link → press **Start** |
 | Website-first | Settings → *Telegram connection* → **🔐 Secure connection to Tiralta** → copy/open → press **Start** in Telegram |
 
 The token is **32 crypto-random bytes, base64url, stored only as SHA-256**, valid

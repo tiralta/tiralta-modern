@@ -1,4 +1,4 @@
-# VELORA-MODERN — Capability Registry / Parity Matrix (Phase 0)
+# TIRALTA-MODERN — Capability Registry / Parity Matrix (Phase 0)
 
 Statuses: `PROPOSED` (default), `PORT` / `SKIP` / `DEFER` (decision class, owner-approved),
 `SYNCED` (only with test evidence + human sign-off — **never agent-marked**).

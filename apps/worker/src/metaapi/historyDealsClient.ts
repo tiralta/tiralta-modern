@@ -12,7 +12,7 @@
 //     defect, verified by exhaustive documentation search, and is not copied).
 //   - `transaction-id` — documented ONLY for provisioning writes (account and
 //     replica creation), never for this historical READ.
-// Duplicate protection for this path is Velora-internal and DB-enforced:
+// Duplicate protection for this path is Tiralta-internal and DB-enforced:
 // UNIQUE (account_id, external_deal_id). Provider-side request idempotency is
 // NOT assumed for historical reads.
 //

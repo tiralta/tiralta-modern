@@ -15,7 +15,7 @@ on `:3200` are running against the real PostgreSQL cluster.
 |---|---|---|---|
 | TRD-04 | Trade-list contract aligned with Legacy (page/limit/filters/ordering) | **IMPLEMENTED** | `apps/api/src/trades/*`, commit `24733fa` |
 | TRD-05/07 | Dashboard + trade journal on the **real** analytics API (no invented fields) | **IMPLEMENTED** (web) | `/trades`, `/dashboard`, commit `050d881` |
-| TRD-02 | Live P&L / R preview computed by the **server's own** engine | **IMPLEMENTED** | `features/trades/pnlPreview.ts` + `@velora/domain` |
+| TRD-02 | Live P&L / R preview computed by the **server's own** engine | **IMPLEMENTED** | `features/trades/pnlPreview.ts` + `@tiralta/domain` |
 | **TRD-06** | **User-triggered sync** `POST /accounts/{id}/sync` + a sync control on `/accounts` | **IMPLEMENTED** | commits `73cc8b6`, `9a34a9f`, `e0bfc2a` |
 | TRD-03 | Screenshot OCR — Legacy pipeline read end to end; result recorded | **MISSING** (recon done, design decided) | matrix row + gap `MG-AI-OCR` |
 
@@ -25,7 +25,7 @@ The webhook ingress asked the provider for a **24-hour** window while the hourly
 tick asked for **12 months**, for the same account, under the same idempotency key
 `sync:{accountId}:{from}` — a key that can only deduplicate jobs that agree on
 their window. "How much history do we import?" therefore depended on which trigger
-fired. The window rule now lives once in `@velora/contracts` (`syncWindow`) and all
+fired. The window rule now lives once in `@tiralta/contracts` (`syncWindow`) and all
 three producers use it; the pg-boss trigger is built once and injected; the
 durable `CONNECTING` marker exists once instead of twice.
 

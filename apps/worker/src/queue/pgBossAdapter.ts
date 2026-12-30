@@ -34,8 +34,8 @@
 // (`retryLimit`/`retryDelay`/`retryBackoff` per job). `fail()` transitions the
 // job to `retry` until `retryCount === retryLimit`, then to `failed`. The
 // runner must not also schedule retries, or attempts would be double-counted.
-import { DEFAULT_JOB_POLICIES } from "@velora/contracts";
-import type { JobDescriptor } from "@velora/contracts";
+import { DEFAULT_JOB_POLICIES } from "@tiralta/contracts";
+import type { JobDescriptor } from "@tiralta/contracts";
 import type { QueuePort, QueuedJob } from "./QueuePort.js";
 
 /**

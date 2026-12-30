@@ -18,7 +18,7 @@
 // DOMAIN (unlockAchievement catch) — the store itself surfaces errors.
 
 import { createHash } from "node:crypto";
-import type { AchievementStore, UnlockedAchievement } from "@velora/domain";
+import type { AchievementStore, UnlockedAchievement } from "@tiralta/domain";
 
 /** Legacy's ten event types — the CHECK list of migration 0030, verbatim. */
 export type EmailEventType =

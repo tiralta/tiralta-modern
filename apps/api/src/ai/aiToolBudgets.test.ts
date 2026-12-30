@@ -9,7 +9,7 @@
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { RATE_LIMIT_DEFAULTS, type RateLimitKey } from "@velora/contracts";
+import { RATE_LIMIT_DEFAULTS, type RateLimitKey } from "@tiralta/contracts";
 import { TOOL_BUDGETS, MAX_AGENT_TOOL_STEPS, AGENT_PER_TOOL_STEP_LIMITS, AGENT_RUN_DEADLINE_MS, telegramAgentLoopBudget } from "./aiToolCatalog.js";
 import { TOOL_REGISTRY, effectiveRegistry, NO_TOOL_CAPABILITIES } from "../telegram/telegramAgent.js";
 

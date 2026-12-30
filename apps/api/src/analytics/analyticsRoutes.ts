@@ -10,7 +10,7 @@
 // therefore implied rather than checked separately: the query is `user_id = sub
 // AND account_id = ?`, so a foreign account id simply returns nothing instead of
 // disclosing that the account exists.
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import { AnalyticsService, WindowError, parseInstant, resolveWindow, type AnalyticsWindow } from "./analyticsService.js";
 import { capabilityAbsent, unauthenticated, validation } from "../routes/responses.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";

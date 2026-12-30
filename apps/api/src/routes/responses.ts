@@ -11,7 +11,7 @@
 // The shapes are NOT invented here: they mirror the Phase C conventions in
 // `kernel/server.ts` exactly (4-field envelope, fail-closed 503, non-disclosing
 // 404, `VALIDATION_FAILED` with a details object).
-import { fail } from "@velora/contracts";
+import { fail } from "@tiralta/contracts";
 import type { ExtendedRouteContext, RouteResult } from "./types.js";
 
 /** Capability absent (service not wired) — always 503, never a degraded path. */

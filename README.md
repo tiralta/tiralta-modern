@@ -1,4 +1,4 @@
-# velora-modern
+# tiralta-modern
 
 Modern TypeScript implementation of Tiralta (trading journal platform).
 

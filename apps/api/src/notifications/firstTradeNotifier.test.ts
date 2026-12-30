@@ -19,7 +19,7 @@ import {
   MemoryAchievementStore,
   MemoryEmailNotificationLog,
 } from "./notificationStores.js";
-import { ACHIEVEMENTS } from "@velora/domain";
+import { ACHIEVEMENTS } from "@tiralta/domain";
 
 interface NotifierHarness {
   notifier: FirstTradeNotifier;

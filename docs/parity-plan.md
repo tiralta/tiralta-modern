@@ -1,4 +1,4 @@
-# VELORA-MODERN — Parity Plan (Executable Specification)
+# TIRALTA-MODERN — Parity Plan (Executable Specification)
 
 Goal: detect **silent business-rule divergence** between PHP production and the
 modern implementation — without comparing implementation details.

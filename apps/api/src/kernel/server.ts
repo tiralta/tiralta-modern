@@ -22,7 +22,7 @@ import {
   canAct,
   authorityPermissions,
   type AuthorityContext,
-} from "@velora/contracts";
+} from "@tiralta/contracts";
 import { newSecurityContext, buildCsp, SECURITY_HEADERS, originAllowed } from "./security.js";
 import { dispatchExtendedRoutes } from "../routes/extendedRoutes.js";
 import { RequestBodyError } from "../routes/types.js";
@@ -38,7 +38,7 @@ import {
   ProvisioningServiceError,
 } from "../metaapi/provisioningService.js";
 import { EntitlementError } from "../entitlements/entitlementService.js";
-import { resolveClientIp, type RateLimitDecision } from "@velora/domain";
+import { resolveClientIp, type RateLimitDecision } from "@tiralta/domain";
 import { FixedWindowRateLimiter, type RateLimiter } from "../ratelimits/rateLimiter.js";
 import { MemoryRateLimitStore } from "../ratelimits/memoryRateLimitStore.js";
 
@@ -166,7 +166,7 @@ export interface ApiConfig {
    */
   readonly developerKeys?: import("../developer/developerAuth.js").DeveloperKeyAuth;
   /** MG-DOMAIN-LEGACY-ONLY — achievements read surface (listForUser). */
-  readonly achievements?: import("@velora/domain").AchievementStore;
+  readonly achievements?: import("@tiralta/domain").AchievementStore;
   /** Phase 3 newsletter backend (GAP-NL): public subscribe store. */
   readonly newsletter?: import("../newsletter/pgNewsletterStore.js").NewsletterStore;
 }
@@ -1408,8 +1408,8 @@ async function route(req: IncomingMessage, config: EffectiveApiConfig, sec: { re
       if (!store) return { status: 503, body: fail("SERVICE_UNAVAILABLE", "user store unavailable", sec.requestId) };
       let user = await store.findUserByEmail(email);
       if (!user) {
-        const { VeloraHasher } = await import("../auth/hashing.js");
-        const hash = await new VeloraHasher().hash(password);
+        const { TiraltaHasher } = await import("../auth/hashing.js");
+        const hash = await new TiraltaHasher().hash(password);
         user = await store.createUser({ email, passwordHash: hash, fullName, timezone: "UTC", locale, now: new Date() });
       }
       await store.markEmailVerified(user.id, new Date());

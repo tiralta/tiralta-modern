@@ -6,9 +6,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import bcrypt from "bcryptjs";
-import { VeloraHasher } from "./hashing.js";
-import { needsRehash, identifyHash } from "@velora/domain";
-import { ARGON2ID_PARAMS } from "@velora/contracts";
+import { TiraltaHasher } from "./hashing.js";
+import { needsRehash, identifyHash } from "@tiralta/domain";
+import { ARGON2ID_PARAMS } from "@tiralta/contracts";
 
 const PHP_BCRYPT_2Y_COST10 =
   "$2y$10$.vGA1O9wmRjrwAVXD98HNOgsNpDczlqm3Jq7KnEd1rVAGv3Fykk1a";
@@ -31,7 +31,7 @@ test("GATE: $2y$ ≡ $2b$ cryptographic equivalence (prefix normalization proof)
 });
 
 test("GATE: full hasher handles migrated bcrypt and new argon2id hashes", async () => {
-  const hasher = new VeloraHasher();
+  const hasher = new TiraltaHasher();
   // migrated PHP hash path
   assert.equal(await hasher.verify("rasmuslerdorf", PHP_BCRYPT_2Y_COST10), true);
   assert.equal(await hasher.verify("bad", PHP_BCRYPT_2Y_COST10), false);
@@ -50,7 +50,7 @@ test("rehash policy: bcrypt → rehash; D-04 argon2id → no rehash", () => {
 });
 
 test("S3 GATE: generated Argon2id hash encodes the EXACT ADR-005 parameters (decoded, not just prefix-matched)", async () => {
-  const hasher = new VeloraHasher();
+  const hasher = new TiraltaHasher();
   const h = await hasher.hash("exact-parameter-compliance-proof");
   // Decode the actual generated hash's parameter segment: $argon2id$v=19$m=…,t=…,p=…$
   const m = h.match(/^\$argon2id\$v=19\$m=(\d+),t=(\d+),p=(\d+)\$/);

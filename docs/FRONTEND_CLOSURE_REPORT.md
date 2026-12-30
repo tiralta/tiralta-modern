@@ -98,7 +98,7 @@ All routes re-verified live in this pass (audit `evidence/closure/closure-audit.
 - **FACT:** `git diff cf35479..HEAD -- apps/web/src/features/landing apps/web/src/app/page.tsx` = **empty**. Every landing file (Hero, sections, `landing.css`, fonts, i18n landing catalogs, `LandingPage`, etc.) is byte-identical to the approved baseline.
 - Shared files touched since `cf35479` are additive only: root `layout.tsx` (adds `SessionProvider` context + `auth.css` import — renders no landing DOM), `i18n/catalog.ts` (adds `auth` feature chunk + optional translator fallback arg), `proxy.ts` (adds locale header **only in the passthrough branch for app routes** — the public/landing branch is untouched).
 - **Live re-check (this pass):**
-  - `/` → 200, title `VELORA | ژورنال معاملاتی هوشمند برای فارکس، کریپتو و MT4/MT5`
+  - `/` → 200, title `TIRALTA | ژورنال معاملاتی هوشمند برای فارکس، کریپتو و MT4/MT5`
   - `html lang="fa-IR-u-nu-latn" dir="rtl" data-locale="fa"`
   - CSP nonce: `meta[property=csp-nonce]` ✓ + `script[nonce]` ✓
   - canonical `https://veloratrade.ir/fa/`, hreflang `fa` / `en` / `x-default` ✓
@@ -155,7 +155,7 @@ Commits `0c9fc49` + `dda0f4f`.
 
 - All remaining pages shipped as honest shells with contract-backed data where the contract exists (markets/news/support public, performance/wallet/intelligence/profile/admin gap-aware).
 - EN app routes live inside the `(app)` group → inherit session gate + shell (verified: `/en/*` pages render `.app-sidebar`, C10–C18).
-- Per-route localized titles verified exactly (fa: `داشبورد | VELORA`, `حساب‌های معاملاتی | VELORA`, `ژورنال معاملات | VELORA`, …; en: `Dashboard | VELORA`, `Trading Accounts | VELORA`, `Trading Journal | VELORA`, …).
+- Per-route localized titles verified exactly (fa: `داشبورد | TIRALTA`, `حساب‌های معاملاتی | TIRALTA`, `ژورنال معاملات | TIRALTA`, …; en: `Dashboard | TIRALTA`, `Trading Accounts | TIRALTA`, `Trading Journal | TIRALTA`, …).
 
 ---
 
@@ -219,7 +219,7 @@ Evidence: `evidence/closure/resp-*.png`.
 |---|---|---|
 | 1 | `npm exec tsc -- -p apps/web/tsconfig.json --noEmit` | **exit 0**, 0 errors |
 | 2 | `npm exec tsc -- -p apps/api/tsconfig.json --noEmit` | **exit 0**, 0 errors |
-| 3 | `npm run build --workspace=@velora/web` | **exit 0** — Next.js 16.3.6 (Turbopack), 26 static pages, **35 `ƒ` app routes + proxy** |
+| 3 | `npm run build --workspace=@tiralta/web` | **exit 0** — Next.js 16.3.6 (Turbopack), 26 static pages, **35 `ƒ` app routes + proxy** |
 | 4 | `node tools/run-tests.mjs` | **804/804 pass, 0 fail, 0 skipped** — `ALL TEST FILES PASSED` (duration ≈151.5 s) |
 | 5 | `bash tools/secret-scan.sh` | **`SECRET-SCAN: PASS (0 findings)`** (run at start and end of pass) |
 
@@ -236,7 +236,7 @@ No tests were deleted, weakened, or modified. No product behavior was changed to
 | **Local frontend URL** | **`http://localhost:3102`** (server binds `0.0.0.0:3102`) |
 | **Sandbox preview URL** | **`https://3102-imsjyc8pmc9dr0103zb9f.e2b.app`** (platform-injected access token when opened from the Arena UI; raw unauthenticated `curl` to the edge returns the platform's `403 Missing Traffic Access Token` — expected, not an app error) |
 | API URL (server-side only) | `http://127.0.0.1:8080` (`GET /health` → ok) |
-| Frontend process | `velora-frontend-preview-31b92b02` — `next start` (production build) via `npm run start --workspace=@velora/web -- --port 3102`, `VELORA_API_ORIGIN=http://127.0.0.1:8080` |
+| Frontend process | `velora-frontend-preview-31b92b02` — `next start` (production build) via `npm run start --workspace=@tiralta/web -- --port 3102`, `VELORA_API_ORIGIN=http://127.0.0.1:8080` |
 | API process | `velora-api-dev-99344fec` — `APP_ENV=development PERSISTENCE=memory JWT_SECRET=<dev-local> PORT=8080 API_ALLOWED_ORIGINS=<web+preview origins>` |
 | Demo credentials | `owner@velora.example` / `a-strong-password-123` (verified user, role `user`, plan `free`) |
 | Seeded demo data | account id `1` `حساب دمو` MT5 `#555888`; trade id `1` EURUSD buy |

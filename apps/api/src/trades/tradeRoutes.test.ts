@@ -9,7 +9,7 @@ import { createApp, listen } from "../kernel/server.js";
 import { AuthService } from "../auth/authService.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { JwtService } from "../auth/jwt.js";
 import { AccountService } from "../accounts/accountService.js";
 import { MemoryAccountStore } from "../accounts/memoryAccountStore.js";
@@ -40,7 +40,7 @@ async function withServer(
   const accountStore = new MemoryAccountStore();
   const auth = new AuthService({
     store: userStore,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     generateVerificationToken: () => {
       const t = `trades-test-verification-token-${Math.random().toString(36).slice(2)}-0123456789`;
@@ -128,7 +128,7 @@ test("TRADES HTTP: fail closed (503) when the capability is unconfigured", async
   const app = createApp({
     allowedOrigins: ["https://veloratrade.ir"],
     checks: { database: async () => "ok" as const },
-    auth: new AuthService({ store: new MemoryUserStore(), hasher: new VeloraHasher(), jwt: JwtService.create(SECRET),
+    auth: new AuthService({ store: new MemoryUserStore(), hasher: new TiraltaHasher(), jwt: JwtService.create(SECRET),
     mail: new LogMailProvider(), // explicit offline outbox — never a silent no-op
   }),
     // trades deliberately NOT configured

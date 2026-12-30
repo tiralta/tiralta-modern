@@ -1,7 +1,7 @@
 'use client';
 /*
  * Port of the legacy `data-velora-early` guard:
- *   VeloraData.requireSession('/login') on DOMContentLoaded and on bfcache
+ *   TiraltaData.requireSession('/login') on DOMContentLoaded and on bfcache
  *   `pageshow` restore. Renders the legacy loading screen while booting.
  */
 import React, { useEffect } from 'react';

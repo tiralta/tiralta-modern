@@ -3,7 +3,7 @@
 // an append-only trade_events row applied through the domain fold. This port is
 // the smallest justified surface for the capability — real PostgreSQL adapters
 // are Phase D; the PGlite store (db/tests) is in-wasm evidence only.
-import type { LedgerEventType, MutationActor } from "@velora/contracts";
+import type { LedgerEventType, MutationActor } from "@tiralta/contracts";
 
 export type TradeDirection = "buy" | "sell";
 export type TradeExitType = "tp" | "sl" | "manual" | "partial";

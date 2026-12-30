@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VELORA MODERN — operational retention executor ("the reaper").
+"""TIRALTA MODERN — operational retention executor ("the reaper").
 
 WHY THIS MODULE EXISTS
 ======================

@@ -59,7 +59,7 @@ function toStatus(v: unknown): ProvisioningStatus {
   const found = STATUSES.find((k) => k === s);
   if (found === undefined) {
     // No provider data and no secret can reach this message: `status` is a
-    // Velora-internal enum written only by this store.
+    // Tiralta-internal enum written only by this store.
     throw new Error(`provisioning_operations.status has an unknown value: ${s}`);
   }
   return found;

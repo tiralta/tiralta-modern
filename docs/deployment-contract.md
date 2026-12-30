@@ -19,7 +19,7 @@ Two different questions must not be conflated:
 | Variable | Role | Consumed by | Available to the deployment process? | Consumed by long-running app runtime? |
 |---|---|---|---|---|
 | `DATABASE_URL` | `app_readwrite` | `apps/api/src/server-main.ts` (API/worker runtime) | Yes | **Yes** |
-| `MIGRATION_DATABASE_URL` | `velora_migrator`, with `?options=-c%20role%3Dvelora_owner` | `db/migrate.ts` only | Yes | **No** |
+| `MIGRATION_DATABASE_URL` | `velora_migrator`, with `?options=-c%20role%3Dtiralta_owner` | `db/migrate.ts` only | Yes | **No** |
 | `ADMIN_DATABASE_URL` | bootstrap/superuser | `db/provision.ts` only | **No — never supplied** | **No — never** |
 
 - **`DATABASE_URL` — runtime credential.** The only database credential the

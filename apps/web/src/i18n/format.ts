@@ -88,7 +88,7 @@ export function fmtDecimal(
 /**
  * Money as Legacy displays it: 2 dp with an EXPLICIT sign (`+493.50`, `-252.50`).
  *
- * Legacy used `VeloraLocale.currency(v, 'USD', { minimumFractionDigits: 2,
+ * Legacy used `TiraltaLocale.currency(v, 'USD', { minimumFractionDigits: 2,
  * maximumFractionDigits: 2, signDisplay: 'always' })`. The one deliberate
  * difference: no currency SYMBOL. Modern aggregates across accounts that may hold
  * different currencies (`accounts.currency` is per account), and printing "USD"

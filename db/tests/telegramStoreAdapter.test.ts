@@ -290,13 +290,13 @@ test("the channel mirror is bound per owner+chat and can post a given trade only
       [bob],
     );
     const bobTradeId = String(bobTradeRows[0]!["id"]);
-    const bound = await h.store.upsertChannel({ userId: alice, chatId: "-100123", title: "Velora Journal", chatType: "channel", status: "ACTIVE", canPost: true, at: T0 });
+    const bound = await h.store.upsertChannel({ userId: alice, chatId: "-100123", title: "Tiralta Journal", chatType: "channel", status: "ACTIVE", canPost: true, at: T0 });
     assert.equal(bound.canPost, true);
 
     // Rebinding the same chat reopens the SAME row rather than creating a second.
     await h.store.revokeChannel(alice, "-100123", at(1));
     assert.equal(await h.store.findActiveChannel(alice), null, "a revoked channel is not active");
-    const rebound = await h.store.upsertChannel({ userId: alice, chatId: "-100123", title: "Velora Journal", chatType: "channel", status: "ACTIVE", canPost: true, at: at(2) });
+    const rebound = await h.store.upsertChannel({ userId: alice, chatId: "-100123", title: "Tiralta Journal", chatType: "channel", status: "ACTIVE", canPost: true, at: at(2) });
     assert.equal(rebound.id, bound.id, "one row per (owner, chat) — not one per binding episode");
     assert.equal(await h.store.revokeChannel(alice, "-100999", at(3)), false, "revoking a chat the user never bound is a no-op");
 
@@ -391,7 +391,7 @@ test("a prepared post is claimed once, approved only for its exact bytes, and pu
     const bob = await h.user("post-bob@example.com");
     const { rows: chRows } = await h.engine.query(
       `INSERT INTO telegram_channels (user_id, chat_id, title, chat_type, status, can_post, verified_at)
-       VALUES ($1::bigint, -100123, 'Velora Journal', 'channel', 'ACTIVE', true, now()) RETURNING id::text AS id`,
+       VALUES ($1::bigint, -100123, 'Tiralta Journal', 'channel', 'ACTIVE', true, now()) RETURNING id::text AS id`,
       [alice],
     );
     const channelId = String(chRows[0]!["id"]);
@@ -498,7 +498,7 @@ test("an image file id is written WITH the transition and can never be wiped by 
     const alice = await h.user("img@example.com");
     const { rows: chRows } = await h.engine.query(
       `INSERT INTO telegram_channels (user_id, chat_id, title, chat_type, status, can_post, verified_at)
-       VALUES ($1::bigint, -100777, 'Velora Images', 'channel', 'ACTIVE', true, now()) RETURNING id::text AS id`,
+       VALUES ($1::bigint, -100777, 'Tiralta Images', 'channel', 'ACTIVE', true, now()) RETURNING id::text AS id`,
       [alice],
     );
     const channelId = String(chRows[0]!["id"]);

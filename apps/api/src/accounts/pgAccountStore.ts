@@ -234,7 +234,7 @@ export class PgAccountStore implements AccountStore {
   }
 
   /**
-   * OD-MP-1: bind a provider account id to an OWNED Velora account.
+   * OD-MP-1: bind a provider account id to an OWNED Tiralta account.
    *
    * The `metaapi_account_id IS NULL` predicate (when expectUnbound) is the
    * compare-and-set: two concurrent binders both pass application checks, but
@@ -267,7 +267,7 @@ export class PgAccountStore implements AccountStore {
       return rows.length === 0 ? null : mapAccount(rows[0]!);
     } catch (err) {
       // The UNIQUE index is global by design (OD-MP-1 / migration 0013): one
-      // MetaAPI account can back exactly one Velora account, across all users.
+      // MetaAPI account can back exactly one Tiralta account, across all users.
       if (isUniqueViolation(err, "trading_accounts_metaapi_unique")) {
         throw new AccountBindingConflictError();
       }

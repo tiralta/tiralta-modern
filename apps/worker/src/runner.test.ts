@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { MemoryQueue } from "./queue/memoryQueue.js";
 import { WorkerRunner } from "./runner.js";
-import type { JobDescriptor } from "@velora/contracts";
+import type { JobDescriptor } from "@tiralta/contracts";
 
 let now = 0;
 const clock = { nowMs: () => now };

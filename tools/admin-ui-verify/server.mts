@@ -28,7 +28,7 @@
 import { createApp, listen } from "../../apps/api/src/kernel/server.js";
 import { AuthService } from "../../apps/api/src/auth/authService.js";
 import { MemoryUserStore } from "../../apps/api/src/auth/memoryUserStore.js";
-import { VeloraHasher } from "../../apps/api/src/auth/hashing.js";
+import { TiraltaHasher } from "../../apps/api/src/auth/hashing.js";
 import { JwtService } from "../../apps/api/src/auth/jwt.js";
 import { LogMailProvider } from "../../apps/api/src/mail/logMailProvider.js";
 import { FixedWindowRateLimiter } from "../../apps/api/src/ratelimits/rateLimiter.js";
@@ -120,7 +120,7 @@ const audit = new MemoryAuditStore();
 const verificationTokens: string[] = [];
 const auth = new AuthService({
   store: users,
-  hasher: new VeloraHasher(),
+  hasher: new TiraltaHasher(),
   jwt: JwtService.create("admin-ui-verify-local-secret-0123456789abcdef"),
   generateVerificationToken: () => {
     const token = `rig-verify-${Math.random().toString(36).slice(2)}-0123456789`;
@@ -130,7 +130,7 @@ const auth = new AuthService({
   mail: new LogMailProvider(),
 });
 const ownershipStore = new MemoryOwnershipStore();
-const ownership = new OwnershipService({ ownership: ownershipStore, users, hasher: new VeloraHasher(), audit });
+const ownership = new OwnershipService({ ownership: ownershipStore, users, hasher: new TiraltaHasher(), audit });
 const adminUsers = new AdminUserService({
   store: users,
   audit,

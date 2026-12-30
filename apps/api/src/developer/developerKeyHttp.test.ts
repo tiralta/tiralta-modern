@@ -19,7 +19,7 @@ import { createApp, listen, type ApiConfig } from "../kernel/server.js";
 import { AuthService } from "../auth/authService.js";
 import { JwtService } from "../auth/jwt.js";
 import { sessionTokenFor } from "../auth/sessionTokenFixture.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { AccountService } from "../accounts/accountService.js";
@@ -65,7 +65,7 @@ async function withServer(fn: (h: Harness) => Promise<void>): Promise<void> {
   const lookup = new MemoryDeveloperKeyLookup();
   const auth = new AuthService({
     store: userStore,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     mail: new LogMailProvider(),
   });

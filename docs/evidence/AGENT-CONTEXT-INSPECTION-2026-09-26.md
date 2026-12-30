@@ -1,4 +1,4 @@
-# VELORA — Agent Context System: Pre-Implementation Inspection Report
+# TIRALTA — Agent Context System: Pre-Implementation Inspection Report
 
 > **Evidence note (2026-09-26).** This is the verbatim inspection report of
 > 2026-09-26 that preceded ADR-017, committed per the session-artifact
@@ -19,10 +19,10 @@
 
 ---
 
-# VELORA — Agent Context System: Pre‑Implementation Inspection Report
+# TIRALTA — Agent Context System: Pre‑Implementation Inspection Report
 
 **Date:** 2026‑09‑26 (Asia/Tehran)
-**Session scope:** Inspection only — inventory the existing agent/governance structure in `veloratrade/velora-modern` (and the legacy reference), determine what to reuse and what to add for a persistent Agent Context / Current Project Status system. **No migration fixes, no repo commits, no implementation in this pass.**
+**Session scope:** Inspection only — inventory the existing agent/governance structure in `tiralta/tiralta-modern` (and the legacy reference), determine what to reuse and what to add for a persistent Agent Context / Current Project Status system. **No migration fixes, no repo commits, no implementation in this pass.**
 **Method:** Fresh clone of both repositories; working‑tree + full git‑history search; read of every governance/status/evidence artifact.
 **Evidence tags:** `VERIFIED` (confirmed from source this session) · `NOT PROVEN` · `OWNER DECISION REQUIRED` — per the vocabulary in `velora-modern/AGENTS.md`.
 
@@ -45,7 +45,7 @@ Both repositories are at their audit baselines with clean trees, so **now is the
 
 ## 2. Repository state verified this session
 
-| Item | Modern (`velora-modern`) | Legacy (`veloratrade`) |
+| Item | Modern (`tiralta-modern`) | Legacy (`veloratrade`) |
 |---|---|---|
 | HEAD | `ffcb0e976147c753493532188a598ecb5de8d06d` (2026‑09‑24, merge PR #7) | `edede313280f2f0e298f5ccbf5bbdd4d676c80bd` (2026‑09‑14, merge PR #140) |
 | Equals audit baseline? | **YES** (`VERIFIED` via `git ls-remote` before clone) | **YES** |
@@ -58,7 +58,7 @@ Both repositories are at their audit baselines with clean trees, so **now is the
 
 ## 3. Inventory — what exists
 
-### 3.1 Modern repository (`velora-modern` @ `ffcb0e9`)
+### 3.1 Modern repository (`tiralta-modern` @ `ffcb0e9`)
 
 **Agent entry points**
 
@@ -216,4 +216,4 @@ Rule to encode: `RECORDED_RUNTIME` **decays to `NOT_VERIFIED` (stale)** when the
 
 ---
 
-*Inspection performed 2026‑09‑26 on fresh clones: `velora-modern` @ `ffcb0e9`, `veloratrade` @ `edede31` (both `VERIFIED` equal to the audit baselines). This report is a session artifact; per F‑9's proposed rule it should itself become a committed evidence record when the Agent Context system lands.*
+*Inspection performed 2026‑09‑26 on fresh clones: `tiralta-modern` @ `ffcb0e9`, `veloratrade` @ `edede31` (both `VERIFIED` equal to the audit baselines). This report is a session artifact; per F‑9's proposed rule it should itself become a committed evidence record when the Agent Context system lands.*

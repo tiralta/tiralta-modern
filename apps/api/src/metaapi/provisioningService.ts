@@ -337,7 +337,7 @@ export class MetaApiProvisioningService {
 
     // Provider deletion FIRST when requested: if it fails we stop, leaving the
     // binding intact and the state recoverable. Unbinding first would strand a
-    // provider account we could no longer identify from Velora.
+    // provider account we could no longer identify from Tiralta.
     let providerAccountDeleted = false;
     if (deleteProvider) {
       const token = this.deps.platformToken();

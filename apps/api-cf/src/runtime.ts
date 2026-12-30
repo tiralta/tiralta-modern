@@ -214,7 +214,7 @@ export function createFetch(
       config = buildApiConfig(env, pool).config;
     } catch (error) {
       // A boot refusal is a CONFIGURATION answer, not a crash. The finding CODES are public
-      // information (they are documented in `@velora/contracts`); the environment VALUES that
+      // information (they are documented in `@tiralta/contracts`); the environment VALUES that
       // produced them are not and never appear here.
       if (error instanceof BootError) {
         const codes = error.findings.filter((f) => f.severity === "BLOCK").map((f) => f.code);

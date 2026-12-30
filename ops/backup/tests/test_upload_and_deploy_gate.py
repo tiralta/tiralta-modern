@@ -41,7 +41,7 @@ def good_evidence(payload: bytes = PAYLOAD, env: str = "staging") -> dict:
         "storage_status": "NONE",
         "stored_at": None,
         "release_tag": None,
-        "backup_repo": "veloratrade/velora-backups",
+        "backup_repo": "tiralta/tiralta-backups",
     }
 
 

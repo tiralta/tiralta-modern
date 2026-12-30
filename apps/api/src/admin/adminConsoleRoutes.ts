@@ -40,8 +40,8 @@
 // capability → 503, no token → 401, no permission → 403. The permission names are
 // Legacy's own (overview.view / analytics.view / system.health.view / audit.view /
 // users.view / users.manage_status / users.verify_email).
-import { fail, ok } from "@velora/contracts";
-import { canAct, type AuthorityContext, type Permission } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
+import { canAct, type AuthorityContext, type Permission } from "@tiralta/contracts";
 import { AuthError } from "../auth/authService.js";
 import type { AdminUserService } from "../auth/adminUserService.js";
 import type { AdminConsoleService } from "./adminConsoleService.js";

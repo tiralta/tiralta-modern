@@ -4,7 +4,7 @@
 
 | Field | Value |
 |---|---|
-| Workflow run | `34731411400` — https://github.com/veloratrade/velora-modern/actions/runs/34731411400 |
+| Workflow run | `34731411400` — https://github.com/tiralta/tiralta-modern/actions/runs/34731411400 |
 | Workflow | `postgres-evidence` (dispatch-only, test-only) |
 | Event / ref | `workflow_dispatch` on `reconcile/foundation-first` |
 | Commit under test (`head_sha`) | `cad84f35c56cdbef0ef9371ab04612fda300448f` |

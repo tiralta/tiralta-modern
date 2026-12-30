@@ -1,5 +1,5 @@
 {
-  "name": "@velora/web-edge-cf",
+  "name": "@tiralta/web-edge-cf",
   "version": "0.1.0",
   "private": true,
   "type": "module",

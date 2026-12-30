@@ -16,7 +16,7 @@ import {
   ACHIEVEMENTS,
   unlockAchievement,
   type AchievementStore,
-} from "@velora/domain";
+} from "@tiralta/domain";
 import type { NotificationService } from "./notificationService.js";
 
 export interface FirstTradeNotifierDeps {

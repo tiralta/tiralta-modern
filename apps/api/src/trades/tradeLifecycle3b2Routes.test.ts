@@ -13,7 +13,7 @@ import { createApp, listen } from "../kernel/server.js";
 import { AuthService } from "../auth/authService.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { JwtService } from "../auth/jwt.js";
 import { AccountService } from "../accounts/accountService.js";
 import { MemoryAccountStore } from "../accounts/memoryAccountStore.js";
@@ -44,7 +44,7 @@ async function withServer(
   const tradeStore = new MemoryTradeStore();
   const auth = new AuthService({
     store: userStore,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     generateVerificationToken: () => {
       const t = `trades-3b2-verification-token-${Math.random().toString(36).slice(2)}-0123456789`;

@@ -520,12 +520,12 @@ test("STRATEGIES regression (inc 5): strategyTag contract — free-form journal 
   const found = (await svc.searchTrades(OWNER, { q: "ICT" })) as { items: unknown[] };
   assert.equal(found.items.length, 1);
   // every strategyTag mutation is a JOURNALING_EDITED event; replay reproduces it
-  const { fold } = await import("@velora/domain");
+  const { fold } = await import("@tiralta/domain");
   const events = store.eventLog().filter((e) => e.tradeId === id).map((e, i) => {
-    const payload = e.payload as { event: import("@velora/domain").LedgerEvent };
+    const payload = e.payload as { event: import("@tiralta/domain").LedgerEvent };
     const ev = { ...payload.event, id: `r-${i}` };
     if (ev.type === "TRADE_CREATED") ev.trade = { ...ev.trade, id };
-    return ev as import("@velora/domain").LedgerEvent;
+    return ev as import("@tiralta/domain").LedgerEvent;
   });
   const { state } = fold(events);
   assert.equal(state!.journaling.strategy, "ICT #2026 — FVG/ OB"); // final value derives from the log
@@ -560,12 +560,12 @@ test("journal integration script (authorization step 8): create → read → edi
   assert.equal(journalEvents.length, 1);
   assert.equal(journalEvents[0]!.actor, "user");
   // 6+7. replay: the projection is derivable from the event stream (memory adapter)
-  const { fold } = await import("@velora/domain");
+  const { fold } = await import("@tiralta/domain");
   const replayEvents = store.eventLog().map((e, i) => {
-    const payload = e.payload as { event: import("@velora/domain").LedgerEvent };
+    const payload = e.payload as { event: import("@tiralta/domain").LedgerEvent };
     const ev = { ...payload.event, id: `replay-${i}` };
     if (ev.type === "TRADE_CREATED") ev.trade = { ...ev.trade, id };
-    return ev as import("@velora/domain").LedgerEvent;
+    return ev as import("@tiralta/domain").LedgerEvent;
   });
   const { state } = fold(replayEvents);
   assert.equal(state!.journaling.notes, "journal edit");

@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { MemoryUserStore } from "./memoryUserStore.js";
 import { AuthError } from "./authService.js";
 import { AdminUserService } from "./adminUserService.js";
-import type { AppRole } from "@velora/contracts";
+import type { AppRole } from "@tiralta/contracts";
 import type { AppRoleName } from "./userStore.js";
 import { MemoryAuditStore } from "./memoryAuditStore.js";
 

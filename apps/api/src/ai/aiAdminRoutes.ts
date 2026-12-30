@@ -39,7 +39,7 @@
 // `configured`, `source` and, for the relay, the HOST — never the URL, never the
 // token, never a key.
 
-import { fail, ok, canAct, type AuthorityContext, type Permission } from "@velora/contracts";
+import { fail, ok, canAct, type AuthorityContext, type Permission } from "@tiralta/contracts";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";
 import { capabilityAbsent, forbidden, unauthenticated } from "../routes/responses.js";
 import { AI_PROVIDER_NAMES, isAiProvider, type AiCatalogProvider } from "./aiCatalog.js";

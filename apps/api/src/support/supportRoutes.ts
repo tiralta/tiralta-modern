@@ -24,8 +24,8 @@
 // capability `support.tickets.view` / `support.tickets.manage` (Legacy:
 // `communication.view` / `communication.reply`, granted to BOTH `admin` and
 // `super_admin` — verified in api/src/Auth/Role.php lines 107-108 and 130-131).
-import { fail, ok } from "@velora/contracts";
-import { canAct } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
+import { canAct } from "@tiralta/contracts";
 import { SupportError, type SupportService } from "./supportService.js";
 import { capabilityAbsent, forbidden, notFound, unauthenticated } from "../routes/responses.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";

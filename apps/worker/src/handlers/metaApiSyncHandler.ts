@@ -15,7 +15,7 @@
 // and never sees a broker login, an investor password, credential ciphertext,
 // or CREDENTIAL_MASTER_KEY.
 import type { Pool } from "pg";
-import type { MetaApiDeal, MetaApiSyncPayload, NormalizedFill, SyncErrorCode } from "@velora/contracts";
+import type { MetaApiDeal, MetaApiSyncPayload, NormalizedFill, SyncErrorCode } from "@tiralta/contracts";
 import type { QueuedJob } from "../queue/QueuePort.js";
 import { ClassifiedError, classifyError, type WorkerErrorCode } from "../observability/safeError.js";
 import { fetchHistoryDeals } from "./../metaapi/historyDealsClient.js";

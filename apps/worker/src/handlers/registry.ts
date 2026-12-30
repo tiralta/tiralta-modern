@@ -13,7 +13,7 @@
 //   - typed payloads          → handlers declare a SafeJobPayload shape
 //   - secrets structurally
 //     discouraged in payloads → SafeJobPayload permits only flat scalars
-import type { JobDescriptor, SafeJobPayload } from "@velora/contracts";
+import type { JobDescriptor, SafeJobPayload } from "@tiralta/contracts";
 import type { QueuedJob } from "../queue/QueuePort.js";
 
 /**

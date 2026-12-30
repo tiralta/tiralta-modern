@@ -31,9 +31,9 @@ import {
   type TelegramCallbackQuery,
   type TelegramMessage,
   type TelegramUpdate,
-} from "@velora/contracts";
+} from "@tiralta/contracts";
 import { JournalDraftError, type JournalApplicationService, type JournalDraftView } from "../journal/journalApplicationService.js";
-import { CHECKLIST_ITEMS, CHECKLIST_PROMPT_LINES, readLeadingChatDate, toLatinDigits } from "@velora/domain";
+import { CHECKLIST_ITEMS, CHECKLIST_PROMPT_LINES, readLeadingChatDate, toLatinDigits } from "@tiralta/domain";
 import {
   clamp,
   copyFor,
@@ -73,7 +73,7 @@ import {
   type MenuScreen,
 } from "./telegramMenus.js";
 import type { TelegramPendingFlow, TelegramPostPreferences, TelegramTemplateRecord } from "./telegramStore.js";
-import { TEMPLATE_BODY_LIMIT } from "@velora/domain";
+import { TEMPLATE_BODY_LIMIT } from "@tiralta/domain";
 import { effectiveRegistry, findTool, findToolIn, NO_TOOL_CAPABILITIES, planFromModel, resolveIntent,
   type ToolDefinition,
   type AgentDecision, type Plan, type ToolCapabilities } from "./telegramAgent.js";
@@ -89,7 +89,7 @@ import {
   type AgentToolCall,
 } from "../ai/aiAgentLoop.js";
 import { MAX_AGENT_TOOL_STEPS, telegramAgentLoopBudget } from "../ai/aiToolCatalog.js";
-import { BUILT_IN_TEMPLATES, builtinTemplate, inspectTemplate } from "@velora/domain";
+import { BUILT_IN_TEMPLATES, builtinTemplate, inspectTemplate } from "@tiralta/domain";
 
 /** The way back from a preview to the template list. */
 const backToTemplates = (copy: TelegramCopy): InlineKeyboardButton[] => [
@@ -548,7 +548,7 @@ export class TelegramBot {
       await this.safeSend(chatId, copy.onboardingUnavailable);
       return "handled";
     }
-    // A URL button, not a callback: the user leaves Telegram for the Velora
+    // A URL button, not a callback: the user leaves Telegram for the Tiralta
     // website, signs in there, and only then is a one-time linking link minted.
     // No credential is ever typed into this chat.
     await this.safeSend(chatId, clamp(`${stripTags(copy.onboardingTitle)}\n\n${copy.onboardingBody}`), {
@@ -2772,7 +2772,7 @@ ${copy.channelStandbyNow}`);
     // Before the "working…" message and before any model call: an analysis is the
     // single most expensive thing the bot does, and the limit must be visible in
     // what the user sees rather than hidden behind a spinner. The bucket is the
-    // TELEGRAM identity (passed in by the caller), never the Velora user id.
+    // TELEGRAM identity (passed in by the caller), never the Tiralta user id.
     if (!(await this.withinAnalyzeBudget(chatId, tgId, locale))) return "rejected";
     await this.safeSend(chatId, copy.analyzeWorking);
     const result = await this.deps.analysis.analyze(userId);

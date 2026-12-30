@@ -23,7 +23,7 @@
 // DELIBERATELY NOT IMPLEMENTED (out of scope by product decision): ownership
 // transfer, ownership deletion, successor selection, multiple owners, recovery
 // or emergency owner, any database backdoor.
-import type { PasswordHasher } from "@velora/domain";
+import type { PasswordHasher } from "@tiralta/domain";
 import { AuthError } from "./authService.js";
 import type { UserStore } from "./userStore.js";
 import type { AuditStore } from "./auditStore.js";

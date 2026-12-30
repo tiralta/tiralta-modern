@@ -33,7 +33,7 @@ COMMIT = "af3dd3e9d92840fdc79934c2d35ebdf9d872f399"
 REAL_EVIDENCE = {
     "asset_name": "db-backup-staging-20260916234730-330e0f248694.dump.gz",
     "backup_id": "db-backup-staging-20260916234730-330e0f248694",
-    "backup_repo": "veloratrade/velora-backups",
+    "backup_repo": "tiralta/tiralta-backups",
     "backup_type": "database",
     "created_at": "2026-09-16T23:47:30Z",
     "db_engine": "postgresql",
@@ -136,7 +136,7 @@ class TestRetentionNegatives(unittest.TestCase):
                 verification_status=STATE_INTEGRITY_VERIFIED,
                 storage_status=STORAGE_VERIFIED, stored_at=format_ts(when),
                 release_tag=f"db-backup-staging-{tag}",
-                backup_repo="veloratrade/velora-backups")
+                backup_repo="tiralta/tiralta-backups")
         a, b = rec("A", day0), rec("B", day0.replace(day=6))
         compute_chain([a, b], "staging", "database")
         return a, b, day0

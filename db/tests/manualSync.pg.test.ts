@@ -32,7 +32,7 @@ async function seedAccount(
   const suffix = Math.random().toString(36).slice(2);
   // `trading_accounts_metaapi_unique` makes the provider id a real unique key,
   // so each seeded account needs its own — the same constraint that guarantees
-  // one MetaAPI account belongs to one Velora account.
+  // one MetaAPI account belongs to one Tiralta account.
   const metaapiAccountId = linked ? `acct-${suffix}` : null;
   const u = await pool.query<{ id: string }>(
     `INSERT INTO users (email, password_hash, locale) VALUES ($1, 'x', 'en') RETURNING id`,

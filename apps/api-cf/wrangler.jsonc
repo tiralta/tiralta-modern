@@ -1,5 +1,5 @@
 {
-  // The Velora API on Cloudflare Workers — the SAME kernel the Node server runs, reached through
+  // The Tiralta API on Cloudflare Workers — the SAME kernel the Node server runs, reached through
   // `createRequestListener`. Staging only; there is no production configuration here.
   //
   // WHY A HYPERDRIVE BINDING AND NOT A CONNECTION STRING. Workers have no TCP stack. Hyperdrive

@@ -21,8 +21,8 @@ import {
   rescale as decimalRescale,
   toString as decimalToString,
   type MetricTrade,
-} from "@velora/domain";
-import { SCALES } from "@velora/contracts";
+} from "@tiralta/domain";
+import { SCALES } from "@tiralta/contracts";
 import type { AnalyticsStore, AnalyticsTradeRow } from "./analyticsStore.js";
 
 export interface AnalyticsWindow {

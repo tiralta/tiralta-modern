@@ -1,5 +1,5 @@
 'use client';
-/* Port of legacy `#veloraToast` behaviour: single toast, 2.6s auto-hide, ok/err variants. */
+/* Port of legacy `#tiraltaToast` behaviour: single toast, 2.6s auto-hide, ok/err variants. */
 import React, { createContext, useCallback, useContext, useRef, useState } from 'react';
 
 type Kind = 'ok' | 'err' | '';
@@ -23,7 +23,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={{ show }}>
       {children}
-      <div className={`velora-toast${visible ? ' show' : ''}${kind ? ` ${kind}` : ''}`} id="veloraToast" role="status" aria-live="polite">
+      <div className={`velora-toast${visible ? ' show' : ''}${kind ? ` ${kind}` : ''}`} id="tiraltaToast" role="status" aria-live="polite">
         {msg}
       </div>
     </Ctx.Provider>

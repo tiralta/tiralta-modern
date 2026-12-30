@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Velora pre-push secret-safety scan (public repository policy — D-06/ADR-010).
+# Tiralta pre-push secret-safety scan (public repository policy — D-06/ADR-010).
 # Exits non-zero on any finding.
 #
 # 2026-09-12 hardening (post-audit governance alignment):

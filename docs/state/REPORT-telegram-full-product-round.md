@@ -175,7 +175,7 @@ convenience. `TelegramPostService` reads user data through a `PostDataPort` brid
 
 ## 13. Tests — what was run, and what it caught
 
-Commands (all from `velora-modern/`):
+Commands (all from `tiralta-modern/`):
 
 ```
 TZ="Asia/Tehran" node node_modules/tsx/dist/cli.mjs --test apps/api/src/telegram/*.test.ts \

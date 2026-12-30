@@ -17,7 +17,7 @@ import { createApp, listen } from "../kernel/server.js";
 import { AuthService } from "../auth/authService.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { JwtService } from "../auth/jwt.js";
 import { MasterKey, MASTER_KEY_BYTES } from "../credentials/credentialCrypto.js";
 import { MemoryCredentialStore } from "../credentials/memoryCredentialStore.js";
@@ -113,7 +113,7 @@ async function withServer(
   const userStore = new MemoryUserStore();
   const auth = new AuthService({
     store: userStore,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(JWT_SECRET),
     generateVerificationToken: () => {
       const t = `prov-routes-verification-${Math.random().toString(36).slice(2)}-0123456789`;

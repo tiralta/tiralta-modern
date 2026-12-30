@@ -217,7 +217,7 @@ export interface OcrTradeFields {
 
 /**
  * A symbol is only read when the image LABELS it. Taking the first uppercase word
- * in an OCR dump would return the broker's name ("VELORA MARKETS") as the
+ * in an OCR dump would return the broker's name ("TIRALTA MARKETS") as the
  * instrument, which is exactly the kind of confident wrong answer this module
  * exists to avoid: a null symbol is honest, a guessed one becomes a trade.
  */

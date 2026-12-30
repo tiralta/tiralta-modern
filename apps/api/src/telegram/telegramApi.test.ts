@@ -203,7 +203,7 @@ test("buttons are sent in the shape Telegram accepts — url XOR callback_data",
   const api = new HttpTelegramBotApi(secret, t.impl as never);
   const sent = await api.sendMessage("555", "card", {
     replyToMessageId: "41",
-    inlineKeyboard: [[{ text: "تأیید", callbackData: "confirm:12" }], [{ text: "اتصال امن به Velora", url: "https://t.me/velora_bot?start=abc" }]],
+    inlineKeyboard: [[{ text: "تأیید", callbackData: "confirm:12" }], [{ text: "اتصال امن به Tiralta", url: "https://t.me/velora_bot?start=abc" }]],
   });
   assert.equal(sent.messageId, "77");
 
@@ -212,7 +212,7 @@ test("buttons are sent in the shape Telegram accepts — url XOR callback_data",
   assert.equal(payload["reply_to_message_id"], 41, "ids cross the wire as numbers, as the Bot API requires");
   const rows = (payload["reply_markup"] as { inline_keyboard: Record<string, unknown>[][] }).inline_keyboard;
   assert.deepEqual(rows[0]![0], { text: "تأیید", callback_data: "confirm:12" });
-  assert.deepEqual(rows[1]![0], { text: "اتصال امن به Velora", url: "https://t.me/velora_bot?start=abc" });
+  assert.deepEqual(rows[1]![0], { text: "اتصال امن به Tiralta", url: "https://t.me/velora_bot?start=abc" });
 });
 
 // ─────────────────────────────── sendPhoto ───────────────────────────────
@@ -225,14 +225,14 @@ test("sendPhoto posts the ref, the caption and the keyboard in one payload", asy
   const { calls, impl } = transport(() => ({ json: { ok: true, result: { message_id: 99 } } }));
   const api = new HttpTelegramBotApi(secret, impl as never);
   const sent = await api.sendPhoto("-100123", "AgACAWsAq8IAvAAAAgADaGVhZA", {
-    caption: "<b>VELORA</b> bias",
+    caption: "<b>TIRALTA</b> bias",
     disableNotification: true,
     inlineKeyboard: [[{ text: "Open", url: "https://app.veloratrade.ir/t/1" }, { text: "Edit", callbackData: "post_edit:1" }]],
   });
   assert.equal(sent.messageId, "99");
   const body = JSON.parse(String(calls[0]!.init!.body)) as Record<string, unknown>;
   assert.equal(body["photo"], "AgACAWsAq8IAvAAAAgADaGVhZA");
-  assert.equal(body["caption"], "<b>VELORA</b> bias");
+  assert.equal(body["caption"], "<b>TIRALTA</b> bias");
   assert.equal(body["parse_mode"], "HTML");
   assert.equal(body["disable_notification"], true);
   assert.deepEqual(body["reply_markup"], {

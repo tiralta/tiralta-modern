@@ -13,7 +13,7 @@ import {
   toolNames,
   validateArgs,
 } from "./telegramAgent.js";
-import { RATE_LIMIT_DEFAULTS } from "@velora/contracts";
+import { RATE_LIMIT_DEFAULTS } from "@tiralta/contracts";
 
 const plan = (text: string, locale: "fa" | "en" = "en") => resolveIntent(text, locale);
 

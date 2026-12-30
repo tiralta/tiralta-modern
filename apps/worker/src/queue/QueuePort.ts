@@ -3,7 +3,7 @@
 // deterministic worker-semantics tests. Redis remains OUT until an ADR-007
 // trigger fires (multi-node shared state / 500-1000 jobs-sustained / measured
 // cache / pub-sub) — swapping the implementation must not touch the runner.
-import type { JobDescriptor } from "@velora/contracts";
+import type { JobDescriptor } from "@tiralta/contracts";
 
 export interface QueuedJob<P = unknown> {
   id: string;

@@ -22,8 +22,8 @@
 // from an explicit field list, so a future column added to UserRecord cannot
 // silently reach an API response.
 import { createHash, randomBytes } from "node:crypto";
-import { normalizeRole, type AppRole } from "@velora/contracts";
-import type { PasswordHasher } from "@velora/domain";
+import { normalizeRole, type AppRole } from "@tiralta/contracts";
+import type { PasswordHasher } from "@tiralta/domain";
 import { AuthError } from "./authService.js";
 import type { DeviceRecord, SessionRecord, UserRecord, UserStore, AppRoleName } from "./userStore.js";
 import type { AuditStore, AuditEntry, AuditTx } from "./auditStore.js";

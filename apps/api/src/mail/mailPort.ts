@@ -5,7 +5,7 @@
 //     provider is introduced and no provider is replaced.
 //   - The From identity is the C-09 external contract, verified against the
 //     Legacy reference (api/src/Core/Mailer.php RESEND_FROM):
-//       'VELORA TRADE <no-reply@veloratrade.ir>'
+//       'TIRALTA TRADE <no-reply@veloratrade.ir>'
 //   - Secrets are ENVIRONMENT-MANAGED ONLY. No key, token, or credential is
 //     ever accepted as a literal in this repository, logged, or placed in an
 //     error message (§7 security requirements).
@@ -16,7 +16,7 @@
 // state or account existence through a thrown error or a differing status code.
 
 /** Fixed sender identity — external contract C-09 (do not parameterize). */
-export const MAIL_FROM = "VELORA TRADE <no-reply@veloratrade.ir>";
+export const MAIL_FROM = "TIRALTA TRADE <no-reply@veloratrade.ir>";
 
 /**
  * Fixed reply-to identity — Legacy `Mailer::sendResend` set reply_to on every

@@ -1,4 +1,4 @@
-# Codespaces / local test environment for Velora Modern.
+# Codespaces / local test environment for Tiralta Modern.
 #
 # ⚠️ TEST-ONLY. Every value below is a development/test placeholder — no real
 # secrets, no production credentials, no production claims. This stack runs the
@@ -21,7 +21,7 @@ services:
       context: .
       dockerfile: Dockerfile
     volumes:
-      - ..:/workspaces/velora-modern:cached
+      - ..:/workspaces/tiralta-modern:cached
     environment:
       DATABASE_URL: ${DATABASE_URL:-postgres://${POSTGRES_USER:-velora_dev}:${POSTGRES_PASSWORD:-dev_password}@postgres:5432/${POSTGRES_DB:-velora_dev}}
       MIGRATION_DATABASE_URL: ${MIGRATION_DATABASE_URL:-postgres://${POSTGRES_USER:-velora_dev}:${POSTGRES_PASSWORD:-dev_password}@postgres:5432/${POSTGRES_DB:-velora_dev}}

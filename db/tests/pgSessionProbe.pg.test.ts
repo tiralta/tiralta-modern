@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { prepareDatabase } from "./support/pgTestDb.ts";
 import { PgUserStore } from "../../apps/api/src/auth/pgUserStore.ts";
 import { AuthService } from "../../apps/api/src/auth/authService.ts";
-import { VeloraHasher } from "../../apps/api/src/auth/hashing.ts";
+import { TiraltaHasher } from "../../apps/api/src/auth/hashing.ts";
 import { JwtService } from "../../apps/api/src/auth/jwt.ts";
 import { LogMailProvider } from "../../apps/api/src/mail/logMailProvider.ts";
 import type { Pool } from "pg";
@@ -30,7 +30,7 @@ async function harness(): Promise<{ pool: Pool; users: PgUserStore; auth: AuthSe
   const users = new PgUserStore(pool);
   const auth = new AuthService({
     store: users,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     mail: new LogMailProvider(),
   });

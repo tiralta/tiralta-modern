@@ -7,7 +7,7 @@ import { createApp, listen } from "../kernel/server.js";
 import { AuthService } from "../auth/authService.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { JwtService } from "../auth/jwt.js";
 import { AccountService } from "./accountService.js";
 import { MemoryAccountStore } from "./memoryAccountStore.js";
@@ -31,7 +31,7 @@ async function withServer(
   const plans = new Map<string, string>();
   const auth = new AuthService({
     store: new MemoryUserStore(),
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     generateVerificationToken: () => {
       const t = `accounts-test-verification-token-${Math.random().toString(36).slice(2)}-0123456789`;
@@ -248,7 +248,7 @@ test("ACCOUNTS HTTP: provider-bypass prevention — quota counts across MANUAL/M
 test("ACCOUNTS HTTP: routes fail closed (503) when the capability is unconfigured", async () => {
   const auth = new AuthService({
     store: new MemoryUserStore(),
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     mail: new LogMailProvider(), // explicit offline outbox — never a silent no-op
   });

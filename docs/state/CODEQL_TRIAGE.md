@@ -1,4 +1,4 @@
-# CodeQL triage — velora-modern (main @ dfc8866)
+# CodeQL triage — tiralta-modern (main @ dfc8866)
 
 **Scope note:** CodeQL is NOT part of the CI `verify` gate
 (`npx tsc -b ...`, `node tools/run-tests.mjs`, `npm run test:migrations`,

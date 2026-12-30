@@ -10,7 +10,7 @@
 // PGlite identity suite remains separate, in-wasm evidence — never real-PG
 // proof (Phase D evidence policy).
 import type { Pool } from "pg";
-import { normalizeRole } from "@velora/contracts";
+import { normalizeRole } from "@tiralta/contracts";
 import { poolQuery, withTransaction, isUniqueViolation, iso, isoOrNull, type QueryFn } from "../persistence/pg.js";
 import type { AuditWrite } from "./auditStore.js";
 import type {

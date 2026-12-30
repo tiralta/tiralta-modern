@@ -3,7 +3,7 @@
 // THE PROBLEM THIS SOLVES
 //   The worker previously logged `err.message` verbatim. That is safe for an
 //   internal `new Error("boom")`, but an integration error can embed the
-//   request that produced it — including a broker password Velora forwarded to
+//   request that produced it — including a broker password Tiralta forwarded to
 //   a provider. A single unscrubbed message is enough to write a user's
 //   credential into a durable log.
 //

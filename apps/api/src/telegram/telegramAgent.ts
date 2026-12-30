@@ -25,7 +25,7 @@
 //   the help text does not advertise it. That is the whole difference between "not configured yet"
 //   and "the bot lied".
 
-import type { TemplateLocale } from "@velora/domain";
+import type { TemplateLocale } from "@tiralta/domain";
 
 // ─────────────────────────────── tools ───────────────────────────────
 export type ToolEffect = "read" | "write" | "external";

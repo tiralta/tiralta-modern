@@ -3,7 +3,7 @@
 /* ---- legacy <style> block 0 (e90259d4) ---- */
 
   /* ============================================================
-     VELORA DASHBOARD — طراحی سطح جهانی
+     TIRALTA DASHBOARD — طراحی سطح جهانی
      الهام: Linear · Vercel (سایدبار و تایپوگرافی)
             TradingView · Bloomberg (کارت‌های KPI و نمودار)
             Binance (جدول معاملات) · Revolut (کارت حساب)
@@ -335,7 +335,7 @@
 
 /* ---- legacy <style> block 1 (63ccc7b5) ---- */
 
-/* VELORA Nebula Grid — visual layer, functions and IDs remain untouched */
+/* TIRALTA Nebula Grid — visual layer, functions and IDs remain untouched */
 .pg-intelligence{--bg:#070707;--bg2:#0a0a0c;--card:rgba(12,12,15,.45);--card2:rgba(27,25,22,.42);--border:rgba(255,255,255,.20);--gold:#c99c45;--gold-l:#f5ead0;--gold-d:#a77a18;--txt:#f9f7f2;--muted:#b3b6bd;--faint:#8790a0;--green:#65e2a6;--red:#ff8e98}
 .pg-intelligence{background:radial-gradient(circle at 9% 28%,#3a352c55,transparent 33%),radial-gradient(circle at 82% 21%,#4e352555,transparent 31%),radial-gradient(circle at 60% 88%,#c28d1d66,transparent 35%),#070707;color:var(--txt)}
 .pg-intelligence:before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f5d46a 1px,transparent 1.3px);background-size:84px 84px,137px 137px;background-position:10px 8px,48px 60px}.pg-intelligence .bgfx{display:none}.pg-intelligence .shell{z-index:1;gap:18px;padding:22px;direction:rtl}.pg-intelligence .sidebar, .pg-intelligence .panel, .pg-intelligence .kpi, .pg-intelligence .topbar{background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(8,8,10,.27) 55%,rgba(211,174,65,.10));border:1px solid rgba(255,255,255,.30);border-top-color:rgba(255,255,255,.62);box-shadow:0 28px 78px #000b,inset 0 1px rgba(255,255,255,.40),inset -16px -12px 42px rgba(214,174,67,.07);backdrop-filter:blur(42px) saturate(120%)}

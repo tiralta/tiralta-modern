@@ -43,7 +43,7 @@ export function BrandLogo() {
       <div className="logo-mark">
         <LogoMarkSvg />
       </div>
-      <span className="logo-txt">VELORA</span>
+      <span className="logo-txt">TIRALTA</span>
     </Link>
   );
 }

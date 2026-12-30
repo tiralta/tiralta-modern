@@ -1,4 +1,4 @@
-# VELORA-MODERN — Threat Model (Phase 0)
+# TIRALTA-MODERN — Threat Model (Phase 0)
 
 Scope: the modern system as designed in ADR-001…010. Existing controls cited
 are the VERIFIED PHP-era controls (they inform parity, not adequacy).

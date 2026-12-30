@@ -7,7 +7,7 @@ import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { MemoryUserStore } from "./memoryUserStore.js";
 import { MemoryOwnershipStore } from "./memoryOwnershipStore.js";
-import { VeloraHasher } from "./hashing.js";
+import { TiraltaHasher } from "./hashing.js";
 import { AuthError } from "./authService.js";
 import {
   OwnershipService,
@@ -31,7 +31,7 @@ async function fixture(): Promise<Fixture> {
   const svc = new OwnershipService({
     ownership,
     users,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     now: () => NOW,
     audit: new MemoryAuditStore(),
   });
@@ -45,7 +45,7 @@ async function seed(
   role: AppRoleName = "admin",
   opts: { verified?: boolean; status?: string } = {},
 ): Promise<string> {
-  const hasher = new VeloraHasher();
+  const hasher = new TiraltaHasher();
   const u = await users.createUser({
     email,
     passwordHash: await hasher.hash(PASSWORD),

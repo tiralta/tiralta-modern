@@ -7,14 +7,14 @@
 //   EVERY BUTTON MUST PARSE BACK INTO A KNOWN ACTION.
 //
 // That is the difference between a navigable menu and a decorative one. A `callbackData` that the
-// closed vocabulary in `@velora/contracts` does not recognise is a dead tap in production, and it is
+// closed vocabulary in `@tiralta/contracts` does not recognise is a dead tap in production, and it is
 // invisible to the type system (`InlineKeyboardButton.callbackData` is a string). So every screen is
 // walked here and each payload is fed back through `parseCallbackData`, then checked against the set
 // of actions this bot actually routes. `telegramBot.test.ts` proves the handlers run; this file proves
 // the buttons can reach them.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CALLBACK_ACTIONS, MENU_TARGETS, parseCallbackData } from "@velora/contracts";
+import { CALLBACK_ACTIONS, MENU_TARGETS, parseCallbackData } from "@tiralta/contracts";
 import { copyFor } from "./telegramCopy.js";
 import {
   TEMPLATES_PER_PAGE,

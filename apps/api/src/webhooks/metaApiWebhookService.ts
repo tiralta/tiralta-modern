@@ -3,7 +3,7 @@
 // ============================================================
 // CAPABILITY (what the product needs, not what PHP wrote)
 // ============================================================
-// A broker-side event (a deal opening/closing/modifying) must reach Velora
+// A broker-side event (a deal opening/closing/modifying) must reach Tiralta
 // promptly, must be impossible to forge, must not be replayable, and must be
 // recorded even when the rest of the system is degraded, so nothing is lost.
 //
@@ -38,7 +38,7 @@
 // The response keeps the Legacy field names (account_id/inserted/skipped/fills)
 // so an existing caller does not break, and adds `sync` to report what was
 // actually requested.
-import { WEBHOOK_SOURCES, syncWindow, type WebhookResult } from "@velora/contracts";
+import { WEBHOOK_SOURCES, syncWindow, type WebhookResult } from "@tiralta/contracts";
 import type { WebhookEventStore } from "./webhookStore.js";
 import type { SyncTrigger } from "./syncTrigger.js";
 import {
@@ -105,7 +105,7 @@ export interface MetaApiWebhookDeps {
    * without a restart. `null` ⇒ fail-closed 503 (never a silent accept).
    */
   readonly secret: () => string | null;
-  /** Resolve a Velora account by its provider identifier. Null when unknown. */
+  /** Resolve a Tiralta account by its provider identifier. Null when unknown. */
   readonly resolveAccount: (metaapiAccountId: string) => Promise<WebhookAccountRef | null>;
   /** Mark the account as awaiting sync (durable, survives a lost queue). */
   readonly markSyncPending: (accountId: string) => Promise<void>;
@@ -263,7 +263,7 @@ export class MetaApiWebhookService {
 
     // ---- 8. Ask for the trades this event implies --------------------------
     // Unknown account is ACCEPTED and recorded (Legacy parity: account_id null,
-    // no error) — a provider retry storm must not be provoked by a Velora-side
+    // no error) — a provider retry storm must not be provoked by a Tiralta-side
     // mapping gap, and the event stays available for later reconciliation.
     let sync: "requested" | "deferred" | "unknown-account" = "unknown-account";
     if (account !== null) {

@@ -1,6 +1,6 @@
 'use client';
 /*
- * App sidebar — ported from the legacy `<aside id="veloraSidebar">` markup
+ * App sidebar — ported from the legacy `<aside id="tiraltaSidebar">` markup
  * shared by every app page (dashboard/trades/accounts/profile/...).
  * Item order, i18n keys, avatar block, logout button and admin-only hiding
  * are preserved.
@@ -47,7 +47,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
     e.preventDefault();
     const fa = locale === 'fa';
     const yes = await confirmDialog(
-      fa ? 'آیا می‌خواهید از حساب VELORA خارج شوید؟' : 'Do you want to sign out of your VELORA account?',
+      fa ? 'آیا می‌خواهید از حساب TIRALTA خارج شوید؟' : 'Do you want to sign out of your TIRALTA account?',
       { title: fa ? 'خروج از حساب' : 'Sign out', confirm: fa ? 'خروج' : 'Sign out', cancel: fa ? 'انصراف' : 'Cancel' },
     );
     if (yes) {
@@ -58,11 +58,11 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
 
   return (
     <>
-      <aside className={`sidebar${open ? ' drawer-open' : ''}`} id="veloraSidebar">
+      <aside className={`sidebar${open ? ' drawer-open' : ''}`} id="tiraltaSidebar">
         <div className="sb-logo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt="V" src="/velora-logo.svg" />
-          <span>VELORA</span>
+          <span>TIRALTA</span>
         </div>
         <nav className="sb-nav">
           {NAV_ITEMS.map((item) => {
@@ -182,7 +182,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
           </button>
         </div>
       </aside>
-      <div className={`sidebar-overlay${open ? ' open' : ''}`} id="veloraSidebarOverlay" onClick={onClose} />
+      <div className={`sidebar-overlay${open ? ' open' : ''}`} id="tiraltaSidebarOverlay" onClick={onClose} />
     </>
   );
 }

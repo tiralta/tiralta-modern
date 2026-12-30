@@ -426,11 +426,11 @@ test("PG D5 P16: no unnecessary privileges — PUBLIC cannot CREATE in schema pu
     const su = await pool.query(
       "SELECT bool_or(rolsuper) AS any_super FROM pg_roles WHERE rolname = ANY($1)", [ROLES],
     );
-    assert.equal(su.rows[0].any_super, false, "no Velora role may be a superuser");
+    assert.equal(su.rows[0].any_super, false, "no Tiralta role may be a superuser");
     const createdb = await pool.query(
       "SELECT bool_or(rolcreatedb OR rolcreaterole) AS any_admin FROM pg_roles WHERE rolname = ANY($1)", [ROLES],
     );
-    assert.equal(createdb.rows[0].any_admin, false, "no Velora role may hold CREATEDB/CREATEROLE");
+    assert.equal(createdb.rows[0].any_admin, false, "no Tiralta role may hold CREATEDB/CREATEROLE");
   } finally { await close(); }
 });
 

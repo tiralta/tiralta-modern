@@ -12,8 +12,8 @@
 // re-litigated here.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { TelegramUpdate } from "@velora/contracts";
-import { TELEGRAM_UPDATE_JOB_CLASS } from "@velora/contracts";
+import type { TelegramUpdate } from "@tiralta/contracts";
+import { TELEGRAM_UPDATE_JOB_CLASS } from "@tiralta/contracts";
 import {
   MemoryTelegramUpdateQueue,
   buildTelegramUpdateDescriptor,

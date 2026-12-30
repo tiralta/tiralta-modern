@@ -1,8 +1,8 @@
 // Deterministic in-memory QueuePort implementation — test/DEV ONLY.
 // Implements the same semantics the pg-boss adapter targets: idempotency-key
 // dedupe, backoff scheduling, lease expiry reclaim, DLQ after max attempts.
-import type { JobDescriptor } from "@velora/contracts";
-import { computeBackoffMs, shouldDeadLetter } from "@velora/domain";
+import type { JobDescriptor } from "@tiralta/contracts";
+import { computeBackoffMs, shouldDeadLetter } from "@tiralta/domain";
 import type { QueuePort, QueuedJob } from "./QueuePort.js";
 
 export interface TestClock {

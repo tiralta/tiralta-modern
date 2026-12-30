@@ -15,8 +15,8 @@
 // collapses to one job; the next hour is a new job. Because the recompute itself
 // is a pure function of the ledger, re-running is not merely safe — it is the
 // mechanism by which a corrected or deleted trade reaches the pre-aggregates.
-import { DEFAULT_JOB_POLICIES } from "@velora/contracts";
-import type { SafeJobDescriptor } from "@velora/contracts";
+import { DEFAULT_JOB_POLICIES } from "@tiralta/contracts";
+import type { SafeJobDescriptor } from "@tiralta/contracts";
 import type { QueuePort } from "../queue/QueuePort.js";
 import { ANALYTICS_RECOMPUTE_JOB_CLASS } from "../handlers/analyticsRecomputeHandler.js";
 import { DEFAULT_WINDOW_DAYS, type AggregateQuery } from "../analytics/dailyRecompute.js";

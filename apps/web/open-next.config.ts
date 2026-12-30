@@ -1,4 +1,4 @@
-// OpenNext configuration for the Velora admin panel on Cloudflare Workers.
+// OpenNext configuration for the Tiralta admin panel on Cloudflare Workers.
 //
 // WHAT THIS ADAPTER IS. `@opennextjs/cloudflare` is Cloudflare's own supported path for running an
 // unmodified Next.js app in a Worker: it builds the app with `next build`, then emits a Worker

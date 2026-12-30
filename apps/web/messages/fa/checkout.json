@@ -26,7 +26,7 @@
     "pages.checkout.p05.rial_body": "درگاه امن ریالی برای کاربران ایران",
     "pages.checkout.p05.rial_result": "درگاه ریالی امن در مرحلهٔ بعد برای شما باز می‌شود.",
     "pages.checkout.p05.rial_title": "پرداخت ریالی آنلاین",
-    "pages.checkout.p05.title": "تکمیل اشتراک حرفه‌ای — VELORA",
+    "pages.checkout.p05.title": "تکمیل اشتراک حرفه‌ای — TIRALTA",
     "surface.billingOff": "صورتحساب روی این استقرار تنظیم نشده است (BILLING_NOT_CONFIGURED).",
     "surface.loginRequired": "برای ادامه باید وارد شوید.",
     "surface.providerNote": "پرداخت در Modern از طریق درگاه امن ارائه‌دهنده (Stripe) انجام می‌شود. روش‌های ریالی و رمزارزی Legacy به هیچ ارائه‌دهنده‌ای متصل نیستند و صرفاً برای پاریته واژگان حفظ شده‌اند."

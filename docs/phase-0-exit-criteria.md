@@ -1,4 +1,4 @@
-# VELORA-MODERN — Phase 0 Exit Criteria
+# TIRALTA-MODERN — Phase 0 Exit Criteria
 
 Phase 1 (any application code) begins only after every mandatory gate is PASS.
 **Never manufacture a PASS** — missing evidence = BLOCKED; owner-owned choices =
@@ -13,7 +13,7 @@ OWNER DECISION REQUIRED.
 | D-03 | ADR-001 rounding | **Accepted — half-even** for new currency computations; bcmath-equivalent parity for historical recomputation; decimal-only; golden vectors mandatory. |
 | D-04 | ADR-005 Argon2id | **Accepted — m=19456 KiB, t=2, p=1**; rehash-on-login; change/reset → Argon2id; bcrypt `$2y$` proof = Phase 1 gate. |
 | D-05 | ADR-008 webhook tolerance | **Accepted — ±5 minutes**, configurable per source. |
-| D-06 | Repository visibility | **REVISED — KEEP `velora-modern` PUBLIC** (owner decision, 2026-08-29). Public visibility is intentional and owner-approved — not a blocker. Agent does not change visibility. Secret-safety scan (2026-08-29): zero findings; a pre-push secret-safety scan remains a standing gate before every push. Push still requires explicit owner authorization. |
+| D-06 | Repository visibility | **REVISED — KEEP `tiralta-modern` PUBLIC** (owner decision, 2026-08-29). Public visibility is intentional and owner-approved — not a blocker. Agent does not change visibility. Secret-safety scan (2026-08-29): zero findings; a pre-push secret-safety scan remains a standing gate before every push. Push still requires explicit owner authorization. |
 | D-07 | Parity target date | **Accepted — 2027-03-31** (owner decision, recorded verbatim; not reinterpreted, extended, or changed). |
 | D-08 | Kill criterion | **Accepted** (text below). |
 | D-09 | Hosting validation | **AUTHORIZED** — evidence gathering only; no infrastructure provisioning/modification. Status stays BLOCKED until evidence complete. |
@@ -94,7 +94,7 @@ Migration / Cutover (docs/migration-strategy.md)
 ```
 
 **Production-host status (2026-08-31):** «No production host currently exists for
-`velora-modern`. This is a planning/infrastructure decision, not a failed
+`tiralta-modern`. This is a planning/infrastructure decision, not a failed
 validation result.» Gate 3B stays BLOCKED until a real candidate production host
 exists; dev/staging evidence must never be counted as production evidence.
 

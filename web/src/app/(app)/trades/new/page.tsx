@@ -3,7 +3,7 @@
  * Ported from legacy trades/new/index.html (markup + 3 inline scripts).
  * API: GET /api/v1/trades/symbols (integration gap G2 — not in modern API yet;
  * failure falls back to the built-in list exactly as legacy), POST /api/v1/trades.
- * Time evidence: raw wall-clock text only (VeloraTime.buildTimeEvidence port,
+ * Time evidence: raw wall-clock text only (TiraltaTime.buildTimeEvidence port,
  * no tz conversion in the browser).
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -55,7 +55,7 @@ function readStars(): string[] {
 }
 function writeStars(list: string[]) { try { localStorage.setItem('velora_starred_symbols', JSON.stringify(list)); } catch { /* ignore */ } }
 
-/* VeloraTime.toRawWallText / buildTimeEvidence (no tz math) */
+/* TiraltaTime.toRawWallText / buildTimeEvidence (no tz math) */
 function toRawWallText(value: unknown): string | null {
   if (value == null) return null;
   let s = String(value).trim();

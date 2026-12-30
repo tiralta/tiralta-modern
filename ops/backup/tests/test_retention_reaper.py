@@ -70,7 +70,7 @@ def meta(backup_id, environment="staging", backup_type="database", *, stored,
         "storage_status": storage,
         "release_tag": backup_id,
         "asset_name": f"{backup_id}.dump.gz",
-        "backup_repo": "veloratrade/velora-backups",
+        "backup_repo": "tiralta/tiralta-backups",
     }
     doc.update(extra)
     return doc

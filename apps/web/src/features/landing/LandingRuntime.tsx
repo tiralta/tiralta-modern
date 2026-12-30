@@ -204,7 +204,7 @@ export function LandingRuntime() {
         nf.hidden = true;
         ok.hidden = false;
         try {
-          (window as unknown as { VeloraSound?: { play: (k: string) => void } }).VeloraSound?.play("success");
+          (window as unknown as { TiraltaSound?: { play: (k: string) => void } }).TiraltaSound?.play("success");
         } catch {}
       });
     }

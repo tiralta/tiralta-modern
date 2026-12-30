@@ -17,13 +17,13 @@ import assert from "node:assert/strict";
 import { createApp, listen } from "../kernel/server.js";
 import { AuthService } from "../auth/authService.js";
 import { JwtService } from "../auth/jwt.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { FixedWindowRateLimiter } from "../ratelimits/rateLimiter.js";
 import { MemoryRateLimitStore } from "../ratelimits/memoryRateLimitStore.js";
 import { MemoryAchievementStore } from "../notifications/notificationStores.js";
-import { ACHIEVEMENTS, buildAchievementMetadata } from "@velora/domain";
+import { ACHIEVEMENTS, buildAchievementMetadata } from "@tiralta/domain";
 
 const JWT_SECRET = "achievements-routes-test-secret-0123456789abcdef";
 
@@ -43,7 +43,7 @@ async function withServer(
   const achievements = new MemoryAchievementStore();
   const auth = new AuthService({
     store,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(JWT_SECRET),
     generateVerificationToken: () => {
       const t = `ach-verification-${Math.random().toString(36).slice(2)}-0123456789`;

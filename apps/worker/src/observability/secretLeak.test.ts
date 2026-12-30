@@ -17,7 +17,7 @@ import {
   safeFailureEvent,
 } from "./safeError.js";
 import { allowedLogFields, safeLogFields } from "./safeLog.js";
-import type { JobDescriptor } from "@velora/contracts";
+import type { JobDescriptor } from "@tiralta/contracts";
 import { fetchHistoryDeals } from "../metaapi/historyDealsClient.js";
 import { buildSyncDescriptor } from "../scheduler/syncScheduler.js";
 

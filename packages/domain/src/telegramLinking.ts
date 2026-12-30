@@ -14,10 +14,10 @@
 //   2. Usage is consumed atomically by the STORE (a conditional UPDATE); this
 //      module only decides whether the attempt is even admissible. There is no
 //      check-then-use sequence any caller could reorder into a race.
-//   3. A Velora account has at most one live Telegram identity, and a Telegram
-//      identity belongs to at most one Velora account. Re-linking the SAME pair
+//   3. A Tiralta account has at most one live Telegram identity, and a Telegram
+//      identity belongs to at most one Tiralta account. Re-linking the SAME pair
 //      is idempotent success, not an error — the user did nothing wrong.
-import type { TelegramLinkState } from "@velora/contracts";
+import type { TelegramLinkState } from "@tiralta/contracts";
 
 /** The observable state of a Telegram identity, as the database stores it. */
 export interface LinkIdentityView {
@@ -86,9 +86,9 @@ export const LINK_REFUSAL_CODES = [
   "TOKEN_ALREADY_CONSUMED",
   /** Revoked by the user (a newer flow superseded it, or an explicit cancel). */
   "TOKEN_REVOKED",
-  /** This Telegram identity is already linked to a DIFFERENT Velora account. */
+  /** This Telegram identity is already linked to a DIFFERENT Tiralta account. */
   "IDENTITY_LINKED_TO_OTHER_ACCOUNT",
-  /** This Velora account already has a DIFFERENT live Telegram identity. */
+  /** This Tiralta account already has a DIFFERENT live Telegram identity. */
   "ACCOUNT_ALREADY_LINKED",
   /** Nothing to unlink: the identity is not linked to this account. */
   "NOT_LINKED",
@@ -123,7 +123,7 @@ export function evaluateLinkAdmission(input: {
   readonly telegramUserId: string;
   /** The Telegram user id of THIS account's live identity, or null when none. */
   readonly accountLiveTelegramUserId: string | null;
-  /** The Velora user id owning this Telegram identity's live link, or null. */
+  /** The Tiralta user id owning this Telegram identity's live link, or null. */
   readonly identityLiveLinkUserId: string | null;
 }): { readonly ok: true; readonly idempotent: boolean } | { readonly ok: false; readonly code: LinkRefusalCode } {
   // Order matters: the idempotent case is checked first, because "already linked

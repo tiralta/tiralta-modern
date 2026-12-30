@@ -32,7 +32,7 @@
 // recorded as metadata only and the entry still saves. Wiring attachments is a
 // deployment step, not a behaviour change.
 import type { Pool } from "pg";
-import type { TelegramUpdate } from "@velora/contracts";
+import type { TelegramUpdate } from "@tiralta/contracts";
 import { poolQuery } from "../persistence/pg.js";
 import { PgTelegramStore } from "./pgTelegramStore.js";
 import { HttpTelegramBotApi } from "./telegramApi.js";
@@ -40,7 +40,7 @@ import { TelegramLinkService } from "./telegramLinkService.js";
 import { TelegramBot } from "./telegramBot.js";
 import { TelegramPostService } from "./telegramPostService.js";
 import { bannerRasterizer } from "./bannerRaster.js";
-import { BANNER_WIDTH } from "@velora/domain";
+import { BANNER_WIDTH } from "@tiralta/domain";
 import { createPostDataPort } from "./telegramPostPort.js";
 import { resolveTelegramConfig } from "./telegramConfig.js";
 import { PgAuditStore } from "../auth/pgAuditStore.js";

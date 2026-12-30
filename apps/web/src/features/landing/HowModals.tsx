@@ -91,7 +91,7 @@ export function HowModals({ copy }: { copy: HowCopy }) {
     document.addEventListener("keydown", onKey);
     // Play sound if available (same as Legacy).
     try {
-      (window as unknown as { VeloraSound?: { play: (k: string) => void } }).VeloraSound?.play("modal");
+      (window as unknown as { TiraltaSound?: { play: (k: string) => void } }).TiraltaSound?.play("modal");
     } catch {}
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);

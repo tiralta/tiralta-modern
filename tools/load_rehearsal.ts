@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// VELORA MODERN — LEGACY LOAD REHEARSAL (MG-DATA-MIGRATION, PLT-02/PLT-04).
+// TIRALTA MODERN — LEGACY LOAD REHEARSAL (MG-DATA-MIGRATION, PLT-02/PLT-04).
 //
 // WHAT IT IS
 //   The executable cutover rehearsal: A-gates on the export, an id-preserving
@@ -38,8 +38,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, basename } from "node:path";
 import { createEngine, migrate } from "../db/migrate.ts";
-import { computePnl } from "@velora/domain";
-import { currencyParity, legacyRMultiple, rMultipleParity, LEGACY_ROUNDING_MODE } from "@velora/domain";
+import { computePnl } from "@tiralta/domain";
+import { currencyParity, legacyRMultiple, rMultipleParity, LEGACY_ROUNDING_MODE } from "@tiralta/domain";
 import { runAgates, moneyTotals, decimalSum, decimalSubtract, parseCsv, type Decisions } from "./lib/legacyLoadGates.ts";
 import { interpretNaiveInstant } from "./lib/legacyTimeTransform.ts";
 

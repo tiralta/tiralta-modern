@@ -14,8 +14,8 @@
 // `trade_events`. It NEVER reads `user_credentials` (the worker holds
 // REVOKE ALL on it) and never handles a credential, ciphertext, or key.
 import type { Pool, PoolClient } from "pg";
-import { positionGroupKey } from "@velora/domain";
-import type { NormalizedFill, SyncErrorCode } from "@velora/contracts";
+import { positionGroupKey } from "@tiralta/domain";
+import type { NormalizedFill, SyncErrorCode } from "@tiralta/contracts";
 import { reconcilePositions } from "./positionReconciler.js";
 
 export interface SyncAccount {

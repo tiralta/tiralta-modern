@@ -21,7 +21,7 @@
 // D-4 — PROVIDER PROFIT IS AUTHORITATIVE
 //   `profit` is carried through verbatim as a decimal string. It is never
 //   recomputed, never adjusted, and never replaced by a locally derived value.
-import type { MetaApiDeal, NormalizedFill } from "@velora/contracts";
+import type { MetaApiDeal, NormalizedFill } from "@tiralta/contracts";
 
 /**
  * Offset-explicit iff the value ends with `Z` or a numeric ±HH:MM offset.

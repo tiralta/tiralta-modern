@@ -91,7 +91,7 @@ export const TELEGRAM_CONFIG_ENV = {
   /** `secret_token` presented by Telegram on every webhook delivery. SECRET. */
   webhookSecret: "TELEGRAM_WEBHOOK_SECRET",
   /**
-   * Base URL of the Velora web application used for the onboarding button.
+   * Base URL of the Tiralta web application used for the onboarding button.
    * Falls back to APP_ORIGIN (ADR-013) — never a hardcoded production URL.
    */
   appUrl: "VELORA_APP_URL",

@@ -26,8 +26,8 @@
 //     the two surfaces cannot drift apart.
 import { AuthError } from "../auth/authService.js";
 import type { AdminUserService } from "../auth/adminUserService.js";
-import type { AuthorityContext } from "@velora/contracts";
-import { canAct } from "@velora/contracts";
+import type { AuthorityContext } from "@tiralta/contracts";
+import { canAct } from "@tiralta/contracts";
 import type {
   AdminConsoleStore,
   ConsoleSecurityEventRow,

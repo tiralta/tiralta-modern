@@ -80,7 +80,7 @@ async function main() {
     return result.drift && checkMode ? 1 : 0;
   }
 
-  console.log(`VELORA environment verification (${mode})`);
+  console.log(`TIRALTA environment verification (${mode})`);
   console.log(`  database : ${database}`);
   console.log(`  server   : ${result.identity.version}`);
   console.log(`  user     : ${result.identity.dbUser}`);

@@ -1,5 +1,5 @@
 {
-  "name": "velora-modern",
+  "name": "tiralta-modern",
   "private": true,
   "workspaces": [
     "packages/*",

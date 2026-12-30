@@ -27,14 +27,14 @@
 
 - `npm exec tsc -- -p apps/web/tsconfig.json --noEmit` → 0
 - `npm exec tsc -- -p apps/api/tsconfig.json --noEmit` → 0
-- `npm run build --workspace=@velora/web` → 0 (35 ƒ routes)
+- `npm run build --workspace=@tiralta/web` → 0 (35 ƒ routes)
 - `node tools/run-tests.mjs` → 804/804 ALL TEST FILES PASSED
 - `bash tools/secret-scan.sh` → PASS (0 findings)
 - Playwright final audit (definitive, post-`8e66bbd`) → 0 CSP violations; anon/protected redirects correct; all fa/en titles+shell correct; lang/dir correct; no overflow @1440/1024/820/390/375; localStorage = marker only; refresh_token HttpOnly Lax; 1×refresh per authed load
 
 ## Live processes (dev evidence environment)
 
-- Web: `npm run start --workspace=@velora/web -- --port 3102` with `VELORA_API_ORIGIN=http://127.0.0.1:8080`
+- Web: `npm run start --workspace=@tiralta/web -- --port 3102` with `VELORA_API_ORIGIN=http://127.0.0.1:8080`
 - API: `APP_ENV=development PERSISTENCE=memory JWT_SECRET=… PORT=8080 npx tsx apps/api/src/server-main.ts`
 - E2E login (dev): `owner@velora.example` / `a-strong-password-123` (created via dev-gated `POST /api/v1/debug/create-verified-user`)
 
@@ -54,12 +54,12 @@ R1 (login password policy), R2 (trustedProxyCidrs), R8 (markets/news/support pub
 git checkout feat/web-full-frontend
 npm ci
 npm exec tsc -- -p apps/web/tsconfig.json --noEmit
-npm run build --workspace=@velora/web
+npm run build --workspace=@tiralta/web
 node tools/run-tests.mjs
 bash tools/secret-scan.sh
 # local demo:
 APP_ENV=development PERSISTENCE=memory JWT_SECRET=dev-local-jwt-secret-32chars-long-1234 PORT=8080 npx tsx apps/api/src/server-main.ts &
-VELORA_API_ORIGIN=http://127.0.0.1:8080 npm run start --workspace=@velora/web -- --port 3102 &
+VELORA_API_ORIGIN=http://127.0.0.1:8080 npm run start --workspace=@tiralta/web -- --port 3102 &
 ```
 
 ## Git safety recap

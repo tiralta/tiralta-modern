@@ -205,7 +205,7 @@ export default function SettingsPage() {
                 </button>
                 {(state === "NOT_LINKED" || state === "LINK_REVOKED" || state === "LINK_EXPIRED" || state === "LINK_ERROR") && status.bot.deepLinkAvailable ? (
                   <button className="btn-primary" onClick={() => void onConnect()} disabled={busy !== ""}>
-                    {t("telegram.connect", null, "🔐 Secure connection to Velora")}
+                    {t("telegram.connect", null, "🔐 Secure connection to Tiralta")}
                   </button>
                 ) : null}
                 {state === "LINKED" ? (

@@ -1,4 +1,4 @@
-# VELORA-MODERN — External Contract Inventory (Frozen Tier)
+# TIRALTA-MODERN — External Contract Inventory (Frozen Tier)
 
 Per ADR-006: only externally meaningful contracts are listed. Internal PHP routes
 are deliberately absent. "Frozen?" = proposed classification for owner review.
@@ -13,9 +13,9 @@ are deliberately absent. "Frozen?" = proposed classification for owner review.
 | C-06 | Email verification link | `{frontend_url}/verify-email#token=<rawurlencoded>`; token single-use; removed from history post-click | AuthService (verified line) | YES | users' email clients | same URL shape + fragment semantics | link-format contract test + journey test | Medium (link-breaking = verification loss) |
 | C-07 | Password reset link | `{frontend_url}/reset-password#token=<...>`; single-use token | PasswordService (verified line) | YES | users' email clients | same shape | journey test | Medium |
 | C-08 | MetaApi webhook | `POST /api/v1/webhooks/metaapi`; public transport; HMAC verified in service; test route dev-only (prod 404) | controller + docs (verified) | YES (path + auth scheme) | MetaApi cloud | ADR-008 pipeline; same path + HMAC scheme; header details verified in Phase 2 | signature/replay vectors + dedupe | Medium (secret rotation window) |
-| C-09 | Email From identity | fixed `VELORA TRADE <no-reply@veloratrade.ir>`; Resend transport; 7 templates, CID icons | live-verified suites | YES (identity) | mailbox providers (reputation!) | same From + templates (rebuilt as code) | template contract tests (ported assertions) | Medium (deliverability reputation) |
+| C-09 | Email From identity | fixed `TIRALTA TRADE <no-reply@veloratrade.ir>`; Resend transport; 7 templates, CID icons | live-verified suites | YES (identity) | mailbox providers (reputation!) | same From + templates (rebuilt as code) | template contract tests (ported assertions) | Medium (deliverability reputation) |
 | C-10 | Response envelope | `{status, data…}` on all public/external endpoints | B-8 contract (verified) | YES (external tier only) | email clients' link targets, monitors | preserved on external tier | envelope shape assertions | Low |
-| C-11 | Content translation lookup | `POST /api/v1/content-translations/lookup` public | baseline §4 (verified) | ASSUMED Velora-UI-only — VERIFY; if 3rd-party consumers exist → freeze | Tiralta frontend (assumed) | redesignable unless verification finds consumers | classification test in Phase 1 | Low |
+| C-11 | Content translation lookup | `POST /api/v1/content-translations/lookup` public | baseline §4 (verified) | ASSUMED Tiralta-UI-only — VERIFY; if 3rd-party consumers exist → freeze | Tiralta frontend (assumed) | redesignable unless verification finds consumers | classification test in Phase 1 | Low |
 | C-12 | n8n article pipeline interface | n8n (approved+archived gate) → GitHub/site content | N8N_ARCHIVE_AGENT (verified docs) | YES (gate semantics) | n8n automation | Phase 3 adapter; approval authority stays n8n+human | gate tests (no auto-publish) | Medium (workflow rewiring) |
 | C-13 | GSC verification | verification file on origin | repo file (verified presence) | YES | Google Search Console | preserved on new origin | cutover checklist item | Low |
 | C-14 | Auth link expiry/limits | resend-verification 4/3600s etc. | baseline §4 (verified limits) | PARTIAL (limits as defaults, tunable) | users | carried as defaults | throttle parity tests | Low |

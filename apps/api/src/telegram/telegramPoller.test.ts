@@ -24,7 +24,7 @@ import assert from "node:assert/strict";
 import { TelegramPoller } from "./telegramPoller.js";
 import { TelegramUpdatePipeline } from "./telegramUpdatePipeline.js";
 import type { TelegramBot } from "./telegramBot.js";
-import type { TelegramUpdate } from "@velora/contracts";
+import type { TelegramUpdate } from "@tiralta/contracts";
 
 const message = (updateId: number, text = "/start"): TelegramUpdate => ({
   update_id: updateId,

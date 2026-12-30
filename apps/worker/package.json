@@ -1,13 +1,13 @@
 {
-  "name": "@velora/worker",
+  "name": "@tiralta/worker",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "main": "src/index.ts",
   "dependencies": {
-    "@velora/api": "0.1.0",
-    "@velora/contracts": "0.1.0",
-    "@velora/domain": "0.1.0",
+    "@tiralta/api": "0.1.0",
+    "@tiralta/contracts": "0.1.0",
+    "@tiralta/domain": "0.1.0",
     "pg": "^8.12.0",
     "pg-boss": "^10.1.0"
   },

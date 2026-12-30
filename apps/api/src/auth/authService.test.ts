@@ -1,11 +1,11 @@
 // AuthService unit tests — Phase C identity port (Remote-verified behavior).
-// Unit-level evidence with the REAL crypto stack (VeloraHasher + JwtService)
+// Unit-level evidence with the REAL crypto stack (TiraltaHasher + JwtService)
 // and an in-memory UserStore (the authorized local persistence boundary).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { AuthService, AuthError, ACCESS_TOKEN_TTL_SECONDS } from "./authService.js";
 import { MemoryUserStore } from "./memoryUserStore.js";
-import { VeloraHasher } from "./hashing.js";
+import { TiraltaHasher } from "./hashing.js";
 import { JwtService } from "./jwt.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 
@@ -35,7 +35,7 @@ interface TestHarness {
  */
 function _mailPortIsRequiredAtCompileTime(store: MemoryUserStore): void {
   // @ts-expect-error - mail is required; omitting it must not compile.
-  void new AuthService({ store, hasher: new VeloraHasher(), jwt: JwtService.create(SECRET) });
+  void new AuthService({ store, hasher: new TiraltaHasher(), jwt: JwtService.create(SECRET) });
 }
 void _mailPortIsRequiredAtCompileTime;
 
@@ -48,7 +48,7 @@ function makeService(overrides: { now?: () => Date } = {}): TestHarness {
   const service = new AuthService({
     store,
     mail,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     // JwtService clock is unix SECONDS; the service clock is a Date.
     jwt: JwtService.create(SECRET, {
       now: () => Math.floor((overrides.now ?? (() => new Date()))().getTime() / 1000),
@@ -88,7 +88,7 @@ test("C-41 register: dispatches EXACTLY ONE verification email to the new user",
   assert.equal(h.mail.outbox.length, 1, "registration must dispatch exactly one email");
   const msg = h.mail.lastTo("dispatch@velora.example");
   assert.ok(msg !== null, "the verification email must target the registered address");
-  assert.equal(msg.subject, "Verify your VELORA TRADE email address");
+  assert.equal(msg.subject, "Verify your TIRALTA TRADE email address");
 
   // The dispatched link must carry the SAME token the flow minted, and that
   // token must be the one the verification endpoint accepts.
@@ -126,7 +126,7 @@ test("C-41 register: a mail provider FAILURE never changes the registration outc
   };
   const svc = new AuthService({
     store,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     mail: throwing,
   });

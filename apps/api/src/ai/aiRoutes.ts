@@ -22,7 +22,7 @@
 // None of them returns an empty list that could be read as "the model found
 // nothing", and none of them invents content.
 
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";
 import { capabilityAbsent, unauthenticated } from "../routes/responses.js";
 import type { AiConfigStore } from "./aiConfigStore.js";

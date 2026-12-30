@@ -54,8 +54,8 @@
 // per instance.
 import { createHash } from "node:crypto";
 import type { IncomingMessage } from "node:http";
-import { fail, type AppRole } from "@velora/contracts";
-import { evaluateRateLimit, type RateLimitStore } from "@velora/domain";
+import { fail, type AppRole } from "@tiralta/contracts";
+import { evaluateRateLimit, type RateLimitStore } from "@tiralta/domain";
 import type { QueryFn } from "../persistence/pg.js";
 import type { RouteResult } from "../routes/types.js";
 

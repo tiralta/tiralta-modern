@@ -8,7 +8,7 @@
 //     breakeven = net == 0.
 //  2. win_rate = wins / (wins + losses) — **breakeven trades are excluded from
 //     the denominator**. A naive "wins / tradeCount" is a different number and
-//     is NOT what Velora has always reported.
+//     is NOT what Tiralta has always reported.
 //  3. profit_factor = grossProfit / grossLoss, where grossProfit sums the
 //     positive nets and grossLoss sums |negative nets|. When grossLoss is zero:
 //     the value is NULL (semantics: infinite / no losses) if there were any
@@ -22,7 +22,7 @@
 //  6. Rounding follows ADR-001 (money at currency scale, ratios at 4 dp).
 //     No value is ever produced as a JS float: every result is a decimal string.
 import * as D from "./decimal.js";
-import { SCALES, type RoundingMode } from "@velora/contracts";
+import { SCALES, type RoundingMode } from "@tiralta/contracts";
 
 /** One contributing trade, reduced to what the metrics need. */
 export interface MetricTrade {

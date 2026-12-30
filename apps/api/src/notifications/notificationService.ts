@@ -5,7 +5,7 @@
 //
 // WHAT LEGACY DOES (source-verified), and what this port preserves:
 //   - Ten email types assembled from the shared template + catalog copy
-//     (the assembly lives in @velora/domain/notifications — pure).
+//     (the assembly lives in @tiralta/domain/notifications — pure).
 //   - Preference gating EXACTLY where Legacy gated: welcome→'welcome',
 //     new-device→'security', first-trade→'trades', achievement→
 //     'achievements'. The six essential/security flows (verification,
@@ -35,7 +35,7 @@ import { fileURLToPath } from "node:url";
 import type {
   BuiltEmail,
   EmailLocale,
-} from "@velora/domain";
+} from "@tiralta/domain";
 import {
   buildAchievementEmail,
   buildAdminInviteEmail,
@@ -47,7 +47,7 @@ import {
   buildSupportReplyEmail,
   buildVerificationEmail,
   buildWelcomeEmail,
-} from "@velora/domain";
+} from "@tiralta/domain";
 import type { MailInlineImage, MailPort, MailResult } from "../mail/mailPort.js";
 import type { EmailNotificationLog, EmailEventType } from "./notificationStores.js";
 

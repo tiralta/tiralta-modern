@@ -8,7 +8,7 @@ import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { MemoryUserStore } from "./memoryUserStore.js";
 import { AuthError } from "./authService.js";
-import { VeloraHasher } from "./hashing.js";
+import { TiraltaHasher } from "./hashing.js";
 
 function testSha256(token: string): string {
   return createHash("sha256").update(token).digest("hex");
@@ -21,7 +21,7 @@ import {
   USER_STATUSES,
   ADMIN_USER_PAGE_SIZE_MAX,
 } from "./adminUserService.js";
-import type { AppRole } from "@velora/contracts";
+import type { AppRole } from "@tiralta/contracts";
 import type { UserRecord } from "./userStore.js";
 import { MemoryAuditStore } from "./memoryAuditStore.js";
 
@@ -52,7 +52,7 @@ async function seed(
 function makeService(store: MemoryUserStore): AdminUserService {
   return new AdminUserService({
     store,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     now: () => NOW,
     // No ownership is claimed in this suite: the resolver is stated EXPLICITLY
     // rather than omitted, so owner protection is deliberately inert here and
@@ -430,7 +430,7 @@ describe("3B-4 admin user service — listing", () => {
       const audit = new MemoryAuditStore();
       const svc = new AdminUserService({
         store,
-        hasher: new VeloraHasher(),
+        hasher: new TiraltaHasher(),
         now: () => NOW,
         getSystemOwnerUserId: async () => null,
         audit,
@@ -496,7 +496,7 @@ describe("3B-4 admin user service — listing", () => {
       const audit = new MemoryAuditStore();
       const svc = new AdminUserService({
         store,
-        hasher: new VeloraHasher(),
+        hasher: new TiraltaHasher(),
         now: () => new Date(),
         getSystemOwnerUserId: async () => null,
         audit,

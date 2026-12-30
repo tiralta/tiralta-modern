@@ -6,7 +6,7 @@
 // absence of secret material, and transactional correctness.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { VeloraHasher } from "./hashing.js";
+import { TiraltaHasher } from "./hashing.js";
 import { MemoryUserStore } from "./memoryUserStore.js";
 import { MemoryOwnershipStore } from "./memoryOwnershipStore.js";
 import { MemoryAuditStore } from "./memoryAuditStore.js";
@@ -37,7 +37,7 @@ async function seedUser(
   role: AppRoleName,
   opts: { status?: string; verified?: boolean } = {},
 ): Promise<string> {
-  const hasher = new VeloraHasher();
+  const hasher = new TiraltaHasher();
   const u = await store.createUser({
     email,
     passwordHash: await hasher.hash(PASSWORD),
@@ -70,7 +70,7 @@ function ownershipHarness(audit: AuditStore = new MemoryAuditStore()) {
   const service = new OwnershipService({
     ownership,
     users,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     now: () => NOW,
     audit,
   });

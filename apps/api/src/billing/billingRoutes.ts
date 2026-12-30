@@ -22,7 +22,7 @@
 // route answers 503 BILLING_NOT_CONFIGURED and the webhook ingestion path stays
 // fully testable on its own (it needs only the signing secret). Reported as
 // PARTIALLY_IMPLEMENTED + OWNER_DECISION_REQUIRED in the migration report.
-import { fail, ok } from "@velora/contracts";
+import { fail, ok } from "@tiralta/contracts";
 import { checkFreshness, hmacHex, signaturesMatch } from "../webhooks/signature.js";
 import { PLAN_FREE, SubscriptionService, type SubscriptionStore } from "./subscriptionService.js";
 import { capabilityAbsent, unauthenticated, validation } from "../routes/responses.js";

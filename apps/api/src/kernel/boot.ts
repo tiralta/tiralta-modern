@@ -20,7 +20,7 @@ import {
   type CanonicalOrigins,
   type EnvironmentName,
   type PersistenceKind,
-} from "@velora/contracts";
+} from "@tiralta/contracts";
 
 export interface BootFinding {
   readonly code: string;

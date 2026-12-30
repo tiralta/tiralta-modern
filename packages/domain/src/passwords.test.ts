@@ -1,7 +1,7 @@
 // Password policy tests — verifyAndRehash login-boundary policy (Phase B S5).
 // Unit-level: a scripted fake hasher isolates the POLICY (verification gate,
 // rehash decision, no-leak guarantees) from the crypto (proven separately in
-// apps/api with the real VeloraHasher).
+// apps/api with the real TiraltaHasher).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -61,7 +61,7 @@ test("unknown hash format: verification fails closed (never silent accept)", asy
   const h = new ScriptedHasher(true); // even a "working" verifier
   const r = await verifyAndRehash(h, "correct-password", "{crypt}not-a-known-format");
   // the fake hasher accepts, but the policy layer still never rehashes unknown
-  // formats without verification — and VeloraHasher.verify returns false for
+  // formats without verification — and TiraltaHasher.verify returns false for
   // unknown formats (proven in apps/api). Here we only assert the decision
   // inputs behave: identifyHash classifies unknown correctly.
   assert.equal(identifyHash("{crypt}not-a-known-format"), "unknown");

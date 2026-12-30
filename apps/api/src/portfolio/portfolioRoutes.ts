@@ -27,9 +27,9 @@
 // present. It never invents a 1:1 rate and never silently mixes currencies —
 // an unconvertible account is reported as such. Recorded in the report as
 // PARTIALLY_IMPLEMENTED (conversion depends on the FX ingestion job).
-import { fail, ok } from "@velora/contracts";
-import * as D from "@velora/domain";
-import { computeSummary, type MetricTrade } from "@velora/domain";
+import { fail, ok } from "@tiralta/contracts";
+import * as D from "@tiralta/domain";
+import { computeSummary, type MetricTrade } from "@tiralta/domain";
 import type { QueryFn } from "../persistence/pg.js";
 import { capabilityAbsent, unauthenticated, validation } from "../routes/responses.js";
 import type { ExtendedRouteContext, RouteResult } from "../routes/types.js";

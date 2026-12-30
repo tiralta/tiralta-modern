@@ -11,10 +11,10 @@ import { AuthService } from "../auth/authService.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
 import { sessionTokenFor } from "../auth/sessionTokenFixture.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { JwtService } from "../auth/jwt.js";
 import { AdminUserService } from "../auth/adminUserService.js";
-import type { AppRole } from "@velora/contracts";
+import type { AppRole } from "@tiralta/contracts";
 import { MemoryAuditStore } from "../auth/memoryAuditStore.js";
 
 const SECRET = "admin-users-routes-test-secret-0123456789"; // test-only
@@ -42,7 +42,7 @@ async function withServer(
   activeUsers = userStore;
   const auth = new AuthService({
     store: userStore,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     mail: new LogMailProvider(), // explicit offline outbox — never a silent no-op
   });

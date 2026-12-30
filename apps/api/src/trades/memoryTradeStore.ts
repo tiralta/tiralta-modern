@@ -10,7 +10,7 @@ import {
   TradeStoreError, TradeVersionConflictError, TradeOverAllocationError,
   type TradeFinancialRecompute,
 } from "./tradeStore.js";
-import * as D from "@velora/domain";
+import * as D from "@tiralta/domain";
 
 export class TradeNotFoundError extends TradeStoreError {}
 

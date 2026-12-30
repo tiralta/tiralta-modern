@@ -11,7 +11,7 @@ coverage/
 /tmp/
 
 # Backup artifacts (ADR-012 Amendment A): database dumps must NEVER enter Git.
-# Dumps live only in the private repo veloratrade/velora-backups as Release
+# Dumps live only in the private repo tiralta/tiralta-backups as Release
 # assets. Evidence JSON is small and secret-free, but the bytes never are.
 backup-artifacts/
 backups/

@@ -1,7 +1,7 @@
 // Journal application service (ADR-018).
 //
 // CLIENT-AGNOSTIC ON PURPOSE. Nothing in this file mentions Telegram, a chat id
-// or a bot: it takes an already-normalised draft and a resolved Velora user, and
+// or a bot: it takes an already-normalised draft and a resolved Tiralta user, and
 // it writes through the EXISTING `TradeService`. The bot is one caller; the web
 // journal, a future mobile client and a voice flow are others, and every one of
 // them inherits the same validation, the same ADR-002 ledger fold and the same
@@ -26,8 +26,8 @@ import {
   missingJournalFields,
   type JournalDraftFields,
   type JournalField,
-} from "@velora/domain";
-import { TELEGRAM_DRAFT_TTL_SECONDS } from "@velora/contracts";
+} from "@tiralta/domain";
+import { TELEGRAM_DRAFT_TTL_SECONDS } from "@tiralta/contracts";
 import {
   CHECKLIST_ITEMS,
   asStatTrade,
@@ -53,7 +53,7 @@ import {
   type DailyChecklist,
   type JournalStats,
   type ChecklistCoverageSummary,
-} from "@velora/domain";
+} from "@tiralta/domain";
 import { TradeError, type TradeService } from "../trades/tradeService.js";
 import { isTerminalTelegramDraftState } from "../telegram/telegramStore.js";
 import type {
@@ -847,7 +847,7 @@ export class JournalApplicationService {
    */
   /**
    * THE ONE DATE GRAMMAR FOR THIS COMMAND. There is deliberately no parsing here: the day a user
-   * names is resolved by `resolveChatDate` in `@velora/domain`, which /checklist and the journal's
+   * names is resolved by `resolveChatDate` in `@tiralta/domain`, which /checklist and the journal's
    * free-text extractor call as well. That shared contract is what stops `1405-07-27` from meaning
    * 2026-10-19 in one command and a 15th-century Gregorian day in another — the exact drift this
    * patch removes, and the reason the year floor no longer exists as a private constant here.

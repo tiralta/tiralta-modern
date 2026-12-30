@@ -53,7 +53,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
     // Legacy's own confirmation copy (public/locales/*.json @edede31) — the shell
     // used to hard-code this sentence here, which meant the EN shell could drift
     // from the catalog. The wording is Legacy's, not a Modern invention.
-    const ok = window.confirm(t("pages.dashboard.are.you.sure.you.want.to.logout.16e6ca9b", null, "مطمئن هستید که می‌خواهید از حساب VELORA خارج شوید؟"));
+    const ok = window.confirm(t("pages.dashboard.are.you.sure.you.want.to.logout.16e6ca9b", null, "مطمئن هستید که می‌خواهید از حساب TIRALTA خارج شوید؟"));
     if (ok) {
       await logout();
       window.location.replace(prefix + "/login");
@@ -62,7 +62,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
 
   return (
     <>
-      <aside className={`app-sidebar${open ? " drawer-open" : ""}`} id="veloraSidebar">
+      <aside className={`app-sidebar${open ? " drawer-open" : ""}`} id="tiraltaSidebar">
         <div className="sb-logo">
           <div className="sb-logo-mark" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 64 64">
@@ -76,7 +76,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
               <path d="M8 10L21 10L32 52L43 10L56 10L32 58Z" fill="url(#sbLgD)" />
             </svg>
           </div>
-          <span className="sb-logo-text">VELORA</span>
+          <span className="sb-logo-text">TIRALTA</span>
         </div>
         <nav className="sb-nav">
           {NAV.map((item) => {

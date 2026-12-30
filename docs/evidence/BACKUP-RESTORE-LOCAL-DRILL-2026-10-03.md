@@ -36,7 +36,7 @@ The producer → integrity evidence → gate → restore → recovery-verificati
 ## 4. What this does NOT claim
 
 - **No staging/production backup** — the Railway staging/production databases were never contacted (charter hard boundary).
-- **No official storage** — nothing was uploaded to `veloratrade/velora-backups`; `storage_status` remains honestly `NONE`; the re-hash in §2.3 is a local analog, not storage verification.
+- **No official storage** — nothing was uploaded to `tiralta/tiralta-backups`; `storage_status` remains honestly `NONE`; the re-hash in §2.3 is a local analog, not storage verification.
 - **No API-level health check** against the restored database (the runbook's `GET /health` step was not run — no API server was booted against the drill DB; row-level recovery is what this drill proves; the API-level check belongs to a staging drill).
 - **Not PG16; superuser role** (`velora_test`, not a least-privilege backup role).
 - RPO/RTO targets remain an owner decision; ADR-012 A.6 (wiring the gate into deploy) remains open.

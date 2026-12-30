@@ -156,7 +156,7 @@ export interface AccountStore {
 }
 
 /**
- * Raised when a MetaAPI account id is already bound to a different Velora
+ * Raised when a MetaAPI account id is already bound to a different Tiralta
  * account. Surfaces the global UNIQUE index as a domain outcome rather than a
  * raw SQLSTATE, so the route can answer 409 without inspecting driver errors.
  */

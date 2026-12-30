@@ -13,7 +13,7 @@ import { PgAuthEventStore } from "../../apps/api/src/auth/pgAuthEventStore.ts";
 import { PgUserStore } from "../../apps/api/src/auth/pgUserStore.ts";
 import { AuthService } from "../../apps/api/src/auth/authService.ts";
 import { JwtService } from "../../apps/api/src/auth/jwt.ts";
-import type { PasswordHasher } from "@velora/domain";
+import type { PasswordHasher } from "@tiralta/domain";
 import type { Pool } from "pg";
 
 const PG_URL = process.env.DATABASE_URL;

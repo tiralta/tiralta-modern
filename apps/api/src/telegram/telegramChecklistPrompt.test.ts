@@ -7,7 +7,7 @@
 // parser and against the domain's own canonical line list.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CHECKLIST_ITEMS, CHECKLIST_KEY_FOR_ITEM, CHECKLIST_PROMPT_LINES, parseChecklistText } from "@velora/domain";
+import { CHECKLIST_ITEMS, CHECKLIST_KEY_FOR_ITEM, CHECKLIST_PROMPT_LINES, parseChecklistText } from "@tiralta/domain";
 import { COPY, CHECKLIST_EXAMPLE_VALUES, renderChecklistPrompt } from "./telegramCopy.js";
 
 for (const locale of ["fa", "en"] as const) {

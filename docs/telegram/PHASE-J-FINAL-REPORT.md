@@ -183,7 +183,7 @@ and exactly one consumer may exist per bot. Full runbook:
 | Telegram bot with the specified menu and commands | IMPLEMENTED, TESTED, COMMITTED |
 | Telegram identity model (numeric id is the identity; username cosmetic) | IMPLEMENTED, TESTED, COMMITTED |
 | Secure linking: one-time token, expiry, replay protection | IMPLEMENTED, TESTED (incl. PGlite), COMMITTED |
-| Telegram-first onboarding with `[ 🔐 اتصال امن به Velora ]` | IMPLEMENTED, TESTED, COMMITTED |
+| Telegram-first onboarding with `[ 🔐 اتصال امن به Tiralta ]` | IMPLEMENTED, TESTED, COMMITTED |
 | Website-first linking via Settings → Telegram | IMPLEMENTED, build-verified, COMMITTED |
 | Ownership enforced; no client-supplied ids | IMPLEMENTED, TESTED, COMMITTED |
 | Journal domain integrated (same journal both clients) | IMPLEMENTED, TESTED, COMMITTED |

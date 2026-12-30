@@ -79,7 +79,7 @@ Base: `main` @ `80f0ade`. **Local only — no push, no PR, no merge to main.**
 ## 4. W0 — Landing Verification & Regression
 
 - **FACT:** `git diff cf35479..HEAD -- apps/web/src/features/landing …` = **empty**. Landing not modified in any W-phase commit.
-- Live re-check (2026-09-24): title `VELORA | ژورنال معاملاتی هوشمند برای فارکس، کریپتو و MT4/MT5`, `html lang=fa-IR-u-nu-latn dir=rtl`, `script[nonce]` present, hero canvas present, `rel=alternate hrefLang=fa/en/x-default` + canonical present, 0 CSP violations.
+- Live re-check (2026-09-24): title `TIRALTA | ژورنال معاملاتی هوشمند برای فارکس، کریپتو و MT4/MT5`, `html lang=fa-IR-u-nu-latn dir=rtl`, `script[nonce]` present, hero canvas present, `rel=alternate hrefLang=fa/en/x-default` + canonical present, 0 CSP violations.
 - The only shared-file changes were additive: root layout imports (`auth.css`, `SessionProvider`) and `errors.json` keys — no landing strings/layout touched.
 
 ---
@@ -238,7 +238,7 @@ Envelope everywhere: `{status,data,error:{code,message,details},requestId,timest
 - **Parity:** `errors.json` fa==en (91 keys), `auth/common/landing*` untouched parity; new keys added to BOTH locales: `errors.capabilityUnavailable`, `errors.accounts.quotaExceeded`, `errors.trades.financialImmutable`.
 - **RTL/LTR live:** `/` fa dir=rtl; `/en` en dir=ltr; `/en/dashboard` **lang=en dir=ltr** (fixed: proxy now sets `x-velora-locale` for app routes); `/en/trades` lang=en ltr + shell ✓.
 - **Latin digits:** all numbers `v-latn-num` / `Intl.NumberFormat … numberingSystem:"latn"`; `{plan} {currentCount} {maxAllowed}` params interpolate live.
-- Titles localized per route (`داشبورد | VELORA` / `Dashboard | VELORA`), `robots:noindex` on app routes.
+- Titles localized per route (`داشبورد | TIRALTA` / `Dashboard | TIRALTA`), `robots:noindex` on app routes.
 - W0 hreflang/canonical verified (`hrefLang=fa/en/x-default`, canonical `/fa/`… as shipped by W0).
 - **No hard-coded Persian in en UI:** W4 shells render locale via `locale` detection; auth/analytics messages via catalog. (Legacy-style literals inside fa branches only.)
 
@@ -271,7 +271,7 @@ Playwright, fa+en: **1440 / 1024 / 820 / 390 / 375** — `document.scrollWidth �
 ```bash
 $ npm exec tsc -- -p apps/web/tsconfig.json --noEmit     → EXIT 0
 $ npm exec tsc -- -p apps/api/tsconfig.json --noEmit     → EXIT 0
-$ npm run build --workspace=@velora/web                  → EXIT 0 (35 ƒ routes, Next 16.3.6)
+$ npm run build --workspace=@tiralta/web                  → EXIT 0 (35 ƒ routes, Next 16.3.6)
 $ node tools/run-tests.mjs                               → # tests 804, pass 804, fail 0, "ALL TEST FILES PASSED" (155651 ms)
 $ bash tools/secret-scan.sh                              → "SECRET-SCAN: PASS (0 findings)"
 ```

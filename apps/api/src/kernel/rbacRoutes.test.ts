@@ -10,7 +10,7 @@ import { AuthService } from "../auth/authService.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
 import { sessionTokenFor } from "../auth/sessionTokenFixture.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { JwtService } from "../auth/jwt.js";
 import { TradeService } from "../trades/tradeService.js";
 import { MemoryTradeStore } from "../trades/memoryTradeStore.js";
@@ -45,7 +45,7 @@ async function withServer(
   const tradeStore = new MemoryTradeStore();
   const auth = new AuthService({
     store: userStore,
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     mail: new LogMailProvider(), // explicit offline outbox — never a silent no-op
   });

@@ -1,6 +1,6 @@
 'use client';
 /*
- * Port of legacy public/assets/symbol-icons.js (VeloraSymbols).
+ * Port of legacy public/assets/symbol-icons.js (TiraltaSymbols).
  * Registry: /assets/symbols/symbols.json (copied verbatim). Icon paths in the
  * registry are `assets/symbols/...`, served from web/public/assets/symbols.
  */
@@ -137,7 +137,7 @@ function Fallback({ symbol, size, color }: { symbol: string; size?: number; colo
 
 function hideOnError(e: React.SyntheticEvent<HTMLImageElement>) { (e.currentTarget as HTMLImageElement).style.display = 'none'; }
 
-/** Port of `VeloraSymbols.icon(symbol, size)` */
+/** Port of `TiraltaSymbols.icon(symbol, size)` */
 export function SymbolIcon({ symbol, size }: { symbol: string; size?: number }) {
   const s = clampSize(size);
   const b = base(symbol), f = full(symbol);

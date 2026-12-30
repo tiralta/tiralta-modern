@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for the Velora Modern unified backup gate + retention chain.
+"""Tests for the Tiralta Modern unified backup gate + retention chain.
 
 Covers all 22 cases mandated by the owner brief (2026-09-16). Every test is
 pure: no network, no filesystem, no real clock. Timestamps are injected so the
@@ -85,7 +85,7 @@ def rec(
         storage_status=storage,
         stored_at=format_ts(stored) if stored else None,
         release_tag=backup_id,
-        backup_repo="veloratrade/velora-backups",
+        backup_repo="tiralta/tiralta-backups",
     )
 
 

@@ -70,7 +70,7 @@ All nine terminal checkpoints verified as ancestors of HEAD (`git merge-base
 | Event replay | CONSISTENT | single applyEvent fold; ledger + journal replay tests green |
 | Architecture | ADR-010 conformant | logic in packages/domain + contracts; kernel thin delivery; no app→app domain imports |
 | Duplicate/legacy trees | NONE | no remote/legacy/reference dirs |
-| External deps | NONE ADDED | api deps: @velora/*, bcryptjs, hash-wasm (Phase B); worker pg pre-existing (Phase 1) — **0 Phase C changes to apps/worker/** |
+| External deps | NONE ADDED | api deps: @tiralta/*, bcryptjs, hash-wasm (Phase B); worker pg pre-existing (Phase 1) — **0 Phase C changes to apps/worker/** |
 
 ADR compliance verified in the current tree (markers): ADR-001 (decimal.ts
 FloatForbiddenError; SCALES pinned), ADR-002 (tombstone/events/fold), ADR-003

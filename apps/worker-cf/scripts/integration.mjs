@@ -1,4 +1,4 @@
-// Integration harness for the Cloudflare Workers host of the Velora Telegram bot.
+// Integration harness for the Cloudflare Workers host of the Tiralta Telegram bot.
 //
 // Runs the REAL worker entry (`src/index.ts` -> `composeRuntime` -> the reused
 // apps/api bot, stores and pipeline) against a REAL PostgreSQL, with the Bot API
@@ -58,7 +58,7 @@ const stub = createServer((req, res) => {
       } else if (method === "answerCallbackQuery" || method === "deleteMessage" || method === "sendChatAction") {
         res.end(JSON.stringify({ ok: true, result: true }));
       } else if (method === "getMe") {
-        res.end(JSON.stringify({ ok: true, result: { id: 123456, is_bot: true, first_name: "Velora", username: "velora_bot" } }));
+        res.end(JSON.stringify({ ok: true, result: { id: 123456, is_bot: true, first_name: "Tiralta", username: "velora_bot" } }));
       } else {
         res.end(JSON.stringify({ ok: true, result: {} }));
       }
@@ -195,7 +195,7 @@ check("exactly one row for the duplicated update", count[0].n === 1, `rows=${cou
   const keyboard = payload["reply_markup"]?.["inline_keyboard"];
   const buttons = Array.isArray(keyboard) ? keyboard.flat() : [];
   check("/start answered with the product menu, not a generic acknowledgement",
-    txt.includes("ولورا") && buttons.length > 0,
+    txt.includes("تیرالتا") && buttons.length > 0,
     `text=${JSON.stringify(txt.slice(0, 60))} buttons=${buttons.length}`);
   check("the PostgreSQL branch never routes /start through the D1 test handler",
     !txt.includes("حالت تست خصوصی") && !txt.includes("D1 private test"), txt.slice(0, 70));

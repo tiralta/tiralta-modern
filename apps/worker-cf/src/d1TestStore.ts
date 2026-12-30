@@ -15,7 +15,7 @@
  *
  * What is deliberately NOT here: no `trades`, no `trade_events`, no `audit_log`, no
  * `telegram_journal_drafts`, no `ai_coaching_logs`. The tables do not exist, so nothing can write
- * trade data into D1, and D1 cannot be mistaken for Velora's database. Trading, journaling,
+ * trade data into D1, and D1 cannot be mistaken for Tiralta's database. Trading, journaling,
  * linking and AI stay on PostgreSQL (`DB_MODE=hyperdrive`), and `index.ts` refuses to serve them
  * while this store is the active one — see `storageMode`.
  */

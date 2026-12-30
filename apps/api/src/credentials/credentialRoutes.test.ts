@@ -12,7 +12,7 @@ import { createApp, listen } from "../kernel/server.js";
 import { AuthService } from "../auth/authService.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 import { MemoryUserStore } from "../auth/memoryUserStore.js";
-import { VeloraHasher } from "../auth/hashing.js";
+import { TiraltaHasher } from "../auth/hashing.js";
 import { JwtService } from "../auth/jwt.js";
 import { MasterKey, MASTER_KEY_BYTES } from "./credentialCrypto.js";
 import { MemoryCredentialStore } from "./memoryCredentialStore.js";
@@ -39,7 +39,7 @@ async function withServer(
   const tokens: string[] = [];
   const auth = new AuthService({
     store: new MemoryUserStore(),
-    hasher: new VeloraHasher(),
+    hasher: new TiraltaHasher(),
     jwt: JwtService.create(JWT_SECRET),
     generateVerificationToken: () => {
       const t = `cred-routes-verification-token-${Math.random().toString(36).slice(2)}-0123456789`;
