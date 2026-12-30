@@ -31,7 +31,7 @@ test("no new float coercion of money fields in apps/web", () => {
     const rel = relative(SRC, f).split(sep).join("/");
     for (const line of readFileSync(f, "utf8").split("\n")) {
       for (const m of line.matchAll(COERCE)) {
-        if (MONEY.test(m[1])) found[rel] = (found[rel] ?? 0) + 1;
+        if (MONEY.test(m[1] ?? "")) found[rel] = (found[rel] ?? 0) + 1;
       }
     }
   }
