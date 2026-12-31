@@ -4,7 +4,7 @@
  * `velora-localization.js`.
  *
  * Resolution order (legacy contract, minus the URL prefix which is deferred):
- *   1. cookie `velora_locale`  2. localStorage `velora.locale`
+ *   1. cookie `tiralta_locale` (legacy `velora_locale` read for one release)  2. localStorage `tiralta.locale` (legacy `velora.locale`)
  *   3. primary browser language  4. registry default (fa)
  *
  * `html[lang|dir|data-locale|data-direction|data-numbering]` are kept in sync
@@ -47,11 +47,16 @@ export function resolveInitialLocale(): LocaleCode {
   if (typeof document === 'undefined') return LOCALE_REGISTRY.defaultLocale;
   const declared = normalizeLocale(document.documentElement.getAttribute('data-locale'));
   if (declared) return declared;
-  const m = document.cookie.match(new RegExp(`(?:^|;\\s*)${LOCALE_REGISTRY.cookieKey}=([^;]*)`));
-  const fromCookie = m ? normalizeLocale(decodeURIComponent(m[1])) : null;
+  const readCookie = (k: string) => {
+    const m = document.cookie.match(new RegExp(`(?:^|;\\s*)${k}=([^;]*)`));
+    return m ? normalizeLocale(decodeURIComponent(m[1])) : null;
+  };
+  const fromCookie = readCookie(LOCALE_REGISTRY.cookieKey) ?? readCookie(LOCALE_REGISTRY.legacyCookieKey);
   if (fromCookie) return fromCookie;
   try {
-    const stored = normalizeLocale(window.localStorage.getItem(LOCALE_REGISTRY.storageKey));
+    const stored =
+      normalizeLocale(window.localStorage.getItem(LOCALE_REGISTRY.storageKey)) ??
+      normalizeLocale(window.localStorage.getItem(LOCALE_REGISTRY.legacyStorageKey));
     if (stored) return stored;
   } catch {
     /* ignore */
@@ -219,11 +224,11 @@ export function useI18n(): I18n {
  */
 export const PRE_PAINT_LOCALE_SCRIPT = `(function(){try{var S=${JSON.stringify(
   LOCALE_REGISTRY.storageKey,
-)},C=${JSON.stringify(LOCALE_REGISTRY.cookieKey)},L={fa:['fa-IR-u-nu-latn','rtl'],en:['en-GB','ltr']};
+)},S2=${JSON.stringify(LOCALE_REGISTRY.legacyStorageKey)},C=${JSON.stringify(LOCALE_REGISTRY.cookieKey)},C2=${JSON.stringify(LOCALE_REGISTRY.legacyCookieKey)},L={fa:['fa-IR-u-nu-latn','rtl'],en:['en-GB','ltr']};
 function n(v){v=String(v||'').trim().replace('_','-').toLowerCase();if(!v)return null;if(L[v])return v;var b=v.split('-')[0];return L[b]?b:null}
-var m=document.cookie.match(new RegExp('(?:^|;\\\\s*)'+C+'=([^;]*)'));var r=null;
-if(m){try{r=n(decodeURIComponent(m[1]))}catch(e){r=n(m[1])}}
-if(!r){try{r=n(localStorage.getItem(S))}catch(e){}}
+function gc(c){var m=document.cookie.match(new RegExp('(?:^|;\\\\s*)'+c+'=([^;]*)'));if(!m)return null;try{return n(decodeURIComponent(m[1]))}catch(e){return n(m[1])}}
+var r=gc(C)||gc(C2);
+if(!r){try{r=n(localStorage.getItem(S))||n(localStorage.getItem(S2))}catch(e){}}
 if(!r){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];r=n(ls[0])}
 if(!r)r='fa';var d=document.documentElement;d.lang=L[r][0];d.dir=L[r][1];d.setAttribute('data-locale',r);d.setAttribute('data-direction',L[r][1]);d.setAttribute('data-numbering','latn');d.classList.add('tiralta-locale-booting');
 setTimeout(function(){d.classList.remove('tiralta-locale-booting')},4000);}catch(e){}})();`;

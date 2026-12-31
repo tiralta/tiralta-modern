@@ -8,7 +8,7 @@ import { LOCALE_REGISTRY, normalizeLocale } from "../../i18n/registry";
  * Language switcher — the ONE switcher for the landing (Stage 1 §G).
  * Renders as a <select> inside the header (desktop) and as a menu row (mobile).
  * Behavior mirrors Legacy velora-localization.js setLocale():
- *  - write cookie `velora_locale` (Path=/, 1y, Lax) and localStorage `velora.locale`
+ *  - write cookie `tiralta_locale` (Path=/, 1y, Lax) and localStorage `tiralta.locale`
  *  - if signed in (TiraltaData.getAccessToken), PATCH /api/v1/auth/me/preferences {locale}
  *  - then navigate to the alternate public URL via <link hreflang> if the
  *    current path has an explicit locale prefix that differs from the chosen one.

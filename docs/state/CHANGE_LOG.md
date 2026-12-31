@@ -2460,3 +2460,8 @@ remains the no-egress path.
 - API writes `__Host-tiralta_refresh`; reads it first and falls back to the old `__Host-velora_refresh` so live sessions survive the deploy. Every Set-Cookie (login, refresh rotation, logout, failures) also expires the old brand name and the pre-SEC-04 `refresh_token`. Comments/docs strings and cookie-name test fixtures updated.
 - Not changed: `velora_locale` cookie and `veloraHasRefresh` localStorage marker (separate PRs). Removal of the old-name read path: separate follow-up PR.
 - Migration impact: none (cookie value/token store unchanged). Evidence: typecheck; auth tests incl. old-cookie refresh path (authRoutes step 6) and new-cookie path (steps 7-8). Review: self-review (independent reviewer unavailable).
+
+## AC-91 — 2026-12-31 · rename: client storage keys `velora.locale`/`velora_locale`/`veloraHasRefresh` → tiralta (category 2b, dual period)
+- `LOCALE_REGISTRY` (apps/web + legacy web/) now writes `tiralta.locale` (localStorage) and `tiralta_locale` (cookie); legacy names exposed as `legacyStorageKey`/`legacyCookieKey` and still READ (provider + pre-paint script) so saved language choices survive. Refresh marker is now `tiraltaHasRefresh`; `veloraHasRefresh` still honoured on read, both removed on clearAuth. No server code reads these (client-only).
+- Not changed: `velora_access_token` purge (intentional legacy cleanup). Removal of legacy reads: separate follow-up PR.
+- Migration impact: none. Evidence: typecheck; new `storageKeysRename.test.ts` (both marker paths, registry, no-writes guard); full `npm test`. Review: self-review (independent reviewer unavailable).

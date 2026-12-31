@@ -114,10 +114,12 @@ function purgeLegacyAuthStorage(): void {
  * Losing the marker while the cookie exists merely asks the user to sign in
  * again — never a security change.
  */
-const RT_MARKER = "veloraHasRefresh";
+const RT_MARKER = "tiraltaHasRefresh";
+/** Pre-rename marker (AC-91): read for one release so signed-in users are not asked to log in again. */
+const RT_MARKER_LEGACY = "veloraHasRefresh";
 function hasRefreshMarker(): boolean {
   try {
-    return window.localStorage.getItem(RT_MARKER) === "1";
+    return window.localStorage.getItem(RT_MARKER) === "1" || window.localStorage.getItem(RT_MARKER_LEGACY) === "1";
   } catch {
     return false;
   }
@@ -125,7 +127,10 @@ function hasRefreshMarker(): boolean {
 function setRefreshMarker(on: boolean): void {
   try {
     if (on) window.localStorage.setItem(RT_MARKER, "1");
-    else window.localStorage.removeItem(RT_MARKER);
+    else {
+      window.localStorage.removeItem(RT_MARKER);
+      window.localStorage.removeItem(RT_MARKER_LEGACY);
+    }
   } catch {
     /* storage unavailable — worst case we fall back to the old eager refresh */
   }
