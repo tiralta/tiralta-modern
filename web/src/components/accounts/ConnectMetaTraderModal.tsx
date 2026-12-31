@@ -26,7 +26,7 @@ export function ConnectMetaTraderModal({ open, onClose, onConnected }: { open: b
     } catch (err) { alert(errorMessage(err, 'accounts.connectFailed')); }
     finally { setPassword(''); setBusy(false); }
   }
-  const bolt = <svg className="velora-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7V2Z" /></svg>;
+  const bolt = <svg className="tiralta-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7V2Z" /></svg>;
 
   return (
     <div className="mt-modal" style={{ display: open ? 'flex' : 'none' }}>

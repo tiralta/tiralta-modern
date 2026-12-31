@@ -1,7 +1,7 @@
 'use client';
 /*
  * Port of legacy `mountSwitcher()` in velora-localization.js.
- * App pages: placement="inline" (prepended into `.velora-nav-right`).
+ * App pages: placement="inline" (prepended into `.tiralta-nav-right`).
  * Auth/minimal pages: placement="dock" (fixed bottom corner).
  */
 import React from 'react';
@@ -13,17 +13,17 @@ export function LocaleSwitcher({ placement }: { placement: 'inline' | 'dock' }) 
   const label = t('common.language', null, 'Language');
   return (
     <div
-      className="velora-locale-switcher"
-      data-velora-locale-switcher=""
+      className="tiralta-locale-switcher"
+      data-tiralta-locale-switcher=""
       data-placement={placement}
       data-context={placement === 'dock' ? 'fallback' : 'app'}
       title={label}
     >
-      <span className="velora-locale-icon" aria-hidden="true" />
-      <label htmlFor="velora-locale-select">{label}</label>
+      <span className="tiralta-locale-icon" aria-hidden="true" />
+      <label htmlFor="tiralta-locale-select">{label}</label>
       <select
-        id="velora-locale-select"
-        data-velora-locale-select=""
+        id="tiralta-locale-select"
+        data-tiralta-locale-select=""
         aria-label={label}
         value={locale}
         onChange={(e) => void setLocale(e.target.value as LocaleCode)}

@@ -235,7 +235,7 @@
    TIRALTA LUXURY TOP NAVIGATION & BACK-BAR (DESKTOP & MOBILE)
    Frosted Glass · Saturated Royal Gold · Interactive Breadcrumbs
    ============================================================ */
-.velora-top-nav-bar {
+.tiralta-top-nav-bar {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -251,19 +251,19 @@
   z-index: 50 !important;
 }
 
-.velora-nav-left {
+.tiralta-nav-left {
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;
 }
 
-.velora-nav-right {
+.tiralta-nav-right {
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;
 }
 
-.velora-btn-back {
+.tiralta-btn-back {
   display: inline-flex !important;
   align-items: center !important;
   gap: 7px !important;
@@ -280,7 +280,7 @@
   box-shadow: 0 4px 15px rgba(255, 183, 3, 0.2) !important;
 }
 
-.velora-btn-back:hover {
+.tiralta-btn-back:hover {
   background: linear-gradient(135deg, rgba(255, 183, 3, 0.38), rgba(245, 158, 11, 0.28)) !important;
   border-color: #ffb703 !important;
   color: #ffffff !important;
@@ -288,7 +288,7 @@
   box-shadow: 0 6px 20px rgba(255, 183, 3, 0.4) !important;
 }
 
-.velora-breadcrumb {
+.tiralta-breadcrumb {
   display: inline-flex !important;
   align-items: center !important;
   gap: 9px !important;
@@ -297,22 +297,22 @@
   font-weight: 700 !important;
 }
 
-.velora-breadcrumb a {
+.tiralta-breadcrumb a {
   color: #f1c453 !important;
   text-decoration: none !important;
   transition: color 0.2s !important;
 }
 
-.velora-breadcrumb a:hover {
+.tiralta-breadcrumb a:hover {
   color: #ffffff !important;
   text-decoration: underline !important;
 }
 
-.velora-breadcrumb .sep {
+.tiralta-breadcrumb .sep {
   color: #475569 !important;
 }
 
-.velora-breadcrumb .curr {
+.tiralta-breadcrumb .curr {
   color: #ffffff !important;
   background: rgba(255, 255, 255, 0.08) !important;
   padding: 4px 12px !important;
@@ -320,7 +320,7 @@
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 
-.velora-status-pill {
+.tiralta-status-pill {
   display: inline-flex !important;
   align-items: center !important;
   gap: 7px !important;
@@ -333,7 +333,7 @@
   border-radius: 20px !important;
 }
 
-.velora-status-pill .dot {
+.tiralta-status-pill .dot {
   width: 7px !important;
   height: 7px !important;
   border-radius: 50% !important;
@@ -343,7 +343,7 @@
 
 /* On mobile, stack and optimize spacing */
 @media (max-width: 980px) {
-  .velora-top-nav-bar {
+  .tiralta-top-nav-bar {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -358,10 +358,10 @@
   position: relative !important;
   z-index: 50 !important;
 }
-  .velora-breadcrumb .hide-mob {
+  .tiralta-breadcrumb .hide-mob {
     display: none !important;
   }
-  .velora-btn-back {
+  .tiralta-btn-back {
     padding: 7px 12px !important;
     font-size: 12px !important;
   }
@@ -486,23 +486,23 @@ aside.sidebar,
 /* ==== Ported verbatim from legacy public/assets/velora-localization.css ==== */
 /* Locale infrastructure. Layout direction comes from html[dir], never a language branch. */
 /* Prevent source-language copy from flashing before the first catalog pass. Layout remains stable. */
-html.velora-locale-booting :where([data-i18n],[data-i18n-title],[data-i18n-placeholder],[data-i18n-aria-label],[data-i18n-alt],[data-i18n-value],[data-i18n-content],[data-format]){visibility:hidden!important}
+html.tiralta-locale-booting :where([data-i18n],[data-i18n-title],[data-i18n-placeholder],[data-i18n-aria-label],[data-i18n-alt],[data-i18n-value],[data-i18n-content],[data-format]){visibility:hidden!important}
 
 /*
  * Locale control placement: runtime mounts inline in navigation/action areas whenever
  * available. Minimal/auth/error pages use the bottom-corner dock so the header and copy
- * are never covered. A page can provide [data-velora-locale-slot] as the first-priority slot.
+ * are never covered. A page can provide [data-tiralta-locale-slot] as the first-priority slot.
  */
-.velora-locale-switcher{z-index:30;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:5px 8px;border:1px solid rgba(232,197,98,.42);border-radius:10px;background:rgba(6,10,20,.78);box-shadow:0 7px 22px rgba(0,0,0,.28);backdrop-filter:blur(16px);color:#fce38a;font:600 12px/1.2 system-ui,sans-serif;box-sizing:border-box;isolation:isolate;flex:0 0 auto}
-.velora-locale-switcher[data-placement="inline"]{position:relative;inset:auto;margin:0 4px}
-.velora-locale-switcher[data-placement="dock"]{position:fixed;inset-block-start:auto;inset-block-end:max(16px,env(safe-area-inset-bottom));inset-inline-end:max(16px,env(safe-area-inset-right));z-index:2147483000}
-.velora-locale-switcher label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.velora-locale-icon{display:block;width:15px;height:15px;flex:0 0 15px;background:center/15px 15px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fce38a' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9M12 3C9.7 5.5 8.5 8.5 8.5 12s1.2 6.5 3.5 9'/%3E%3C/svg%3E")}
-.velora-locale-switcher select{min-width:72px;max-width:112px;border:0;outline:0;background:transparent;color:inherit;font:inherit;cursor:pointer;color-scheme:dark;padding:0 1px}
-.velora-locale-switcher select:focus-visible{outline:2px solid rgba(252,227,138,.82);outline-offset:5px;border-radius:4px}
-.velora-locale-switcher option{background:#08101d;color:#fce38a}
+.tiralta-locale-switcher{z-index:30;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:5px 8px;border:1px solid rgba(232,197,98,.42);border-radius:10px;background:rgba(6,10,20,.78);box-shadow:0 7px 22px rgba(0,0,0,.28);backdrop-filter:blur(16px);color:#fce38a;font:600 12px/1.2 system-ui,sans-serif;box-sizing:border-box;isolation:isolate;flex:0 0 auto}
+.tiralta-locale-switcher[data-placement="inline"]{position:relative;inset:auto;margin:0 4px}
+.tiralta-locale-switcher[data-placement="dock"]{position:fixed;inset-block-start:auto;inset-block-end:max(16px,env(safe-area-inset-bottom));inset-inline-end:max(16px,env(safe-area-inset-right));z-index:2147483000}
+.tiralta-locale-switcher label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tiralta-locale-icon{display:block;width:15px;height:15px;flex:0 0 15px;background:center/15px 15px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fce38a' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9M12 3C9.7 5.5 8.5 8.5 8.5 12s1.2 6.5 3.5 9'/%3E%3C/svg%3E")}
+.tiralta-locale-switcher select{min-width:72px;max-width:112px;border:0;outline:0;background:transparent;color:inherit;font:inherit;cursor:pointer;color-scheme:dark;padding:0 1px}
+.tiralta-locale-switcher select:focus-visible{outline:2px solid rgba(252,227,138,.82);outline-offset:5px;border-radius:4px}
+.tiralta-locale-switcher option{background:#08101d;color:#fce38a}
 /* The landing header keeps language visible beside the menu trigger, including on mobile. */
-#header .nav>.velora-locale-switcher{align-self:center}
+#header .nav>.tiralta-locale-switcher{align-self:center}
 
 [dir=ltr] .shell{direction:ltr!important}
 [dir=rtl] .shell{direction:rtl!important}
@@ -521,31 +521,31 @@ html.velora-locale-booting :where([data-i18n],[data-i18n-title],[data-i18n-place
   [dir=ltr] .sidebar.drawer-open{right:auto!important;left:0!important}
   [dir=rtl] .sidebar{left:auto!important;right:-320px!important}
   [dir=rtl] .sidebar.drawer-open{left:auto!important;right:0!important}
-  .velora-locale-switcher{min-height:34px;padding:4px 7px}
+  .tiralta-locale-switcher{min-height:34px;padding:4px 7px}
 }
 
 /* Collapse only the crowded landing header control before the main navigation breakpoint. */
 @media(max-width:1200px){
-  #header .nav>.velora-locale-switcher{width:38px;min-width:38px;height:36px;min-height:36px;padding:0;margin-inline:5px;overflow:hidden}
-  #header .nav>.velora-locale-switcher .velora-locale-icon{width:16px;height:16px;flex-basis:16px;background-size:16px 16px}
-  #header .nav>.velora-locale-switcher select{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:none;opacity:0;cursor:pointer}
+  #header .nav>.tiralta-locale-switcher{width:38px;min-width:38px;height:36px;min-height:36px;padding:0;margin-inline:5px;overflow:hidden}
+  #header .nav>.tiralta-locale-switcher .tiralta-locale-icon{width:16px;height:16px;flex-basis:16px;background-size:16px 16px}
+  #header .nav>.tiralta-locale-switcher select{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:none;opacity:0;cursor:pointer}
 }
 
 /* On narrow headers the globe remains visible and the native select covers it as a full tap target. */
 @media(max-width:540px){
-  .velora-locale-switcher[data-placement="inline"]{width:38px;min-width:38px;height:36px;min-height:36px;padding:0;margin-inline:2px;overflow:hidden}
-  .velora-locale-switcher[data-placement="inline"] .velora-locale-icon{width:16px;height:16px;flex-basis:16px;background-size:16px 16px}
-  .velora-locale-switcher[data-placement="inline"] select{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:none;opacity:0;cursor:pointer}
-  .velora-locale-switcher[data-placement="dock"]{inset-block-end:max(10px,env(safe-area-inset-bottom));inset-inline-end:max(10px,env(safe-area-inset-right));padding:5px 7px}
+  .tiralta-locale-switcher[data-placement="inline"]{width:38px;min-width:38px;height:36px;min-height:36px;padding:0;margin-inline:2px;overflow:hidden}
+  .tiralta-locale-switcher[data-placement="inline"] .tiralta-locale-icon{width:16px;height:16px;flex-basis:16px;background-size:16px 16px}
+  .tiralta-locale-switcher[data-placement="inline"] select{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:none;opacity:0;cursor:pointer}
+  .tiralta-locale-switcher[data-placement="dock"]{inset-block-end:max(10px,env(safe-area-inset-bottom));inset-inline-end:max(10px,env(safe-area-inset-right));padding:5px 7px}
 }
 /* The language picker becomes a deliberate menu row on compact landing pages.
    It is moved there by velora-localization.js, preventing two competing icon buttons. */
 @media(max-width:1100px){
-  #header nav.links .velora-locale-switcher[data-mobile-menu-item]{display:flex;width:calc(100% - 36px);max-width:none;height:44px;min-height:44px;margin:12px 18px 6px;padding:0 13px;justify-content:flex-start;gap:10px;border-color:rgba(232,197,98,.3);border-radius:12px;background:linear-gradient(135deg,rgba(233,196,92,.12),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-  #header nav.links .velora-locale-switcher[data-mobile-menu-item] .velora-locale-icon{width:17px;height:17px;flex-basis:17px;background-size:17px}
-  #header nav.links .velora-locale-switcher[data-mobile-menu-item] select{position:static;opacity:1;width:auto;height:auto;min-width:96px;max-width:none;text-align:start;color:#fce38a;padding:0 2px}
+  #header nav.links .tiralta-locale-switcher[data-mobile-menu-item]{display:flex;width:calc(100% - 36px);max-width:none;height:44px;min-height:44px;margin:12px 18px 6px;padding:0 13px;justify-content:flex-start;gap:10px;border-color:rgba(232,197,98,.3);border-radius:12px;background:linear-gradient(135deg,rgba(233,196,92,.12),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  #header nav.links .tiralta-locale-switcher[data-mobile-menu-item] .tiralta-locale-icon{width:17px;height:17px;flex-basis:17px;background-size:17px}
+  #header nav.links .tiralta-locale-switcher[data-mobile-menu-item] select{position:static;opacity:1;width:auto;height:auto;min-width:96px;max-width:none;text-align:start;color:#fce38a;padding:0 2px}
 }
-@media(prefers-reduced-motion:reduce){.velora-locale-switcher{backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.tiralta-locale-switcher{backdrop-filter:none}}
 
 /* ==== Ported verbatim from legacy public/assets/velora-latin-digits.css ==== */
 /* TIRALTA — numerals are always Latin, including live data. */
@@ -581,7 +581,7 @@ input[type="tel"],
 }
 
 /* legacy inline style of the top-bar new-trade action (identical values) */
-.velora-btn-back.velora-btn-newtrade{border-color:#4cd39a;color:#4cd39a;background:rgba(76,211,154,0.12);box-shadow:0 0 15px rgba(76,211,154,0.25)}
+.tiralta-btn-back.tiralta-btn-newtrade{border-color:#4cd39a;color:#4cd39a;background:rgba(76,211,154,0.12);box-shadow:0 0 15px rgba(76,211,154,0.25)}
 
 /* Showcase list rows (legacy inline styles, identical values) */
 .sc-row{display:flex;justify-content:space-between;padding:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;align-items:center}

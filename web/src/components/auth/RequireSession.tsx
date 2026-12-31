@@ -1,6 +1,6 @@
 'use client';
 /*
- * Port of the legacy `data-velora-early` guard:
+ * Port of the legacy `data-tiralta-early` guard:
  *   TiraltaData.requireSession('/login') on DOMContentLoaded and on bfcache
  *   `pageshow` restore. Renders the legacy loading screen while booting.
  */

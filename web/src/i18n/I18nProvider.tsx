@@ -120,8 +120,8 @@ export function I18nProvider({
     load(initial).then(() => {
       if (cancelled) return;
       setReady(true);
-      document.documentElement.setAttribute('data-velora-prelocalized', initial);
-      document.documentElement.classList.remove('velora-locale-booting');
+      document.documentElement.setAttribute('data-tiralta-prelocalized', initial);
+      document.documentElement.classList.remove('tiralta-locale-booting');
     });
     return () => {
       cancelled = true;
@@ -135,8 +135,8 @@ export function I18nProvider({
       const wanted = normalizeLocale((e as CustomEvent<{ locale?: string }>).detail?.locale);
       if (wanted && wanted !== locale) void setLocale(wanted, { persist: false });
     };
-    window.addEventListener('velora:user-locale', onUserLocale);
-    return () => window.removeEventListener('velora:user-locale', onUserLocale);
+    window.addEventListener('tiralta:user-locale', onUserLocale);
+    return () => window.removeEventListener('tiralta:user-locale', onUserLocale);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locale]);
 
@@ -151,7 +151,7 @@ export function I18nProvider({
       setLocaleState(next);
       bump((n) => n + 1);
       document.dispatchEvent(
-        new CustomEvent('velora:locale-change', { detail: { locale: next, direction: localeMeta(next).direction } }),
+        new CustomEvent('tiralta:locale-change', { detail: { locale: next, direction: localeMeta(next).direction } }),
       );
     },
     [load],
@@ -225,8 +225,8 @@ var m=document.cookie.match(new RegExp('(?:^|;\\\\s*)'+C+'=([^;]*)'));var r=null
 if(m){try{r=n(decodeURIComponent(m[1]))}catch(e){r=n(m[1])}}
 if(!r){try{r=n(localStorage.getItem(S))}catch(e){}}
 if(!r){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];r=n(ls[0])}
-if(!r)r='fa';var d=document.documentElement;d.lang=L[r][0];d.dir=L[r][1];d.setAttribute('data-locale',r);d.setAttribute('data-direction',L[r][1]);d.setAttribute('data-numbering','latn');d.classList.add('velora-locale-booting');
-setTimeout(function(){d.classList.remove('velora-locale-booting')},4000);}catch(e){}})();`;
+if(!r)r='fa';var d=document.documentElement;d.lang=L[r][0];d.dir=L[r][1];d.setAttribute('data-locale',r);d.setAttribute('data-direction',L[r][1]);d.setAttribute('data-numbering','latn');d.classList.add('tiralta-locale-booting');
+setTimeout(function(){d.classList.remove('tiralta-locale-booting')},4000);}catch(e){}})();`;
 
 /** Per-page chunk loading — mirrors legacy `<html data-i18n-features="...">`. */
 export function useLocaleFeatures(features: Feature[]): void {

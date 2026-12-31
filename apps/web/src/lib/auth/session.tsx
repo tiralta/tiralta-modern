@@ -33,16 +33,16 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       setAuthenticated(!!d?.authenticated);
       setUserState(d?.user ?? null);
     };
-    window.addEventListener("velora:session", onSession as EventListener);
+    window.addEventListener("tiralta:session", onSession as EventListener);
     api
       .ready()
       .catch(() => null)
       .finally(() => setStatus("ready"));
-    return () => window.removeEventListener("velora:session", onSession as EventListener);
+    return () => window.removeEventListener("tiralta:session", onSession as EventListener);
   }, []);
 
   // Locale persistence: when locale changes elsewhere, PATCH if authenticated
-  // The auth pages and LocaleSwitcher will dispatch velora:locale-change; we hook here to persist
+  // The auth pages and LocaleSwitcher will dispatch tiralta:locale-change; we hook here to persist
   useEffect(() => {
     const onLocaleChange = (e: Event) => {
       const locale = (e as CustomEvent<{ locale?: string }>).detail?.locale;
@@ -52,11 +52,11 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         .request("/api/v1/auth/me/preferences", { method: "PATCH", body: { locale } })
         .catch(() => undefined);
     };
-    window.addEventListener("velora:locale-change", onLocaleChange as EventListener);
-    window.addEventListener("velora:user-locale", onLocaleChange as EventListener);
+    window.addEventListener("tiralta:locale-change", onLocaleChange as EventListener);
+    window.addEventListener("tiralta:user-locale", onLocaleChange as EventListener);
     return () => {
-      window.removeEventListener("velora:locale-change", onLocaleChange as EventListener);
-      window.removeEventListener("velora:user-locale", onLocaleChange as EventListener);
+      window.removeEventListener("tiralta:locale-change", onLocaleChange as EventListener);
+      window.removeEventListener("tiralta:user-locale", onLocaleChange as EventListener);
     };
   }, []);
 
@@ -115,8 +115,8 @@ export function RequireSession({ children, loadingKey }: { children: React.React
   const booting = status !== "ready";
   if (booting) {
     return (
-      <div className="velora-loading-screen" aria-live="polite" aria-busy="true">
-        <div className="velora-loading-inner">
+      <div className="tiralta-loading-screen" aria-live="polite" aria-busy="true">
+        <div className="tiralta-loading-inner">
           <span className="btn-spinner" aria-hidden="true" />
           <span>{loadingKey ? loadingKey : "در حال بارگذاری..."}</span>
         </div>

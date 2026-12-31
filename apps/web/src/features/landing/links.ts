@@ -2,7 +2,7 @@
  * Legacy landing href -> Modern URL (ADR-009 URL contract, Stage 1 §H.4).
  *
  * Legacy linked unprefixed paths and relied on cookie negotiation (plus the F-03
- * `data-velora-localized-href` rewrite for checkout). Modern public routes are
+ * `data-tiralta-localized-href` rewrite for checkout). Modern public routes are
  * locale-explicit: "/" = fa, "/en/..." = en. Rules:
  *   - public routes with an en variant in PUBLIC_ROUTES get "/en" for en;
  *   - public routes that are fa-only in the contract (privacy, terms, support)

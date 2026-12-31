@@ -9,7 +9,7 @@ export function useUiSound() {
   const toggle = useCallback(() => {
     const next = !read();
     try { localStorage.setItem(KEY, next ? 'on' : 'off'); } catch { /* ignore */ }
-    document.documentElement.dataset.veloraSounds = next ? 'on' : 'off';
+    document.documentElement.dataset.tiraltaSounds = next ? 'on' : 'off';
     setEnabled(next);
   }, []);
   return { enabled, toggle };
