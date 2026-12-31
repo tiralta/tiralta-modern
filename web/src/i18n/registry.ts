@@ -20,8 +20,11 @@ export const LOCALE_REGISTRY = Object.freeze({
   version: '2026.08.30.2',
   defaultLocale: 'fa' as LocaleCode,
   fallbackLocale: 'en' as LocaleCode,
-  storageKey: 'velora.locale',
-  cookieKey: 'velora_locale',
+  storageKey: 'tiralta.locale',
+  cookieKey: 'tiralta_locale',
+  /** Pre-rename names (AC-91): still READ for one release so saved choices survive; never written. */
+  legacyStorageKey: 'velora.locale',
+  legacyCookieKey: 'velora_locale',
   locales: {
     fa: {
       intlLocale: 'fa-IR',
