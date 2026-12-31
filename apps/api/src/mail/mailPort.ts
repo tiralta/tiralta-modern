@@ -30,9 +30,9 @@ export const MAIL_REPLY_TO = "no-reply@veloratrade.ir";
  * references it as `cid:<cid>`.
  */
 export interface MailInlineImage {
-  /** CID used in the HTML body, e.g. "velora-logo". Max 127 chars (Legacy cap). */
+  /** CID used in the HTML body, e.g. "tiralta-logo". Max 127 chars (Legacy cap). */
   readonly cid: string;
-  /** Attachment filename shown by the provider, e.g. "velora-logo.png". */
+  /** Attachment filename shown by the provider, e.g. "tiralta-logo.png". */
   readonly filename: string;
   /** File bytes, base64. Callers read the asset once and cache it. */
   readonly contentBase64: string;

@@ -52,7 +52,7 @@ test("notification: verification email sends branded mail and logs sent", async 
   assert.equal(res.outcome, "sent");
   const sent = mail.lastTo(RECIPIENT.email);
   assert.ok(sent !== null);
-  assert.ok(sent.html?.includes("cid:velora-logo"));
+  assert.ok(sent.html?.includes("cid:tiralta-logo"));
   assert.ok(sent.html?.includes("cid:velora-verification"));
   assert.equal(sent.inlineImages?.length, 2);
   // log: sent with the legacy event type

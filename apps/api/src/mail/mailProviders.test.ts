@@ -122,9 +122,9 @@ test("RESEND: inline CID images become attachments with content_id (Legacy parit
     to: "trader@example.test",
     subject: "Subject",
     text: "Body",
-    html: '<img src="cid:velora-logo" />',
+    html: '<img src="cid:tiralta-logo" />',
     inlineImages: [
-      { cid: "velora-logo", filename: "velora-email-logo.png", contentBase64: "aGVsbG8=" },
+      { cid: "tiralta-logo", filename: "tiralta-email-logo.png", contentBase64: "aGVsbG8=" },
       { cid: "velora-verification", filename: "verification.png", contentBase64: "d29ybGQ=" },
     ],
   });
@@ -135,9 +135,9 @@ test("RESEND: inline CID images become attachments with content_id (Legacy parit
   };
   assert.equal(sent.attachments.length, 2);
   assert.deepEqual(sent.attachments[0], {
-    filename: "velora-email-logo.png",
+    filename: "tiralta-email-logo.png",
     content: "aGVsbG8=",
-    content_id: "velora-logo",
+    content_id: "tiralta-logo",
   });
   assert.deepEqual(sent.attachments[1], {
     filename: "verification.png",
