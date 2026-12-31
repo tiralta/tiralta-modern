@@ -7,7 +7,7 @@
 // accidentally "help" an unauthorised request succeed because it does not make any decisions at all.
 //
 // WHY THE BROWSER IS NOT POINTED AT THE API ORIGIN DIRECTLY.
-//   1. Cookies. The API issues `__Host-velora_refresh` (Secure, Path=/, no Domain). Served from the panel's
+//   1. Cookies. The API issues `__Host-tiralta_refresh` (Secure, Path=/, no Domain). Served from the panel's
 //      own origin through this hop it stays first-party; called cross-origin from the browser it would be
 //      a third-party cookie — blocked by default in current browsers. The session would simply not survive.
 //   2. The API's origin allowlist. A same-origin `Origin: https://<panel host>` is a value the API can
@@ -113,7 +113,7 @@ async function forward(request: Request, context: RouteContext): Promise<Respons
     if (lower === "content-encoding") continue;
     out.set(key, value);
   }
-  // `set-cookie` must survive as separate headers: the API sets `__Host-velora_refresh` and clears the
+  // `set-cookie` must survive as separate headers: the API sets `__Host-tiralta_refresh` and clears the
   // legacy name in the same response, and a folded header is a cookie the browser throws away.
   out.delete("set-cookie");
   for (const cookie of upstream.headers.getSetCookie()) out.append("set-cookie", cookie);

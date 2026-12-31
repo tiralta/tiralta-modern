@@ -2455,3 +2455,8 @@ remains the no-egress path.
 - API kernel and web proxy now emit `X-Tiralta-Locale` AND the legacy `X-VELORA-Locale` (same value); internal request header `x-tiralta-locale` set alongside `x-velora-locale`; readers prefer the new name and fall back to the old. `LOCALE_HEADER_TIRALTA` added to contracts.
 - Not changed: `X-Velora-Relay-Token` (n8n external, OWNER DECISION), `x-velora-edge`, `X-Velora-Edge-Gate`, parity spec (legacy PHP emits only the old name). Removal of the legacy name: separate follow-up PR.
 - Migration impact: none. Evidence: typecheck; tests (server, contracts, proxy headers). Review: self-review (independent reviewer unavailable).
+
+## AC-90 — 2026-12-31 · rename: refresh cookie `__Host-velora_refresh` → `__Host-tiralta_refresh` (category 4, dual period)
+- API writes `__Host-tiralta_refresh`; reads it first and falls back to the old `__Host-velora_refresh` so live sessions survive the deploy. Every Set-Cookie (login, refresh rotation, logout, failures) also expires the old brand name and the pre-SEC-04 `refresh_token`. Comments/docs strings and cookie-name test fixtures updated.
+- Not changed: `velora_locale` cookie and `veloraHasRefresh` localStorage marker (separate PRs). Removal of the old-name read path: separate follow-up PR.
+- Migration impact: none (cookie value/token store unchanged). Evidence: typecheck; auth tests incl. old-cookie refresh path (authRoutes step 6) and new-cookie path (steps 7-8). Review: self-review (independent reviewer unavailable).

@@ -374,7 +374,7 @@ async function route(req: IncomingMessage, config: EffectiveApiConfig, sec: { re
   // SEC-04 — the refresh credential's cookie contract, now Legacy's.
   //
   // Legacy (api/src/Core/Response.php, source-read) emits its refresh credential
-  // as `__Host-velora_refresh` with Path=/, Secure, HttpOnly, SameSite=Strict.
+  // as `__Host-tiralta_refresh` (was `__Host-velora_refresh`) with Path=/, Secure, HttpOnly, SameSite=Strict.
   // Modern emitted `refresh_token` with SameSite=Lax. Two of those three
   // differences are security-relevant, so they are closed here:
   //
@@ -390,27 +390,33 @@ async function route(req: IncomingMessage, config: EffectiveApiConfig, sec: { re
   // LEGACY_REFRESH_COOKIE_CLEAR) instead of being read as a fallback. A stale
   // cookie from the previous contract must not survive in any browser, and no
   // compatibility read path is introduced.
-  const REFRESH_COOKIE_NAME = "__Host-velora_refresh";
+  const REFRESH_COOKIE_NAME = "__Host-tiralta_refresh";
+  // AC-90 transition: the pre-rename `__Host-velora_refresh` is still ACCEPTED on read
+  // (so live sessions survive the deploy) and cleared on every write/clear. Its
+  // removal is a separate follow-up PR.
+  const OLD_BRAND_REFRESH_COOKIE_NAME = "__Host-velora_refresh";
   const LEGACY_REFRESH_COOKIE_NAME = "refresh_token";
   const REFRESH_COOKIE_MAX_AGE = 2_592_000; // 30 days (Remote + PHP jwt_refresh_ttl_sec)
   const REFRESH_COOKIE_ATTRS = "Path=/; HttpOnly; Secure; SameSite=Strict";
   const REFRESH_COOKIE_CLEAR = `${REFRESH_COOKIE_NAME}=; ${REFRESH_COOKIE_ATTRS}; Max-Age=0`;
   /** Expire the pre-SEC-04 cookie name so the rename leaves nothing behind. */
   const LEGACY_REFRESH_COOKIE_CLEAR = `${LEGACY_REFRESH_COOKIE_NAME}=; ${REFRESH_COOKIE_ATTRS}; Max-Age=0`;
+  const OLD_BRAND_REFRESH_COOKIE_CLEAR = `${OLD_BRAND_REFRESH_COOKIE_NAME}=; ${REFRESH_COOKIE_ATTRS}; Max-Age=0`;
   const refreshCookie = (token: string): string =>
     `${REFRESH_COOKIE_NAME}=${token}; ${REFRESH_COOKIE_ATTRS}; Max-Age=${REFRESH_COOKIE_MAX_AGE}`;
   const extractRefreshToken = (
     cookieHeader: string | undefined,
   ): string | undefined => {
-    if (cookieHeader !== undefined) {
-      for (const part of cookieHeader.split(";")) {
-        const idx = part.indexOf("=");
-        if (idx > 0 && part.slice(0, idx).trim() === REFRESH_COOKIE_NAME) {
-          return part.slice(idx + 1).trim();
-        }
-      }
+    if (cookieHeader === undefined) return undefined;
+    let oldBrand: string | undefined;
+    for (const part of cookieHeader.split(";")) {
+      const idx = part.indexOf("=");
+      if (idx <= 0) continue;
+      const name = part.slice(0, idx).trim();
+      if (name === REFRESH_COOKIE_NAME) return part.slice(idx + 1).trim();
+      if (name === OLD_BRAND_REFRESH_COOKIE_NAME && oldBrand === undefined) oldBrand = part.slice(idx + 1).trim();
     }
-    return undefined;
+    return oldBrand;
   };
   /** Legacy refreshTokenFromRequest: tokens longer than 128 chars are invalid,
    *  never routed to the store (AuthController.php:346, VERIFIED @ edede31). */
@@ -514,7 +520,7 @@ async function route(req: IncomingMessage, config: EffectiveApiConfig, sec: { re
       return {
         status: 200,
         body: ok({ loggedOut: true }),
-        headers: { "Set-Cookie": [REFRESH_COOKIE_CLEAR, LEGACY_REFRESH_COOKIE_CLEAR] },
+        headers: { "Set-Cookie": [REFRESH_COOKIE_CLEAR, OLD_BRAND_REFRESH_COOKIE_CLEAR, LEGACY_REFRESH_COOKIE_CLEAR] },
       };
     });
   }
@@ -610,7 +616,7 @@ async function route(req: IncomingMessage, config: EffectiveApiConfig, sec: { re
       return {
         status: 200,
         body: ok({ tokens }), // refresh credential only in the cookie, never the body
-        headers: { "Set-Cookie": [refreshCookie(refreshToken), LEGACY_REFRESH_COOKIE_CLEAR] },
+        headers: { "Set-Cookie": [refreshCookie(refreshToken), OLD_BRAND_REFRESH_COOKIE_CLEAR, LEGACY_REFRESH_COOKIE_CLEAR] },
       };
     });
   }
@@ -627,14 +633,14 @@ async function route(req: IncomingMessage, config: EffectiveApiConfig, sec: { re
         return {
           status: 401,
           body: fail("REFRESH_COOKIE_MISSING", "Refresh cookie is missing.", sec.requestId),
-          headers: { "Set-Cookie": [REFRESH_COOKIE_CLEAR, LEGACY_REFRESH_COOKIE_CLEAR] },
+          headers: { "Set-Cookie": [REFRESH_COOKIE_CLEAR, OLD_BRAND_REFRESH_COOKIE_CLEAR, LEGACY_REFRESH_COOKIE_CLEAR] },
         };
       }
       if (refreshToken.length > REFRESH_TOKEN_MAX_LENGTH) {
         return {
           status: 401,
           body: fail("INVALID_TOKEN", "Invalid token.", sec.requestId),
-          headers: { "Set-Cookie": [REFRESH_COOKIE_CLEAR, LEGACY_REFRESH_COOKIE_CLEAR] },
+          headers: { "Set-Cookie": [REFRESH_COOKIE_CLEAR, OLD_BRAND_REFRESH_COOKIE_CLEAR, LEGACY_REFRESH_COOKIE_CLEAR] },
         };
       }
       try {
@@ -646,7 +652,7 @@ async function route(req: IncomingMessage, config: EffectiveApiConfig, sec: { re
         return {
           status: 200,
           body: ok({ tokens }),
-          headers: { "Set-Cookie": [refreshCookie(rotated), LEGACY_REFRESH_COOKIE_CLEAR] },
+          headers: { "Set-Cookie": [refreshCookie(rotated), OLD_BRAND_REFRESH_COOKIE_CLEAR, LEGACY_REFRESH_COOKIE_CLEAR] },
         };
       } catch (err) {
         // Remote-verified: any refresh failure clears the HttpOnly cookie.
@@ -654,7 +660,7 @@ async function route(req: IncomingMessage, config: EffectiveApiConfig, sec: { re
           return {
             status: err.status,
             body: fail(err.code, err.message, sec.requestId, err.details),
-            headers: { "Set-Cookie": [REFRESH_COOKIE_CLEAR, LEGACY_REFRESH_COOKIE_CLEAR] },
+            headers: { "Set-Cookie": [REFRESH_COOKIE_CLEAR, OLD_BRAND_REFRESH_COOKIE_CLEAR, LEGACY_REFRESH_COOKIE_CLEAR] },
           };
         }
         throw err;
