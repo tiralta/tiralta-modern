@@ -124,7 +124,7 @@ class FakeBotApi implements TelegramBotApi {
     return { canSendMessages: this.memberResult.canSendMessages ?? null, ...this.memberResult };
   }
   async getMe() {
-    return { id: "42", username: "velora_journal_bot" };
+    return { id: "42", username: "tiralta_journal_bot" };
   }
   async getUpdates(): Promise<TelegramUpdate[]> {
     return [];
@@ -168,7 +168,7 @@ function makeBot(options: { now?: () => Date; limiter?: RateLimiter; posts?: boo
   const links = new TelegramLinkService({
     store,
     audit,
-    botUsername: () => "velora_journal_bot",
+    botUsername: () => "tiralta_journal_bot",
     ...(options.now === undefined ? {} : { now: options.now }),
   });
   const tradeStore = new MemoryTradeStore();
@@ -1079,7 +1079,7 @@ function makeProbedBot(options: ProbedBotOptions = {}) {
   };
 
   const api = new FakeBotApi();
-  const links = new TelegramLinkService({ store, audit: new MemoryAuditStore(), botUsername: () => "velora_journal_bot" });
+  const links = new TelegramLinkService({ store, audit: new MemoryAuditStore(), botUsername: () => "tiralta_journal_bot" });
   const trades = new TradeService({
     store: new MemoryTradeStore(),
     getUserTimezone: async () => "Asia/Tehran",

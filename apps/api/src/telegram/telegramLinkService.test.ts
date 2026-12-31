@@ -15,7 +15,7 @@ import { MemoryTelegramStore } from "./memoryTelegramStore.js";
 import { TelegramLinkService, hashToken, maskTelegramUserId } from "./telegramLinkService.js";
 import { telegramDeepLink } from "@tiralta/contracts";
 
-const BOT = "velora_journal_bot";
+const BOT = "tiralta_journal_bot";
 
 /** A store whose identity read fails, for the LINK_ERROR path. */
 class BrokenIdentityStore extends MemoryTelegramStore {

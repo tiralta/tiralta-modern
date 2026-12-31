@@ -61,7 +61,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
       <aside className={`sidebar${open ? ' drawer-open' : ''}`} id="tiraltaSidebar">
         <div className="sb-logo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img alt="V" src="/velora-logo.svg" />
+          <img alt="V" src="/tiralta-logo.svg" />
           <span>TIRALTA</span>
         </div>
         <nav className="sb-nav">

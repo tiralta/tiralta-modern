@@ -39,7 +39,7 @@ import type { TelegramUpdate } from "@tiralta/contracts";
 const JWT_SECRET = "telegram-routes-test-secret-0123456789abcdef"; // test-only
 const BOT_TOKEN = "123456789:AAHtest-token-DO-NOT-LEAK-0123456789";
 const WEBHOOK_SECRET = "whsec_test_0123456789abcdef";
-const BOT_USERNAME = "velora_journal_bot";
+const BOT_USERNAME = "tiralta_journal_bot";
 const APP_URL = "https://app.tiralta.example";
 
 interface Envelope<T = Record<string, unknown>> {
