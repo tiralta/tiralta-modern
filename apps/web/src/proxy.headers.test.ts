@@ -78,3 +78,9 @@ test("S2: nonce generation failure is refused (503), never a predictable nonce",
     assert.equal(cryptoObj.randomUUID, original, "crypto restored");
   }
 });
+
+test("AC-89: public route emits BOTH X-Tiralta-Locale (new) and X-VELORA-Locale (legacy, dual period)", async () => {
+  const res = await proxy(new NextRequest("http://localhost/en/markets"));
+  assert.equal(res.headers.get("X-Tiralta-Locale"), "en");
+  assert.equal(res.headers.get("X-VELORA-Locale"), "en");
+});

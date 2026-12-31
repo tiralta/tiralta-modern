@@ -17,6 +17,6 @@ export async function authI18n(locale: Locale) {
 
 export async function resolveLocale(): Promise<Locale> {
   const h = await headers();
-  const raw = h.get("x-velora-locale") ?? h.get("X-VELORA-Locale") ?? "fa";
+  const raw = h.get("x-tiralta-locale") ?? h.get("x-velora-locale") ?? "fa";
   return raw === "en" ? "en" : "fa";
 }

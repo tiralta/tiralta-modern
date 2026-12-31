@@ -2450,3 +2450,8 @@ remains the no-egress path.
 - apps/web + legacy web/: `--velora-*` vars, `.velora-*` classes, `data-velora-*` attrs, `velora:session|user-locale|locale-change` window events, `dataset.veloraSounds` → tiralta. Both CSS and TSX sides renamed together; no behavior change.
 - Untouched (other categories): headers, cookies, localStorage keys, env, domains, legacy asset filenames in comments, `velora-logo.svg`.
 - Guard test `apps/web/src/i18n/noLegacyCssNames.test.ts`. Evidence: typecheck, web/ tsc, secret-scan, full `npm test`.
+
+## AC-89 — 2026-12-31 · rename: locale header X-VELORA-Locale → X-Tiralta-Locale (category 3, dual period)
+- API kernel and web proxy now emit `X-Tiralta-Locale` AND the legacy `X-VELORA-Locale` (same value); internal request header `x-tiralta-locale` set alongside `x-velora-locale`; readers prefer the new name and fall back to the old. `LOCALE_HEADER_TIRALTA` added to contracts.
+- Not changed: `X-Velora-Relay-Token` (n8n external, OWNER DECISION), `x-velora-edge`, `X-Velora-Edge-Gate`, parity spec (legacy PHP emits only the old name). Removal of the legacy name: separate follow-up PR.
+- Migration impact: none. Evidence: typecheck; tests (server, contracts, proxy headers). Review: self-review (independent reviewer unavailable).

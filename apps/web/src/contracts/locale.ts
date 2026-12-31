@@ -2,6 +2,9 @@
 // Frozen URL contract: "/" = fa default, "/en/" prefix for English,
 // checkout = "/fa/checkout" + "/en/checkout" (owner decision).
 // X-VELORA-Locale header preserved (external contract C-02).
+// Brand rename (AC-89): X-Tiralta-Locale is the new name; the legacy name is still
+// emitted/accepted for one release (dual period), removal in a separate PR.
+export const LOCALE_HEADER_TIRALTA = "X-Tiralta-Locale" as const;
 export const LOCALE_HEADER = "X-VELORA-Locale" as const;
 export type Locale = "fa" | "en";
 

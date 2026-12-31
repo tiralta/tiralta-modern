@@ -9,6 +9,7 @@ import {
   resolvePublicRoute,
   CACHE_POLICY,
   LOCALE_HEADER,
+  LOCALE_HEADER_TIRALTA,
   phpUtcTimestamp,
   registerRequest,
   loginRequest,
@@ -458,6 +459,7 @@ async function route(req: IncomingMessage, config: EffectiveApiConfig, sec: { re
         status: 200,
         body: ok({ locale: pub.locale, routeClass: pub.routeClass }),
         headers: {
+          [LOCALE_HEADER_TIRALTA]: pub.locale,
           [LOCALE_HEADER]: pub.locale,
           "Cache-Control": CACHE_POLICY[pub.routeClass],
         },
