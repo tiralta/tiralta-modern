@@ -32,7 +32,7 @@ async function setup(): Promise<{ pool: { query: (sql: string, params?: unknown[
   const pool = prepared.pool as unknown as { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> };
   const q = qWrap(pool);
   seq += 1;
-  const email = `int-pg-${Date.now()}-${seq}@velora.test`;
+  const email = `int-pg-${Date.now()}-${seq}@tiralta.test`;
   const rows = await q(`INSERT INTO users (email, password_hash, locale, timezone, role, email_verified_at) VALUES ($1, 'x', 'fa', 'Asia/Tehran', 'user', now()) RETURNING id::text AS id`, [email]);
   const userId = String(rows[0]!["id"]);
   return {

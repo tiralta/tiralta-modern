@@ -89,8 +89,8 @@ async function withServer(
   }
 
   try {
-    const ownerToken = await makeUser("cred-owner@velora.example");
-    const otherToken = await makeUser("cred-other@velora.example");
+    const ownerToken = await makeUser("cred-owner@tiralta.example");
+    const otherToken = await makeUser("cred-other@tiralta.example");
     await fn(base, { ownerToken, otherToken });
   } finally {
     await new Promise<void>((r) => app.close(() => r()));

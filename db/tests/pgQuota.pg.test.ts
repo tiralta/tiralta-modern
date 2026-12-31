@@ -46,18 +46,18 @@ async function harness(): Promise<{
   pool.on("error", () => { /* idle-client socket errors must not crash the battery */ });
   await pool.query(
     "INSERT INTO users (email, password_hash) VALUES ($1,'x'), ($2,'y'), ($3,'z') ON CONFLICT (email) DO NOTHING",
-    ["pgquota-free@velora.test", "pgquota-race@velora.test", "pgquota-pro@velora.test"],
+    ["pgquota-free@tiralta.test", "pgquota-race@tiralta.test", "pgquota-pro@tiralta.test"],
   );
   const ids = await pool.query(
     "SELECT id, email FROM users WHERE email IN ($1,$2,$3)",
-    ["pgquota-free@velora.test", "pgquota-race@velora.test", "pgquota-pro@velora.test"],
+    ["pgquota-free@tiralta.test", "pgquota-race@tiralta.test", "pgquota-pro@tiralta.test"],
   );
   const byEmail = new Map<string, string>(
     ids.rows.map((r: { id: string; email: string }) => [r.email, String(r.id)]),
   );
-  const freeUser = byEmail.get("pgquota-free@velora.test")!;
-  const raceUser = byEmail.get("pgquota-race@velora.test")!;
-  const proUser = byEmail.get("pgquota-pro@velora.test")!;
+  const freeUser = byEmail.get("pgquota-free@tiralta.test")!;
+  const raceUser = byEmail.get("pgquota-race@tiralta.test")!;
+  const proUser = byEmail.get("pgquota-pro@tiralta.test")!;
   const plans: Record<string, string> = { [freeUser]: "free", [raceUser]: "free", [proUser]: "pro" };
   const mkService = () =>
     new AccountService({

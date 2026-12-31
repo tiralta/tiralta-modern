@@ -91,8 +91,8 @@ async function withAuthOnly(
   const port = await listen(app);
   const base = `http://127.0.0.1:${port}`;
   try {
-    const ownerToken = await h.registerVerifyLogin(base, "hardening-owner@velora.example");
-    const otherToken = await h.registerVerifyLogin(base, "hardening-other@velora.example");
+    const ownerToken = await h.registerVerifyLogin(base, "hardening-owner@tiralta.example");
+    const otherToken = await h.registerVerifyLogin(base, "hardening-other@tiralta.example");
     await fn(base, { ownerToken, otherToken, store: h.store });
   } finally {
     await new Promise<void>((r) => app.close(() => r()));
@@ -125,10 +125,10 @@ async function withTrades(
   const port = await listen(app);
   const base = `http://127.0.0.1:${port}`;
   try {
-    const ownerToken = await h.registerVerifyLogin(base, "trades-owner@velora.example");
-    const otherToken = await h.registerVerifyLogin(base, "trades-other@velora.example");
-    const owner = await h.store.findUserByEmail("trades-owner@velora.example");
-    const other = await h.store.findUserByEmail("trades-other@velora.example");
+    const ownerToken = await h.registerVerifyLogin(base, "trades-owner@tiralta.example");
+    const otherToken = await h.registerVerifyLogin(base, "trades-other@tiralta.example");
+    const owner = await h.store.findUserByEmail("trades-owner@tiralta.example");
+    const other = await h.store.findUserByEmail("trades-other@tiralta.example");
     assert.ok(owner && other);
     await fn(base, { ownerToken, otherToken, ownerId: owner.id, otherId: other.id });
   } finally {
@@ -145,7 +145,7 @@ async function withSupport(
   const h = await makeAuthHarness();
   const support = new SupportService({ store: new MemorySupportStore() });
   const app = createApp({
-    allowedOrigins: ["https://app.velora.example"],
+    allowedOrigins: ["https://app.tiralta.example"],
     checks: { database: async () => "ok" as const },
     auth: h.auth,
     support,
@@ -154,9 +154,9 @@ async function withSupport(
   const port = await listen(app);
   const base = `http://127.0.0.1:${port}`;
   try {
-    const alice = await h.registerVerifyLogin(base, "sup-alice@velora.example");
-    const bob = await h.registerVerifyLogin(base, "sup-bob@velora.example");
-    const admin = await h.registerVerifyLogin(base, "sup-admin@velora.example", "admin");
+    const alice = await h.registerVerifyLogin(base, "sup-alice@tiralta.example");
+    const bob = await h.registerVerifyLogin(base, "sup-bob@tiralta.example");
+    const admin = await h.registerVerifyLogin(base, "sup-admin@tiralta.example", "admin");
     await fn(base, { alice, bob, admin, store: h.store });
   } finally {
     await new Promise<void>((r) => app.close(() => r()));
@@ -410,7 +410,7 @@ test("HARDENING-05: oversized requests rejected by real size limiter (413 on mou
     const hugeLogin = await fetch(`${base}/api/v1/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "x@velora.example", password: big }),
+      body: JSON.stringify({ email: "x@tiralta.example", password: big }),
     });
     assert.ok([400, 413].includes(hugeLogin.status), `2 MiB login → 400/413, got ${hugeLogin.status}`);
     assert.notEqual(hugeLogin.status, 500, "must not be 500");
@@ -423,7 +423,7 @@ test("HARDENING-05: oversized requests rejected by real size limiter (413 on mou
     const okReg = await fetch(`${base}/api/v1/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "normal-after-big@velora.example", password: "a-very-strong-password-123!", fullName: "Ok" }),
+      body: JSON.stringify({ email: "normal-after-big@tiralta.example", password: "a-very-strong-password-123!", fullName: "Ok" }),
     });
     assert.ok([201, 400].includes(okReg.status), `normal register after big → 201 or 400 (if duplicate), got ${okReg.status}`);
   });
@@ -445,7 +445,7 @@ test("HARDENING-06: security headers present on every response (CSP nonce, nosni
     const api = await fetch(`${base}/api/v1/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "x@velora.example", password: "y" }),
+      body: JSON.stringify({ email: "x@tiralta.example", password: "y" }),
     });
     assert.equal(api.headers.get("X-Content-Type-Options"), "nosniff", "api nosniff");
     assert.ok(api.headers.get("Content-Security-Policy"), "api CSP");
@@ -489,7 +489,7 @@ test("HARDENING-08: rate limiting — 429 with Retry-After (mock) and production
         const r = await fetch(`${base}/api/v1/auth/login`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: `burst-${i}@velora.example`, password: "a-very-strong-password-123!" }),
+          body: JSON.stringify({ email: `burst-${i}@tiralta.example`, password: "a-very-strong-password-123!" }),
         });
         if (r.status === 429) {
           saw429 = true;
@@ -597,7 +597,7 @@ test("HARDENING-10: dependency failure is fail-closed (health 200 / ready 503, m
     const r = await fetch(`${base}/api/v1/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "nocap@velora.example", password: "a-very-strong-password-123!", fullName: "No Cap" }),
+      body: JSON.stringify({ email: "nocap@tiralta.example", password: "a-very-strong-password-123!", fullName: "No Cap" }),
     });
     assert.equal(r.status, 503, "register without auth capability → 503");
     assert.ok(((await r.json()) as { error?: { code: string } }).error?.code, "503 must have code");

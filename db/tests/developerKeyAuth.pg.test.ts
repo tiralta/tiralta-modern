@@ -46,7 +46,7 @@ async function harness(): Promise<Harness> {
   const pool = new Pool({ connectionString: PG_URL });
   const user = await pool.query(
     "INSERT INTO users (email, password_hash) VALUES ($1,$2) RETURNING id::text AS id",
-    ["devkey@velora.test", "x"],
+    ["devkey@tiralta.test", "x"],
   );
   const userId = String((user.rows[0] as { id: string }).id);
   const q: QueryFn = async (sql, params) => (await pool.query(sql, params as unknown[])).rows;

@@ -79,9 +79,9 @@ async function seedUser(base: string, mail: LogMailProvider, email: string): Pro
 
 test("HTTP forgot-password: 200 success envelope for a KNOWN address", async () => {
   await withServer(async ({ base, mail }) => {
-    await seedUser(base, mail, "known@velora.example");
+    await seedUser(base, mail, "known@tiralta.example");
 
-    const res = await post(base, "/api/v1/auth/forgot-password", { email: "known@velora.example" });
+    const res = await post(base, "/api/v1/auth/forgot-password", { email: "known@tiralta.example" });
     const body = (await res.json()) as Envelope<{ requested: boolean }>;
 
     assert.equal(res.status, 200);
@@ -93,10 +93,10 @@ test("HTTP forgot-password: 200 success envelope for a KNOWN address", async () 
 
 test("HTTP forgot-password: KNOWN and UNKNOWN addresses are indistinguishable (no enumeration)", async () => {
   await withServer(async ({ base, mail }) => {
-    await seedUser(base, mail, "known@velora.example");
+    await seedUser(base, mail, "known@tiralta.example");
 
-    const a = await post(base, "/api/v1/auth/forgot-password", { email: "known@velora.example" });
-    const b = await post(base, "/api/v1/auth/forgot-password", { email: "ghost@velora.example" });
+    const a = await post(base, "/api/v1/auth/forgot-password", { email: "known@tiralta.example" });
+    const b = await post(base, "/api/v1/auth/forgot-password", { email: "ghost@tiralta.example" });
     const aBody = (await a.json()) as Record<string, unknown>;
     const bBody = (await b.json()) as Record<string, unknown>;
 
@@ -134,10 +134,10 @@ test("HTTP forgot-password: malformed email → 400 validation envelope", async 
 
 test("HTTP reset-password: happy path 200, then the new password logs in", async () => {
   await withServer(async ({ base, mail }) => {
-    await seedUser(base, mail, "reset@velora.example");
-    await post(base, "/api/v1/auth/forgot-password", { email: "reset@velora.example" });
+    await seedUser(base, mail, "reset@tiralta.example");
+    await post(base, "/api/v1/auth/forgot-password", { email: "reset@tiralta.example" });
 
-    const token = /#token=([A-Za-z0-9-]+)/.exec(mail.lastTo("reset@velora.example")!.text)![1]!;
+    const token = /#token=([A-Za-z0-9-]+)/.exec(mail.lastTo("reset@tiralta.example")!.text)![1]!;
     const res = await post(base, "/api/v1/auth/reset-password", {
       token,
       newPassword: NEW_PASSWORD,
@@ -147,7 +147,7 @@ test("HTTP reset-password: happy path 200, then the new password logs in", async
     assert.equal(((await res.json()) as Envelope<{ reset: boolean }>).data.reset, true);
 
     const login = await post(base, "/api/v1/auth/login", {
-      email: "reset@velora.example",
+      email: "reset@tiralta.example",
       password: NEW_PASSWORD,
     });
     assert.equal(login.status, 200);
@@ -156,9 +156,9 @@ test("HTTP reset-password: happy path 200, then the new password logs in", async
 
 test("HTTP reset-password: reused token → 409 TOKEN_ALREADY_USED", async () => {
   await withServer(async ({ base, mail }) => {
-    await seedUser(base, mail, "reuse@velora.example");
-    await post(base, "/api/v1/auth/forgot-password", { email: "reuse@velora.example" });
-    const token = /#token=([A-Za-z0-9-]+)/.exec(mail.lastTo("reuse@velora.example")!.text)![1]!;
+    await seedUser(base, mail, "reuse@tiralta.example");
+    await post(base, "/api/v1/auth/forgot-password", { email: "reuse@tiralta.example" });
+    const token = /#token=([A-Za-z0-9-]+)/.exec(mail.lastTo("reuse@tiralta.example")!.text)![1]!;
 
     await post(base, "/api/v1/auth/reset-password", { token, newPassword: NEW_PASSWORD });
     const second = await post(base, "/api/v1/auth/reset-password", {
@@ -187,7 +187,7 @@ test("HTTP reset-password: unknown token → 400 INVALID_TOKEN", async () => {
 test("HTTP resend-verification: 200 uniform envelope regardless of existence", async () => {
   await withServer(async ({ base }) => {
     const res = await post(base, "/api/v1/auth/resend-verification", {
-      email: "nobody@velora.example",
+      email: "nobody@tiralta.example",
     });
     assert.equal(res.status, 200);
     const body = (await res.json()) as Envelope<{ requested: boolean }>;
@@ -202,9 +202,9 @@ test("HTTP: all three routes fail closed with 503 when auth is not configured", 
   await withServer(
     async ({ base }) => {
       for (const [path, body] of [
-        ["/api/v1/auth/forgot-password", { email: "a@velora.example" }],
+        ["/api/v1/auth/forgot-password", { email: "a@tiralta.example" }],
         ["/api/v1/auth/reset-password", { token: "x".repeat(24), newPassword: NEW_PASSWORD }],
-        ["/api/v1/auth/resend-verification", { email: "a@velora.example" }],
+        ["/api/v1/auth/resend-verification", { email: "a@tiralta.example" }],
       ] as const) {
         const res = await post(base, path, body);
         assert.equal(res.status, 503, `${path} must fail closed`);

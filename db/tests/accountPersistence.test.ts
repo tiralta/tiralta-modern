@@ -143,7 +143,7 @@ async function freshHarness(plan: string): Promise<{
   // two users (id 1 = owner on `plan`, id 2 = other on free)
   await engine.query(
     "INSERT INTO users (email, password_hash) VALUES ($1,$2), ($3,$4)",
-    ["owner@velora.example", "x", "other@velora.example", "y"],
+    ["owner@tiralta.example", "x", "other@tiralta.example", "y"],
   );
   const plans = new Map([["1", plan], ["2", "free"]]);
   const svc = new AccountService({

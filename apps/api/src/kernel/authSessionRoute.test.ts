@@ -112,7 +112,7 @@ test("SEC-04 probe: an unknown/garbage token is unauthenticated, never an error"
 test("SEC-04 probe: a live session reports its own role, and probing does NOT rotate it", async () => {
   await withServer(async (base) => {
     const registered = await post(base, "/api/v1/auth/register", {
-      email: "probe.route@velora.example",
+      email: "probe.route@tiralta.example",
       password: "a-strong-password-1234",
       fullName: "Probe Route",
     });
@@ -121,7 +121,7 @@ test("SEC-04 probe: a live session reports its own role, and probing does NOT ro
     const verified = await post(base, "/api/v1/auth/verify-email", { token: VERIFICATION_TOKEN });
     assert.equal(verified.status, 200, "the verification route must accept the minted token");
     const login = await post(base, "/api/v1/auth/login", {
-      email: "probe.route@velora.example",
+      email: "probe.route@tiralta.example",
       password: "a-strong-password-1234",
     });
     assert.equal(login.status, 200, "a verified user logs in");
@@ -143,13 +143,13 @@ test("SEC-04 probe: a live session reports its own role, and probing does NOT ro
 test("SEC-04 probe: an ADMIN session reports the panel role the /admin gate needs", async () => {
   await withServer(async (base, store) => {
     await post(base, "/api/v1/auth/register", {
-      email: "probe.admin@velora.example",
+      email: "probe.admin@tiralta.example",
       password: "a-strong-password-1234",
       fullName: "Probe Admin",
     });
     await post(base, "/api/v1/auth/verify-email", { token: VERIFICATION_TOKEN });
     const login = await post(base, "/api/v1/auth/login", {
-      email: "probe.admin@velora.example",
+      email: "probe.admin@tiralta.example",
       password: "a-strong-password-1234",
     });
     const token = /__Host-tiralta_refresh=([^;]+)/.exec(login.setCookie)?.[1] ?? "";
@@ -159,7 +159,7 @@ test("SEC-04 probe: an ADMIN session reports the panel role the /admin gate need
     });
 
     // Promote through the real store contract (the admin routes' own path).
-    const user = await store.findUserByEmail("probe.admin@velora.example");
+    const user = await store.findUserByEmail("probe.admin@tiralta.example");
     await store.updateUserRole(user!.id, "admin", new Date());
 
     // The SAME session now answers with the panel role: the gate reads authority
@@ -183,7 +183,7 @@ test("SEC-04 probe: the body is narrow — no id, email, plan or token ever appe
     const r = await probe(base, `${REFRESH_COOKIE}=whatever`);
     assert.deepEqual(Object.keys(r.body.data as object).sort(), ["authenticated", "role"]);
     const serialized = JSON.stringify(r.body);
-    for (const forbidden of ["@velora.example", "accessToken", "refreshToken", "password", "email"]) {
+    for (const forbidden of ["@tiralta.example", "accessToken", "refreshToken", "password", "email"]) {
       assert.equal(serialized.includes(forbidden), false, `the probe body must not carry ${forbidden}`);
     }
   });

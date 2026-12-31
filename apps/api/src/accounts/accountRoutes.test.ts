@@ -70,8 +70,8 @@ async function withServer(
     return ((await login.json()) as Envelope<{ tokens: { accessToken: string } }>).data.tokens.accessToken;
   }
   try {
-    const ownerToken = await makeUser("owner@velora.example");
-    const otherToken = await makeUser("other@velora.example");
+    const ownerToken = await makeUser("owner@tiralta.example");
+    const otherToken = await makeUser("other@tiralta.example");
     await fn(base, { ownerToken, otherToken, tokens, plans });
   } finally {
     await new Promise<void>((r) => app.close(() => r()));

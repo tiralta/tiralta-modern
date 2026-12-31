@@ -43,11 +43,11 @@ test("C-34 real PostgreSQL: transactional audit + append-only", { skip: URL === 
   await (await prepareDatabase(URL as string)).close();
   await resetSchema(pool);
   const actor = await users.createUser({
-    email: "actor@velora.ir", passwordHash: "x", fullName: "Actor",
+    email: "actor@tiralta.ir", passwordHash: "x", fullName: "Actor",
     locale: "en", timezone: "UTC", now: NOW,
   });
   const target = await users.createUser({
-    email: "target@velora.ir", passwordHash: "x", fullName: "Target",
+    email: "target@tiralta.ir", passwordHash: "x", fullName: "Target",
     locale: "en", timezone: "UTC", now: NOW,
   });
 

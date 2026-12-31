@@ -66,7 +66,7 @@ function makeService(overrides: { now?: () => Date } = {}): TestHarness {
 
 async function registerVerifiedUser(
   h: TestHarness,
-  email = "user@velora.example",
+  email = "user@tiralta.example",
   password = "a-strong-password-123",
 ): Promise<void> {
   await h.service.register({ email, password });
@@ -77,16 +77,16 @@ async function registerVerifiedUser(
 
 test("register: new user → {verificationRequired, email}, no messageKey", async () => {
   const h = makeService();
-  const r = await h.service.register({ email: "new@velora.example", password: "a-strong-password-123" });
-  assert.deepEqual(r, { verificationRequired: true, email: "new@velora.example" });
+  const r = await h.service.register({ email: "new@tiralta.example", password: "a-strong-password-123" });
+  assert.deepEqual(r, { verificationRequired: true, email: "new@tiralta.example" });
 });
 
 test("C-41 register: dispatches EXACTLY ONE verification email to the new user", async () => {
   const h = makeService();
-  await h.service.register({ email: "dispatch@velora.example", password: "a-strong-password-123" });
+  await h.service.register({ email: "dispatch@tiralta.example", password: "a-strong-password-123" });
 
   assert.equal(h.mail.outbox.length, 1, "registration must dispatch exactly one email");
-  const msg = h.mail.lastTo("dispatch@velora.example");
+  const msg = h.mail.lastTo("dispatch@tiralta.example");
   assert.ok(msg !== null, "the verification email must target the registered address");
   assert.equal(msg.subject, "Verify your TIRALTA TRADE email address");
 
@@ -100,14 +100,14 @@ test("C-41 register: dispatches EXACTLY ONE verification email to the new user",
 
 test("C-41 register: the raw token is persisted only as a hash and never returned", async () => {
   const h = makeService();
-  const res = await h.service.register({ email: "nosecret@velora.example", password: "a-strong-password-123" });
+  const res = await h.service.register({ email: "nosecret@tiralta.example", password: "a-strong-password-123" });
   const token = h.tokens[0]!;
 
   // API response must not carry the token.
   assert.equal(JSON.stringify(res).includes(token), false, "API response must not expose the token");
 
   // Storage must hold the sha256 hash, never the raw value.
-  const user = await h.store.findUserByEmail("nosecret@velora.example");
+  const user = await h.store.findUserByEmail("nosecret@tiralta.example");
   const latest = await h.store.latestVerification(user!.id);
   assert.ok(latest !== null);
   assert.equal(latest.tokenHash.includes(token), false, "raw token must never be stored");
@@ -131,28 +131,28 @@ test("C-41 register: a mail provider FAILURE never changes the registration outc
     mail: throwing,
   });
 
-  const r = await svc.register({ email: "boom@velora.example", password: "a-strong-password-123" });
-  assert.deepEqual(r, { verificationRequired: true, email: "boom@velora.example" });
-  assert.ok((await store.findUserByEmail("boom@velora.example")) !== null, "account still created");
+  const r = await svc.register({ email: "boom@tiralta.example", password: "a-strong-password-123" });
+  assert.deepEqual(r, { verificationRequired: true, email: "boom@tiralta.example" });
+  assert.ok((await store.findUserByEmail("boom@tiralta.example")) !== null, "account still created");
 });
 
 test("C-41 resend: re-registering an unverified user dispatches another email", async () => {
   const h = makeService({ now: () => new Date("2026-01-01T00:00:00.000Z") });
-  await h.service.register({ email: "again@velora.example", password: "a-strong-password-123" });
+  await h.service.register({ email: "again@tiralta.example", password: "a-strong-password-123" });
   assert.equal(h.mail.outbox.length, 1);
 
   // Second attempt after the retry interval — existing rate-limit semantics
   // are unchanged; this only proves the dispatch still happens.
   const later = makeService({ now: () => new Date("2026-01-01T00:05:00.000Z") });
-  await later.service.register({ email: "again2@velora.example", password: "a-strong-password-123" });
+  await later.service.register({ email: "again2@tiralta.example", password: "a-strong-password-123" });
   assert.equal(later.mail.outbox.length, 1, "resend path dispatches through the same port");
 });
 
 test("register: duplicate VERIFIED email → 409 EMAIL_ALREADY_REGISTERED", async () => {
   const h = makeService();
-  await registerVerifiedUser(h, "dupe@velora.example");
+  await registerVerifiedUser(h, "dupe@tiralta.example");
   await assert.rejects(
-    h.service.register({ email: "DUPE@velora.example", password: "another-strong-pass-456" }),
+    h.service.register({ email: "DUPE@tiralta.example", password: "another-strong-pass-456" }),
     (e: unknown) => e instanceof AuthError && e.status === 409 && e.code === "EMAIL_ALREADY_REGISTERED",
   );
 });
@@ -165,16 +165,16 @@ test("register: unverified re-register → 60s retry delay, then resend path (re
   // owner review when the Phase I email waves revisit resend limits).
   let clock = new Date("2026-09-12T10:00:00Z");
   const h = makeService({ now: () => clock });
-  await h.service.register({ email: "unverified@velora.example", password: "a-strong-password-123" });
+  await h.service.register({ email: "unverified@tiralta.example", password: "a-strong-password-123" });
 
   clock = new Date("2026-09-12T10:00:30Z"); // within 60s → retry delay
   await assert.rejects(
-    h.service.register({ email: "unverified@velora.example", password: "a-strong-password-123" }),
+    h.service.register({ email: "unverified@tiralta.example", password: "a-strong-password-123" }),
     (e: unknown) => e instanceof AuthError && e.code === "VERIFICATION_RETRY_DELAY",
   );
 
   clock = new Date("2026-09-12T10:02:00Z"); // after the interval → resend
-  const r = await h.service.register({ email: "unverified@velora.example", password: "a-strong-password-123" });
+  const r = await h.service.register({ email: "unverified@tiralta.example", password: "a-strong-password-123" });
   assert.equal(r.messageKey, "auth.verificationResent");
   assert.equal(r.verificationRequired, true);
 });
@@ -182,7 +182,7 @@ test("register: unverified re-register → 60s retry delay, then resend path (re
 test("verifyEmail: valid token verifies; replay → alreadyVerified; bad/expired → 401 INVALID_TOKEN", async () => {
   let clock = new Date("2026-09-12T10:00:00Z");
   const h = makeService({ now: () => clock });
-  await h.service.register({ email: "verify@velora.example", password: "a-strong-password-123" });
+  await h.service.register({ email: "verify@tiralta.example", password: "a-strong-password-123" });
   const token = h.tokens.shift();
 
   const first = await h.service.verifyEmail(token!);
@@ -198,7 +198,7 @@ test("verifyEmail: valid token verifies; replay → alreadyVerified; bad/expired
     (e: unknown) => e instanceof AuthError && e.status === 401 && e.code === "INVALID_TOKEN",
   );
 
-  await h.service.register({ email: "expired@velora.example", password: "a-strong-password-123" });
+  await h.service.register({ email: "expired@tiralta.example", password: "a-strong-password-123" });
   const expiredToken = h.tokens.shift();
   clock = new Date("2026-09-14T10:00:00Z"); // beyond the 24h expiry
   await assert.rejects(
@@ -209,32 +209,32 @@ test("verifyEmail: valid token verifies; replay → alreadyVerified; bad/expired
 
 test("login: failure order — credentials, then status, then verification", async () => {
   const h = makeService();
-  await registerVerifiedUser(h, "active@velora.example", "right-password-123");
+  await registerVerifiedUser(h, "active@tiralta.example", "right-password-123");
 
   await assert.rejects(
-    h.service.login({ email: "active@velora.example", password: "wrong-password-999" }),
+    h.service.login({ email: "active@tiralta.example", password: "wrong-password-999" }),
     (e: unknown) => e instanceof AuthError && e.status === 401 && e.code === "INVALID_CREDENTIALS",
   );
   await assert.rejects(
-    h.service.login({ email: "ghost@velora.example", password: "whatever-password-1" }),
+    h.service.login({ email: "ghost@tiralta.example", password: "whatever-password-1" }),
     (e: unknown) => e instanceof AuthError && e.code === "INVALID_CREDENTIALS",
   );
 
-  await registerVerifiedUser(h, "inactive@velora.example", "right-password-123");
-  const inactive = await h.store.findUserByEmail("inactive@velora.example");
+  await registerVerifiedUser(h, "inactive@tiralta.example", "right-password-123");
+  const inactive = await h.store.findUserByEmail("inactive@tiralta.example");
   assert.ok(inactive !== null);
   (inactive as { status: string }).status = "suspended";
   await assert.rejects(
-    h.service.login({ email: "inactive@velora.example", password: "right-password-123" }),
+    h.service.login({ email: "inactive@tiralta.example", password: "right-password-123" }),
     (e: unknown) => e instanceof AuthError && e.code === "ACCOUNT_INACTIVE",
   );
 });
 
 test("login: UNVERIFIED email → 401 EMAIL_NOT_VERIFIED", async () => {
   const h = makeService();
-  await h.service.register({ email: "unv@velora.example", password: "a-strong-password-123" });
+  await h.service.register({ email: "unv@tiralta.example", password: "a-strong-password-123" });
   await assert.rejects(
-    h.service.login({ email: "unv@velora.example", password: "a-strong-password-123" }),
+    h.service.login({ email: "unv@tiralta.example", password: "a-strong-password-123" }),
     (e: unknown) => e instanceof AuthError && e.code === "EMAIL_NOT_VERIFIED",
   );
 });
@@ -242,7 +242,7 @@ test("login: UNVERIFIED email → 401 EMAIL_NOT_VERIFIED", async () => {
 test("login: legacy $2y$ verifies AND rehashes to exact Argon2id through the store (S5 boundary)", async () => {
   const h = makeService();
   const legacy = await h.store.createUser({
-    email: "legacy@velora.example",
+    email: "legacy@tiralta.example",
     passwordHash: PHP_BCRYPT_2Y_COST10,
     fullName: "Legacy User",
     timezone: "UTC",
@@ -251,38 +251,38 @@ test("login: legacy $2y$ verifies AND rehashes to exact Argon2id through the sto
   });
   await h.store.markEmailVerified(legacy.id, new Date("2026-09-12T09:01:00Z"));
 
-  const pair = await h.service.login({ email: "legacy@velora.example", password: VECTOR_PASSWORD });
+  const pair = await h.service.login({ email: "legacy@tiralta.example", password: VECTOR_PASSWORD });
   assert.equal(pair.tokenType, "Bearer");
   assert.equal(pair.expiresIn, ACCESS_TOKEN_TTL_SECONDS);
-  assert.equal(pair.user.email, "legacy@velora.example");
+  assert.equal(pair.user.email, "legacy@tiralta.example");
   assert.equal(pair.user.plan, "free");
 
-  const stored = await h.store.findUserByEmail("legacy@velora.example");
+  const stored = await h.store.findUserByEmail("legacy@tiralta.example");
   assert.ok(stored!.passwordHash.startsWith("$argon2id$v=19$m=19456,t=2,p=1$"), "rehash persisted");
 
   const payload = h.service.verifyAccessToken(pair.accessToken);
   assert.equal(payload?.sub, legacy.id);
   assert.equal(payload?.role, "user");
 
-  const second = await h.service.login({ email: "legacy@velora.example", password: VECTOR_PASSWORD });
+  const second = await h.service.login({ email: "legacy@tiralta.example", password: VECTOR_PASSWORD });
   assert.ok(second.accessToken.length > 0);
-  const storedAfter = await h.store.findUserByEmail("legacy@velora.example");
+  const storedAfter = await h.store.findUserByEmail("legacy@tiralta.example");
   assert.equal(storedAfter!.passwordHash, stored!.passwordHash, "no unnecessary rehash");
 });
 
 test("login: compliant Argon2id user — no unnecessary rehash", async () => {
   const h = makeService();
-  await registerVerifiedUser(h, "modern@velora.example", "compliant-password-42");
-  const before = (await h.store.findUserByEmail("modern@velora.example"))!.passwordHash;
-  await h.service.login({ email: "modern@velora.example", password: "compliant-password-42" });
-  const after = (await h.store.findUserByEmail("modern@velora.example"))!.passwordHash;
+  await registerVerifiedUser(h, "modern@tiralta.example", "compliant-password-42");
+  const before = (await h.store.findUserByEmail("modern@tiralta.example"))!.passwordHash;
+  await h.service.login({ email: "modern@tiralta.example", password: "compliant-password-42" });
+  const after = (await h.store.findUserByEmail("modern@tiralta.example"))!.passwordHash;
   assert.equal(after, before);
 });
 
 test("refresh: rotates the session; old token dies, new one works", async () => {
   const h = makeService();
-  await registerVerifiedUser(h, "refresh@velora.example", "a-strong-password-123");
-  const pair = await h.service.login({ email: "refresh@velora.example", password: "a-strong-password-123" });
+  await registerVerifiedUser(h, "refresh@tiralta.example", "a-strong-password-123");
+  const pair = await h.service.login({ email: "refresh@tiralta.example", password: "a-strong-password-123" });
 
   const rotated = await h.service.refresh(pair.refreshToken);
   assert.notEqual(rotated.refreshToken, pair.refreshToken);
@@ -299,8 +299,8 @@ test("refresh: rotates the session; old token dies, new one works", async () => 
 test("refresh: expired session → SESSION_EXPIRED", async () => {
   let clock = new Date("2026-09-12T10:00:00Z");
   const h = makeService({ now: () => clock });
-  await registerVerifiedUser(h, "exp@velora.example", "a-strong-password-123");
-  const pair = await h.service.login({ email: "exp@velora.example", password: "a-strong-password-123" });
+  await registerVerifiedUser(h, "exp@tiralta.example", "a-strong-password-123");
+  const pair = await h.service.login({ email: "exp@tiralta.example", password: "a-strong-password-123" });
   clock = new Date("2026-11-01T10:00:00Z"); // > 30 days
   await assert.rejects(
     h.service.refresh(pair.refreshToken),
@@ -310,8 +310,8 @@ test("refresh: expired session → SESSION_EXPIRED", async () => {
 
 test("logout: revokes the session (idempotent); refresh after logout → INVALID_TOKEN", async () => {
   const h = makeService();
-  await registerVerifiedUser(h, "out@velora.example", "a-strong-password-123");
-  const pair = await h.service.login({ email: "out@velora.example", password: "a-strong-password-123" });
+  await registerVerifiedUser(h, "out@tiralta.example", "a-strong-password-123");
+  const pair = await h.service.login({ email: "out@tiralta.example", password: "a-strong-password-123" });
   await h.service.logout(pair.refreshToken);
   await h.service.logout(pair.refreshToken); // idempotent
   await assert.rejects(
@@ -322,8 +322,8 @@ test("logout: revokes the session (idempotent); refresh after logout → INVALID
 
 test("me: returns the Remote-verified PublicUserDto shape", async () => {
   const h = makeService();
-  await registerVerifiedUser(h, "me@velora.example", "a-strong-password-123");
-  const user = await h.store.findUserByEmail("me@velora.example");
+  await registerVerifiedUser(h, "me@tiralta.example", "a-strong-password-123");
+  const user = await h.store.findUserByEmail("me@tiralta.example");
   const dto = await h.service.me(user!.id);
   assert.deepEqual(Object.keys(dto).sort(), [
     "aiConsent",
@@ -345,9 +345,9 @@ test("me: returns the Remote-verified PublicUserDto shape", async () => {
 
 test("changePassword: policy + revocation semantics (service level)", async () => {
   const h = makeService();
-  await registerVerifiedUser(h, "policy@velora.example", "original-password-123");
-  const userId = (await h.store.findUserByEmail("policy@velora.example"))!.id;
-  const pair = await h.service.login({ email: "policy@velora.example", password: "original-password-123" });
+  await registerVerifiedUser(h, "policy@tiralta.example", "original-password-123");
+  const userId = (await h.store.findUserByEmail("policy@tiralta.example"))!.id;
+  const pair = await h.service.login({ email: "policy@tiralta.example", password: "original-password-123" });
 
   // weak new password → VALIDATION_FAILED on newPassword (Local policy min 10; PHP min 8 — documented difference)
   await assert.rejects(
@@ -364,14 +364,14 @@ test("changePassword: policy + revocation semantics (service level)", async () =
   // every session of the user is revoked
   await assert.rejects(h.service.refresh(pair.refreshToken));
   // new password verifies; old one does not
-  await assert.rejects(h.service.login({ email: "policy@velora.example", password: "original-password-123" }));
-  await h.service.login({ email: "policy@velora.example", password: "rotated-password-456" });
+  await assert.rejects(h.service.login({ email: "policy@tiralta.example", password: "original-password-123" }));
+  await h.service.login({ email: "policy@tiralta.example", password: "rotated-password-456" });
 });
 
 test("preferences + email preferences service contracts", async () => {
   const h = makeService();
-  await registerVerifiedUser(h, "svc-pref@velora.example", "a-strong-password-123");
-  const userId = (await h.store.findUserByEmail("svc-pref@velora.example"))!.id;
+  await registerVerifiedUser(h, "svc-pref@tiralta.example", "a-strong-password-123");
+  const userId = (await h.store.findUserByEmail("svc-pref@tiralta.example"))!.id;
 
   // no field → 400
   await assert.rejects(
@@ -406,8 +406,8 @@ test("preferences + email preferences service contracts", async () => {
 // ---------------------------------------------------------------------------
 test("locale provenance: an explicit change records source 'user' + a timestamp", async () => {
   const h = makeService();
-  await registerVerifiedUser(h, "locale-prov@velora.example", "a-strong-password-123");
-  const userId = (await h.store.findUserByEmail("locale-prov@velora.example"))!.id;
+  await registerVerifiedUser(h, "locale-prov@tiralta.example", "a-strong-password-123");
+  const userId = (await h.store.findUserByEmail("locale-prov@tiralta.example"))!.id;
 
   const before = (await h.store.findUserById(userId))!;
   assert.equal(before.localeSource, "default", "a registration without a locale keeps the column default");
@@ -423,8 +423,8 @@ test("locale provenance: an explicit change records source 'user' + a timestamp"
 
 test("locale provenance: an AI-consent-only update leaves locale_source and locale_updated_at alone", async () => {
   const h = makeService();
-  await registerVerifiedUser(h, "locale-prov2@velora.example", "a-strong-password-123");
-  const userId = (await h.store.findUserByEmail("locale-prov2@velora.example"))!.id;
+  await registerVerifiedUser(h, "locale-prov2@tiralta.example", "a-strong-password-123");
+  const userId = (await h.store.findUserByEmail("locale-prov2@tiralta.example"))!.id;
 
   await h.service.updatePreferences(userId, { locale: "en" });
   const chosen = (await h.store.findUserById(userId))!;
@@ -440,8 +440,8 @@ test("locale provenance: an AI-consent-only update leaves locale_source and loca
 
 test("locale provenance: registration that carries a locale records source 'user' (Legacy AuthService)", async () => {
   const h = makeService();
-  await h.service.register({ email: "locale-at-signup@velora.example", password: "a-strong-password-123", locale: "en" });
-  const user = (await h.store.findUserByEmail("locale-at-signup@velora.example"))!;
+  await h.service.register({ email: "locale-at-signup@tiralta.example", password: "a-strong-password-123", locale: "en" });
+  const user = (await h.store.findUserByEmail("locale-at-signup@tiralta.example"))!;
   assert.equal(user.locale, "en");
   assert.equal(user.localeSource, "user");
   assert.notEqual(user.localeUpdatedAt, null);
@@ -461,15 +461,15 @@ test("SEC-04 sessionProbe: no cookie, unknown token → unauthenticated (no thro
 
 test("SEC-04 sessionProbe: a live session reports authenticated + the caller's OWN role", async () => {
   const h = makeService();
-  await registerVerifiedUser(h, "probe@velora.example", "a-strong-password-123");
-  const pair = await h.service.login({ email: "probe@velora.example", password: "a-strong-password-123" });
+  await registerVerifiedUser(h, "probe@tiralta.example", "a-strong-password-123");
+  const pair = await h.service.login({ email: "probe@tiralta.example", password: "a-strong-password-123" });
   assert.deepEqual(await h.service.sessionProbe(pair.refreshToken), { authenticated: true, role: "user" });
 });
 
 test("SEC-04 sessionProbe is READ-ONLY: the token survives, the session is not rotated", async () => {
   const h = makeService();
-  await registerVerifiedUser(h, "readonly@velora.example", "a-strong-password-123");
-  const pair = await h.service.login({ email: "readonly@velora.example", password: "a-strong-password-123" });
+  await registerVerifiedUser(h, "readonly@tiralta.example", "a-strong-password-123");
+  const pair = await h.service.login({ email: "readonly@tiralta.example", password: "a-strong-password-123" });
 
   for (let i = 0; i < 5; i++) {
     assert.deepEqual(await h.service.sessionProbe(pair.refreshToken), { authenticated: true, role: "user" });
@@ -487,22 +487,22 @@ test("SEC-04 sessionProbe: revoked, expired and inactive all read as unauthentic
   const h = makeService({ now: () => clock });
 
   // revoked (logout)
-  await registerVerifiedUser(h, "revoked@velora.example", "a-strong-password-123");
-  const revoked = await h.service.login({ email: "revoked@velora.example", password: "a-strong-password-123" });
+  await registerVerifiedUser(h, "revoked@tiralta.example", "a-strong-password-123");
+  const revoked = await h.service.login({ email: "revoked@tiralta.example", password: "a-strong-password-123" });
   await h.service.logout(revoked.refreshToken);
   assert.deepEqual(await h.service.sessionProbe(revoked.refreshToken), { authenticated: false });
 
   // expired (30-day refresh TTL)
-  await registerVerifiedUser(h, "expired@velora.example", "a-strong-password-123");
-  const expired = await h.service.login({ email: "expired@velora.example", password: "a-strong-password-123" });
+  await registerVerifiedUser(h, "expired@tiralta.example", "a-strong-password-123");
+  const expired = await h.service.login({ email: "expired@tiralta.example", password: "a-strong-password-123" });
   clock = new Date("2026-11-01T10:00:00Z");
   assert.deepEqual(await h.service.sessionProbe(expired.refreshToken), { authenticated: false });
 
   // deactivated account, live session
   clock = new Date("2026-11-02T10:00:00Z");
-  await registerVerifiedUser(h, "inactive@velora.example", "a-strong-password-123");
-  const inactive = await h.service.login({ email: "inactive@velora.example", password: "a-strong-password-123" });
-  const user = await h.store.findUserByEmail("inactive@velora.example");
+  await registerVerifiedUser(h, "inactive@tiralta.example", "a-strong-password-123");
+  const inactive = await h.service.login({ email: "inactive@tiralta.example", password: "a-strong-password-123" });
+  const user = await h.store.findUserByEmail("inactive@tiralta.example");
   await h.store.updateUserStatus(user!.id, "suspended", clock);
   assert.deepEqual(await h.service.sessionProbe(inactive.refreshToken), { authenticated: false });
 });
@@ -520,8 +520,8 @@ test("SEC-04 sessionProbe: refresh() still names its refusal reasons (the refact
     h.service.refresh("bogus"),
     (e: unknown) => e instanceof AuthError && e.code === "INVALID_TOKEN",
   );
-  await registerVerifiedUser(h, "codes@velora.example", "a-strong-password-123");
-  const pair = await h.service.login({ email: "codes@velora.example", password: "a-strong-password-123" });
+  await registerVerifiedUser(h, "codes@tiralta.example", "a-strong-password-123");
+  const pair = await h.service.login({ email: "codes@tiralta.example", password: "a-strong-password-123" });
   clock = new Date("2026-11-01T10:00:00Z");
   await assert.rejects(
     h.service.refresh(pair.refreshToken),

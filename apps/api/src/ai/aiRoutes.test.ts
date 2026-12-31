@@ -222,7 +222,7 @@ async function build(options: { withAi?: boolean; withAdmin?: boolean; secrets?:
   };
 
   const app = createApp({
-    allowedOrigins: ["https://app.velora.example"],
+    allowedOrigins: ["https://app.tiralta.example"],
     checks: { database: async () => "ok" as const },
     auth,
     adminUsers: users,
@@ -299,7 +299,7 @@ const code = (json: Record<string, unknown>): string => String(((json["error"] ?
 
 test("screenshot extraction validates images, uses local OCR without consent, and returns a reviewable draft", async () => {
   const h = await build({ localOcr: true });
-  const token = await h.login(`screenshot-${Date.now()}@velora.test`);
+  const token = await h.login(`screenshot-${Date.now()}@tiralta.test`);
   h.consent.granted = false;
   const screenshot = readFileSync(new URL("./__fixtures__/ocr-trade-screenshot.png", import.meta.url));
   const imageUrl = `data:image/png;base64,${screenshot.toString("base64")}`;
@@ -324,7 +324,7 @@ test("screenshot extraction validates images, uses local OCR without consent, an
 
 test("screenshot extraction rejects malformed image data before provider work", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "test-key" } });
-  const token = await h.login(`screenshot-invalid-${Date.now()}@velora.test`);
+  const token = await h.login(`screenshot-invalid-${Date.now()}@tiralta.test`);
   const res = await post(h.base, token, "/api/v1/trades/extract-screenshot", { images: ["data:image/png;base64,AAAA"] });
   assert.equal(res.status, 422);
   assert.equal(code(res.json), "AI_INVALID_SCREENSHOT");
@@ -335,7 +335,7 @@ test("screenshot extraction rejects malformed image data before provider work", 
 
 test("screenshot egress is refused with a deployment-status code when redaction and local OCR are unavailable", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "test-key" }, localOcr: false });
-  const token = await h.login(`screenshot-privacy-${Date.now()}@velora.test`);
+  const token = await h.login(`screenshot-privacy-${Date.now()}@tiralta.test`);
   const screenshot = readFileSync(new URL("./__fixtures__/ocr-trade-screenshot.png", import.meta.url));
   const imageUrl = `data:image/png;base64,${screenshot.toString("base64")}`;
   const res = await post(h.base, token, "/api/v1/trades/extract-screenshot", { images: [imageUrl] });
@@ -352,7 +352,7 @@ test("screenshot route uses 24MiB request cap, not the generic 1MiB cap", async 
   // 1.1MiB is oversized for the generic 1MiB limit (proven 413 above) but must NOT be 413 for screenshot
   // because screenshot's limit is 24MiB. It should instead reach validation (422) or succeed, proving distinct caps.
   const h = await build();
-  const token = await h.login(`screenshot-limit-${Date.now()}@velora.test`);
+  const token = await h.login(`screenshot-limit-${Date.now()}@tiralta.test`);
   const body = JSON.stringify({ images: [`data:image/png;base64,${"A".repeat(800_000)}`], padding: "x".repeat(300_000) });
   // body is ~1.1M, under 24M -> not 413
   const response = await fetch(`${h.base}/api/v1/trades/extract-screenshot`, {
@@ -368,7 +368,7 @@ test("screenshot route uses 24MiB request cap, not the generic 1MiB cap", async 
 
 test("screenshot route over 24MiB is 413 PAYLOAD_TOO_LARGE (production ceiling)", async () => {
   const h = await build();
-  const token = await h.login(`screenshot-ceiling-${Date.now()}@velora.test`);
+  const token = await h.login(`screenshot-ceiling-${Date.now()}@tiralta.test`);
   // Body must exceed the route-specific 24MiB cap — proves the ceiling is enforced (413), not just the floor.
   // Use a tiny image so the 413 comes from the request cap, not from image validation.
   const padding = "x".repeat(24 * 1024 * 1024 + 1024);
@@ -386,7 +386,7 @@ test("screenshot route over 24MiB is 413 PAYLOAD_TOO_LARGE (production ceiling)"
 
 test("oversized JSON from an extended route is a client 413, never a generic 500", async () => {
   const h = await build();
-  const token = await h.login(`body-limit-${Date.now()}@velora.test`);
+  const token = await h.login(`body-limit-${Date.now()}@tiralta.test`);
   const body = JSON.stringify({ trade_ids: ["t1"], padding: "x".repeat(1_100_000) });
   const response = await fetch(`${h.base}/api/v1/ai/analyze-trades`, {
     method: "POST",
@@ -402,7 +402,7 @@ test("oversized JSON from an extended route is a client 413, never a generic 500
 
 test("AI HTTP: without the capability wired the surface is 503, not an empty success", async () => {
   const h = await build({ withAi: false, withAdmin: false });
-  const token = await h.login(`ai-absent-${Date.now()}@velora.test`);
+  const token = await h.login(`ai-absent-${Date.now()}@tiralta.test`);
   const res = await post(h.base, token, "/api/v1/ai/analyze-trades", { trade_ids: ["t1"] });
   assert.equal(res.status, 503);
   assert.equal(code(res.json), "SERVICE_UNAVAILABLE");
@@ -420,7 +420,7 @@ test("AI HTTP: an anonymous caller is 401 before anything else", async () => {
 
 test("AI HTTP: client-supplied trades are refused — ids only, resolved server-side", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "key" } });
-  const token = await h.login(`ai-trust-${Date.now()}@velora.test`);
+  const token = await h.login(`ai-trust-${Date.now()}@tiralta.test`);
   await h.config.setFlag("ai_trade_analysis", true, 100);
   h.trades.set("t1", trade("t1", "someone-else"));
   const forged = await post(h.base, token, "/api/v1/ai/analyze-trades", {
@@ -438,7 +438,7 @@ test("AI HTTP: client-supplied trades are refused — ids only, resolved server-
 
 test("AI HTTP: the analysis happy path returns the whitelisted answer and records the attempt", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "key" } });
-  const email = `ai-ok-${Date.now()}@velora.test`;
+  const email = `ai-ok-${Date.now()}@tiralta.test`;
   const token = await h.login(email);
   await h.config.setFlag("ai_trade_analysis", true, 100);
   const user = await h.store.findUserByEmail(email);
@@ -479,7 +479,7 @@ test("AI HTTP: the analysis happy path returns the whitelisted answer and record
 
 test("AI HTTP: a switched-off feature is 403, and no consent is 403, both recorded", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "key" } });
-  const email = `ai-gates-${Date.now()}@velora.test`;
+  const email = `ai-gates-${Date.now()}@tiralta.test`;
   const token = await h.login(email);
   const user = await h.store.findUserByEmail(email);
   h.trades.set("t1", trade("t1", user!.id));
@@ -501,7 +501,7 @@ test("AI HTTP: a switched-off feature is 403, and no consent is 403, both record
 
 test("AI HTTP: an unconfigured provider is 503 with its own code, never invented content", async () => {
   const h = await build({ secrets: {} });
-  const email = `ai-noprovider-${Date.now()}@velora.test`;
+  const email = `ai-noprovider-${Date.now()}@tiralta.test`;
   const token = await h.login(email);
   await h.config.setFlag("ai_trade_analysis", true, 100);
   const user = await h.store.findUserByEmail(email);
@@ -514,7 +514,7 @@ test("AI HTTP: an unconfigured provider is 503 with its own code, never invented
 
 test("AI HTTP: prose where JSON was required is 422, and the ledger keeps the empty insight", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "key" } });
-  const email = `ai-prose-${Date.now()}@velora.test`;
+  const email = `ai-prose-${Date.now()}@tiralta.test`;
   const token = await h.login(email);
   await h.config.setFlag("ai_trade_analysis", true, 100);
   const user = await h.store.findUserByEmail(email);
@@ -530,7 +530,7 @@ test("AI HTTP: prose where JSON was required is 422, and the ledger keeps the em
 
 test("AI HTTP: bounds — more than 100 ids and a malformed period are refused", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "key" } });
-  const email = `ai-bounds-${Date.now()}@velora.test`;
+  const email = `ai-bounds-${Date.now()}@tiralta.test`;
   const token = await h.login(email);
   await h.config.setFlag("ai_trade_analysis", true, 100);
   await h.config.setFlag("ai_weekly_report", true, 100);
@@ -549,7 +549,7 @@ test("AI HTTP: bounds — more than 100 ids and a malformed period are refused",
 
 test("AI HTTP: the weekly report answers with the period it was asked about", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "key" } });
-  const email = `ai-report-${Date.now()}@velora.test`;
+  const email = `ai-report-${Date.now()}@tiralta.test`;
   const token = await h.login(email);
   await h.config.setFlag("ai_weekly_report", true, 100);
   const user = await h.store.findUserByEmail(email);
@@ -573,7 +573,7 @@ test("AI HTTP: the weekly report answers with the period it was asked about", as
 
 test("AI HTTP: feedback stores a derived correction and refuses a no-op", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "key" } });
-  const token = await h.login(`ai-feedback-${Date.now()}@velora.test`);
+  const token = await h.login(`ai-feedback-${Date.now()}@tiralta.test`);
   const noop = await post(h.base, token, "/api/v1/ai/feedback", {
     feature: "screenshot_extraction", original: { lot: "0.10" }, corrected: { lot: "0.10" },
   });
@@ -591,7 +591,7 @@ test("AI HTTP: feedback stores a derived correction and refuses a no-op", async 
 
 test("AI HTTP: /status tells the truth about what this deployment can do", async () => {
   const h = await build({ secrets: {} });
-  const token = await h.login(`ai-status-${Date.now()}@velora.test`);
+  const token = await h.login(`ai-status-${Date.now()}@tiralta.test`);
   const res = await get(h.base, token, "/api/v1/ai/status");
   assert.equal(res.status, 200);
   const body = data(res.json);
@@ -606,7 +606,7 @@ test("AI HTTP: /status tells the truth about what this deployment can do", async
 
 test("AI HTTP: /attempts is ownership-scoped and its limit is validated", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "key" } });
-  const token = await h.login(`ai-attempts-${Date.now()}@velora.test`);
+  const token = await h.login(`ai-attempts-${Date.now()}@tiralta.test`);
   h.ledger.rows.push({
     userId: "somebody-else", id: "1", feature: "analysis", provider: "gemini", model: "m",
     promptVersion: "v1", insight: {}, outcome: "success", errorCode: null, route: null,
@@ -624,11 +624,11 @@ test("AI HTTP: /attempts is ownership-scoped and its limit is validated", async 
 
 test("AI admin: a plain user is 403 and an admin may read but not write the route", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "secret-value" } });
-  const userToken = await h.login(`ai-adm-user-${Date.now()}@velora.test`);
+  const userToken = await h.login(`ai-adm-user-${Date.now()}@tiralta.test`);
   const userRes = await get(h.base, userToken, "/api/v1/admin/ai/overview");
   assert.equal(userRes.status, 403);
 
-  const adminToken = await h.login(`ai-adm-admin-${Date.now()}@velora.test`, "admin");
+  const adminToken = await h.login(`ai-adm-admin-${Date.now()}@tiralta.test`, "admin");
   const overview = await get(h.base, adminToken, "/api/v1/admin/ai/overview");
   assert.equal(overview.status, 200);
   const body = data(overview.json);
@@ -647,7 +647,7 @@ test("AI admin: a plain user is 403 and an admin may read but not write the rout
   });
   assert.equal(denied.status, 403);
 
-  const saToken = await h.login(`ai-adm-sa-${Date.now()}@velora.test`, "super_admin");
+  const saToken = await h.login(`ai-adm-sa-${Date.now()}@tiralta.test`, "super_admin");
   const allowed = await fetch(`${h.base}/api/v1/admin/ai/route`, {
     method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${saToken}` },
     body: JSON.stringify({ route: "n8n_relay" }),
@@ -666,7 +666,7 @@ test("AI admin: a plain user is 403 and an admin may read but not write the rout
 
 test("AI admin: a credential write returns a fingerprint and never the value", async () => {
   const h = await build();
-  const saToken = await h.login(`ai-cred-${Date.now()}@velora.test`, "super_admin");
+  const saToken = await h.login(`ai-cred-${Date.now()}@tiralta.test`, "super_admin");
   const res = await fetch(`${h.base}/api/v1/admin/ai/credentials/GEMINI_API_KEY`, {
     method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${saToken}` },
     body: JSON.stringify({ value: "AIza-super-secret-value" }),
@@ -691,7 +691,7 @@ test("AI admin: a credential write returns a fingerprint and never the value", a
 
 test("AI admin: the relay must be https, and its response carries a host, never a token", async () => {
   const h = await build();
-  const saToken = await h.login(`ai-relay-${Date.now()}@velora.test`, "super_admin");
+  const saToken = await h.login(`ai-relay-${Date.now()}@tiralta.test`, "super_admin");
   const insecure = await fetch(`${h.base}/api/v1/admin/ai/relay`, {
     method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${saToken}` },
     body: JSON.stringify({ url: "http://relay.example/wf", token: "tok" }),
@@ -716,7 +716,7 @@ test("AI admin: the relay must be https, and its response carries a host, never 
 
 test("AI admin: a probe reports UNVERIFIED without a credential instead of claiming health", async () => {
   const h = await build({ secrets: {} });
-  const saToken = await h.login(`ai-probe-${Date.now()}@velora.test`, "super_admin");
+  const saToken = await h.login(`ai-probe-${Date.now()}@tiralta.test`, "super_admin");
   const res = await fetch(`${h.base}/api/v1/admin/providers/gemini/verify`, {
     method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${saToken}` },
   });
@@ -734,7 +734,7 @@ test("AI admin: a probe reports UNVERIFIED without a credential instead of claim
 
 test("AI admin: chains are editable, validated against the catalog, and reorderable", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "k" } });
-  const adminToken = await h.login(`ai-chain-${Date.now()}@velora.test`, "admin");
+  const adminToken = await h.login(`ai-chain-${Date.now()}@tiralta.test`, "admin");
   const created = await fetch(`${h.base}/api/v1/admin/ai/feature-providers`, {
     method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${adminToken}` },
     body: JSON.stringify({ feature: "trade_analysis", provider: "gemini", priority: 1, route: "direct" }),
@@ -772,7 +772,7 @@ test("AI admin: chains are editable, validated against the catalog, and reordera
 
 test("AI admin: flags and quotas are writable, and a rollout outside 0..100 is refused", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "k" } });
-  const adminToken = await h.login(`ai-flags-${Date.now()}@velora.test`, "admin");
+  const adminToken = await h.login(`ai-flags-${Date.now()}@tiralta.test`, "admin");
   const ok = await fetch(`${h.base}/api/v1/admin/ai/flags/ai_trade_analysis`, {
     method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${adminToken}` },
     body: JSON.stringify({ enabled: true, rollout_percentage: 25 }),
@@ -795,7 +795,7 @@ test("AI admin: flags and quotas are writable, and a rollout outside 0..100 is r
     body: JSON.stringify({ quota_limit: 10 }),
   });
   assert.equal(adminQuota.status, 403);
-  const saToken = await h.login(`ai-flags-sa-${Date.now()}@velora.test`, "super_admin");
+  const saToken = await h.login(`ai-flags-sa-${Date.now()}@tiralta.test`, "super_admin");
   const saQuota = await fetch(`${h.base}/api/v1/admin/ai/quotas/gemini`, {
     method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${saToken}` },
     body: JSON.stringify({ quota_limit: 10 }),
@@ -807,7 +807,7 @@ test("AI admin: flags and quotas are writable, and a rollout outside 0..100 is r
 
 test("AI admin: the usage drilldown reads the one ledger and its limit is bounded", async () => {
   const h = await build({ secrets: { GEMINI_API_KEY: "k" } });
-  const adminToken = await h.login(`ai-usage-${Date.now()}@velora.test`, "admin");
+  const adminToken = await h.login(`ai-usage-${Date.now()}@tiralta.test`, "admin");
   const res = await get(h.base, adminToken, "/api/v1/admin/ai-usage");
   assert.equal(res.status, 200);
   const body = data(res.json);
@@ -847,14 +847,14 @@ test("AI admin tools: an anonymous caller is 401 and a plain user is 403, before
   try {
     const anon = await fetchTools(h, null);
     assert.equal(anon.status, 401);
-    const user = await h.login(`tools-user-${Date.now()}@velora.test`);
+    const user = await h.login(`tools-user-${Date.now()}@tiralta.test`);
     const forbidden = await fetchTools(h, user);
     assert.equal(forbidden.status, 403, "aiManage is super-admin-ish: a plain account may not read the platform's capability table");
     assert.equal(h.toolCalls.length, 0, "an unauthorized read must not cost a provider request");
     // THE ASYMMETRY, pinned: reading the table is `aiManage`; PROVING a tool alive spends a third-party
     // request on the platform's own credential, so it additionally requires the route-manage permission
     // that only a super admin holds. An `admin` therefore sees the panel and cannot press its buttons.
-    const admin = await h.login(`tools-readonly-admin-${Date.now()}@velora.test`, "admin");
+    const admin = await h.login(`tools-readonly-admin-${Date.now()}@tiralta.test`, "admin");
     assert.equal((await fetchTools(h, admin)).status, 200, "an admin may read it");
     const probe = await validateTool(h, admin, "web_search");
     assert.equal(probe.status, 403, "and may not run a live probe");
@@ -868,7 +868,7 @@ test("AI admin tools: an anonymous caller is 401 and a plain user is 403, before
 test("AI admin tools: the panel reports the runtime's truth, including what it can never do", async () => {
   const h = await build({ withTools: true });
   try {
-    const admin = await h.login(`tools-admin-${Date.now()}@velora.test`, "admin");
+    const admin = await h.login(`tools-admin-${Date.now()}@tiralta.test`, "admin");
     const res = await fetchTools(h, admin);
     assert.equal(res.status, 200);
     const data = res.json["data"] as { items: Record<string, unknown>[]; states: string[]; tools: string[] };
@@ -892,7 +892,7 @@ test("AI admin tools: the panel reports the runtime's truth, including what it c
 test("AI admin tools: with no tool services wired the answer is 503 naming the capability, not an empty list", async () => {
   const h = await build();
   try {
-    const admin = await h.login(`tools-absent-${Date.now()}@velora.test`, "super_admin");
+    const admin = await h.login(`tools-absent-${Date.now()}@tiralta.test`, "super_admin");
     const res = await fetchTools(h, admin);
     assert.equal(res.status, 503, "an empty list would claim this platform HAS no tools, which is a statement about code, not keys");
     assert.match(JSON.stringify(res.json), /aiTools/u);
@@ -907,8 +907,8 @@ test("AI admin tools: with no tool services wired the answer is 503 naming the c
 test("AI admin tools: a validation is answered, audited, and carries a verdict rather than a secret", async () => {
   const h = await build({ withTools: true, secrets: { TAVILY_API_KEY: "tvly-secret-do-not-log" } });
   try {
-    const admin = await h.login(`tools-validator-${Date.now()}@velora.test`, "super_admin");
-    const adminUser = await h.store.findUserByEmail(`tools-validator-${Date.now()}@velora.test`);
+    const admin = await h.login(`tools-validator-${Date.now()}@tiralta.test`, "super_admin");
+    const adminUser = await h.store.findUserByEmail(`tools-validator-${Date.now()}@tiralta.test`);
     const res = await validateTool(h, admin, "web_search");
     assert.equal(res.status, 200, `a provider that answered is a success verdict, saw ${JSON.stringify(res.json)}`);
     const verdict = res.json["data"] as { tool: string; ok: boolean; state: string };
@@ -936,7 +936,7 @@ test("AI admin tools: a failing probe is 424 Failed Dependency, audited with the
   try {
     // No search credential in this harness: the probe cannot succeed, and the route must say so with the
     // status that means "the dependency is not there" rather than a green 200 carrying ok:false.
-    const admin = await h.login(`tools-failing-${Date.now()}@velora.test`, "super_admin");
+    const admin = await h.login(`tools-failing-${Date.now()}@tiralta.test`, "super_admin");
     const res = await validateTool(h, admin, "web_search");
     assert.equal(res.status, 424, `a negative verdict is not a success, saw ${res.status}`);
     const verdict = res.json["data"] as { ok: boolean; state: string; errorCode: string | null };
@@ -958,7 +958,7 @@ test("AI admin tools: a failing probe is 424 Failed Dependency, audited with the
 test("AI admin tools: an unknown tool is 422 and a Worker-only tool cannot be probed at all", async () => {
   const h = await build({ withTools: true });
   try {
-    const admin = await h.login(`tools-unknown-${Date.now()}@velora.test`, "super_admin");
+    const admin = await h.login(`tools-unknown-${Date.now()}@tiralta.test`, "super_admin");
     const unknown = await validateTool(h, admin, "not_a_tool");
     assert.equal(unknown.status, 422, "the name is not in the vocabulary — a client error, not a provider one");
     const raster = await validateTool(h, admin, "banner_raster");

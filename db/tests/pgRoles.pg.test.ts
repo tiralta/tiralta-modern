@@ -149,7 +149,7 @@ async function seed(pool: Pool): Promise<{ userId: string; tradeId: string }> {
   const tag = `d5-${Date.now()}`;
   const u = await pool.query(
     "INSERT INTO users (email, password_hash) VALUES ($1,'x') RETURNING id",
-    [`${tag}@velora.test`],
+    [`${tag}@tiralta.test`],
   );
   const userId = String(u.rows[0].id);
   const t = await pool.query(

@@ -40,7 +40,7 @@ const JWT_SECRET = "telegram-routes-test-secret-0123456789abcdef"; // test-only
 const BOT_TOKEN = "123456789:AAHtest-token-DO-NOT-LEAK-0123456789";
 const WEBHOOK_SECRET = "whsec_test_0123456789abcdef";
 const BOT_USERNAME = "velora_journal_bot";
-const APP_URL = "https://app.velora.example";
+const APP_URL = "https://app.tiralta.example";
 
 interface Envelope<T = Record<string, unknown>> {
   status: string;
@@ -211,8 +211,8 @@ async function withServer(
   }
 
   try {
-    const alice = await makeUser("tg-alice@velora.example");
-    const bob = await makeUser("tg-bob@velora.example");
+    const alice = await makeUser("tg-alice@tiralta.example");
+    const bob = await makeUser("tg-bob@tiralta.example");
     await fn({ base, api, store, updates: deferred, drain, close: async () => undefined }, { alice, bob });
   } finally {
     await new Promise<void>((r) => app.close(() => r()));
@@ -370,7 +370,7 @@ test("LINK START: mints a one-time deep link scoped to the bearer, and ignores c
     // The deep link carries ONLY the opaque token: no account id, no email, no
     // session, nothing that identifies the user to whoever sees the message.
     assert.ok(!body.data.deepLink.includes("@"));
-    assert.ok(!body.data.deepLink.includes("velora.example"));
+    assert.ok(!body.data.deepLink.includes("tiralta.example"));
 
     const aliceToken = store.tokens.at(-1)!;
     // A CLIENT-SUPPLIED user id in the body is ignored: Bob's link is Bob's.

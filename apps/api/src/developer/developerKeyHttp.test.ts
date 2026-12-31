@@ -337,8 +337,8 @@ async function createTrade(base: string, session: string, accountId: string): Pr
 
 test("a key sees only its owner's rows, and writes land on the owner", async () => {
   await withServer(async ({ base, keys, userStore, accountStore }) => {
-    const a = await seedUser({ userStore, accountStore }, "key-a@velora.example");
-    const b = await seedUser({ userStore, accountStore }, "key-b@velora.example");
+    const a = await seedUser({ userStore, accountStore }, "key-a@tiralta.example");
+    const b = await seedUser({ userStore, accountStore }, "key-b@tiralta.example");
     const bTrade = await createTrade(base, b.session, b.accountId);
 
     const secret = await mintKey(
@@ -372,7 +372,7 @@ test("a key sees only its owner's rows, and writes land on the owner", async () 
 
 test("the scope check precedes body parsing (a read-only key never gets a validation error)", async () => {
   await withServer(async ({ base, keys, userStore, accountStore }) => {
-    const a = await seedUser({ userStore, accountStore }, "key-scope@velora.example");
+    const a = await seedUser({ userStore, accountStore }, "key-scope@tiralta.example");
     const ro = await mintKey(base, a.session, { name: "ro", scopes: ["trades:read"], rateLimitPerMin: 100 }, keys, a.userId);
 
     // Malformed JSON would normally be 400 VALIDATION_FAILED — authorization
@@ -389,7 +389,7 @@ test("the scope check precedes body parsing (a read-only key never gets a valida
 
 test("concurrent requests against a per-key limit admit exactly the allowance", async () => {
   await withServer(async ({ base, keys, userStore, accountStore }) => {
-    const a = await seedUser({ userStore, accountStore }, "key-race@velora.example");
+    const a = await seedUser({ userStore, accountStore }, "key-race@tiralta.example");
     const secret = await mintKey(base, a.session, { name: "one", scopes: ["trades:read"], rateLimitPerMin: 1 }, keys, a.userId);
 
     // Eight simultaneous requests, a limit of one per minute: the limiter must

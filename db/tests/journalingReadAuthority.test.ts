@@ -32,7 +32,7 @@ async function seeded(): Promise<{ engine: Awaited<ReturnType<typeof createEngin
   const engine = await createEngine();
   await migrate(engine, MIGRATIONS);
   const stamp = String(process.hrtime.bigint());
-  const email = `read-authority-${stamp}@velora.test`;
+  const email = `read-authority-${stamp}@tiralta.test`;
   const users = await engine.query("INSERT INTO users (email, password_hash) VALUES ($1,'x') RETURNING id", [email]);
   const userId = String(users.rows[0]?.["id"]);
   const accounts = await engine.query(

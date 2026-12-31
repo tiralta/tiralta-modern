@@ -94,10 +94,10 @@ async function registerAndVerify(h: Harness, email: string): Promise<void> {
 
 test("wiring: register → branded verification email (template, icons, log)", async () => {
   const h = makeHarness();
-  await h.service.register({ email: "trader@velora.example", password: "a-strong-password-123" });
+  await h.service.register({ email: "trader@tiralta.example", password: "a-strong-password-123" });
 
   assert.equal(h.mail.outbox.length, 1);
-  const msg = h.mail.lastTo("trader@velora.example");
+  const msg = h.mail.lastTo("trader@tiralta.example");
   assert.ok(msg?.html?.includes("cid:velora-logo"), "branded template with CID logo");
   assert.ok(msg?.html?.includes('dir="rtl"'), "default fa locale renders RTL");
   assert.ok(msg?.inlineImages?.length === 2, "logo + type icon attached");
@@ -109,7 +109,7 @@ test("wiring: register → branded verification email (template, icons, log)", a
 
 test("wiring: FIRST verification → welcome + EMAIL_VERIFIED achievement mail; repeat verify → nothing more", async () => {
   const h = makeHarness();
-  await registerAndVerify(h, "first@velora.example");
+  await registerAndVerify(h, "first@tiralta.example");
 
   // verification + welcome + achievement = 3 sends
   assert.equal(h.mail.outbox.length, 3, `expected 3 sends, got ${h.mail.outbox.length}`);
@@ -123,18 +123,18 @@ test("wiring: FIRST verification → welcome + EMAIL_VERIFIED achievement mail; 
 
   // resend for an ALREADY-VERIFIED account is anti-enumeration uniform: no
   // token minted, no email — nothing further happens on this path.
-  await h.service.resendVerification({ email: "first@velora.example" });
+  await h.service.resendVerification({ email: "first@tiralta.example" });
   assert.equal(h.mail.outbox.length, 3, "verified-account resend sends nothing");
   assert.equal(h.notificationLog.count("WELCOME_EMAIL"), 1, "welcome fires once");
 });
 
 test("wiring: new device alert fires once per (ip|ua), never on repeat logins", async () => {
   const h = makeHarness();
-  await registerAndVerify(h, "device@velora.example");
+  await registerAndVerify(h, "device@tiralta.example");
 
   const before = h.mail.outbox.length;
   await h.service.login({
-    email: "device@velora.example", password: "a-strong-password-123",
+    email: "device@tiralta.example", password: "a-strong-password-123",
     ipAddress: "5.6.7.8", userAgent: "Firefox/1.0",
   });
   assert.equal(h.mail.outbox.length, before + 1, "first login from device → alert");
@@ -144,13 +144,13 @@ test("wiring: new device alert fires once per (ip|ua), never on repeat logins", 
   assert.ok(alert.text.includes("5.6.7.8"));
 
   await h.service.login({
-    email: "device@velora.example", password: "a-strong-password-123",
+    email: "device@tiralta.example", password: "a-strong-password-123",
     ipAddress: "5.6.7.8", userAgent: "Firefox/1.0",
   });
   assert.equal(h.mail.outbox.length, before + 1, "same fingerprint → no second alert");
 
   await h.service.login({
-    email: "device@velora.example", password: "a-strong-password-123",
+    email: "device@tiralta.example", password: "a-strong-password-123",
     ipAddress: "9.9.9.9", userAgent: "Firefox/1.0",
   });
   assert.equal(h.mail.outbox.length, before + 2, "new IP → new fingerprint → alert");
@@ -163,10 +163,10 @@ test("wiring: security preference off → new-device alert suppressed, login una
       weeklyReport: true, monthlyReport: true, achievementNotifications: true,
     }),
   });
-  await registerAndVerify(h, "quiet@velora.example");
+  await registerAndVerify(h, "quiet@tiralta.example");
   const before = h.mail.outbox.length;
   const pair = await h.service.login({
-    email: "quiet@velora.example", password: "a-strong-password-123",
+    email: "quiet@tiralta.example", password: "a-strong-password-123",
     ipAddress: "1.2.3.4", userAgent: "UA",
   });
   assert.ok(pair.accessToken.length > 0, "login still succeeds");
@@ -176,17 +176,17 @@ test("wiring: security preference off → new-device alert suppressed, login una
 
 test("wiring: reset + change password both dispatch the password-changed notice", async () => {
   const h = makeHarness();
-  await registerAndVerify(h, "pw@velora.example");
+  await registerAndVerify(h, "pw@tiralta.example");
 
   // forgot → reset (reset-token path)
-  await h.service.forgotPassword({ email: "pw@velora.example" });
+  await h.service.forgotPassword({ email: "pw@tiralta.example" });
   const resetToken = h.tokens[h.tokens.length - 1]!;
   await h.service.resetPassword({ token: resetToken, newPassword: "another-strong-456" });
   assert.equal(h.notificationLog.count("PASSWORD_RESET_LINK"), 1);
   assert.equal(h.notificationLog.count("PASSWORD_CHANGED"), 1);
 
   // change-password path (needs a fresh login since reset revoked sessions)
-  await h.service.login({ email: "pw@velora.example", password: "another-strong-456" });
+  await h.service.login({ email: "pw@tiralta.example", password: "another-strong-456" });
   await h.service.changePassword("1", {
     currentPassword: "another-strong-456", newPassword: "a-third-strong-789",
   });
@@ -195,7 +195,7 @@ test("wiring: reset + change password both dispatch the password-changed notice"
 
 test("wiring: anti-enumeration intact — unknown address gets uniform forgot response, zero mail", async () => {
   const h = makeHarness();
-  const res = await h.service.forgotPassword({ email: "ghost@velora.example" });
+  const res = await h.service.forgotPassword({ email: "ghost@tiralta.example" });
   assert.deepEqual(res.messageKey, "auth.passwordResetRequested");
   assert.equal(h.mail.outbox.length, 0);
   assert.equal(h.notificationLog.entries.length, 0);

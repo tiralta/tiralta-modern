@@ -105,7 +105,7 @@ async function withServer(
     : undefined;
 
   const app = createApp({
-    allowedOrigins: ["https://app.velora.example"],
+    allowedOrigins: ["https://app.tiralta.example"],
     checks: { database: async () => "ok" as const },
     auth,
     adminUsers: users,
@@ -143,12 +143,12 @@ async function withServer(
   }
 
   try {
-    const alice = await login("console-alice@velora.example");
-    const bob = await login("console-bob@velora.example");
-    const admin = await login("console-admin@velora.example", "admin");
-    const superAdmin = await login("console-super@velora.example", "super_admin");
-    const owner = await login("console-owner@velora.example", "admin");
-    const ownerUser = await store.findUserByEmail("console-owner@velora.example");
+    const alice = await login("console-alice@tiralta.example");
+    const bob = await login("console-bob@tiralta.example");
+    const admin = await login("console-admin@tiralta.example", "admin");
+    const superAdmin = await login("console-super@tiralta.example", "super_admin");
+    const owner = await login("console-owner@tiralta.example", "admin");
+    const ownerUser = await store.findUserByEmail("console-owner@tiralta.example");
     assert.ok(ownerUser !== null);
     // The owner's stored role stays `admin` on purpose: the point of the test is
     // that OWNERSHIP (not the role) is what unlocks the sensitive view.
@@ -339,7 +339,7 @@ test("W1: admin creates a user (201), cannot grant an admin role, duplicate emai
       method: "POST",
       headers: bearer(admin),
       body: JSON.stringify({
-        email: "newbie@velora.example",
+        email: "newbie@tiralta.example",
         password: "a-strong-password-123",
         fullName: "Newbie User",
         role: "user",
@@ -349,17 +349,17 @@ test("W1: admin creates a user (201), cannot grant an admin role, duplicate emai
       user: { email: string; role: string; emailVerifiedAt: string | null };
     }>;
     assert.equal(res.status, 201, JSON.stringify(body));
-    assert.equal(body.data.user.email, "newbie@velora.example");
+    assert.equal(body.data.user.email, "newbie@tiralta.example");
     assert.equal(body.data.user.role, "user");
     assert.ok(body.data.user.emailVerifiedAt !== null);
-    const created = await store.findUserByEmail("newbie@velora.example");
+    const created = await store.findUserByEmail("newbie@tiralta.example");
     assert.ok(created !== null);
 
     // An admin may not grant an admin-level role.
     const escalate = await fetch(`${base}/api/v1/admin/users`, {
       method: "POST",
       headers: bearer(admin),
-      body: JSON.stringify({ email: "boss@velora.example", password: "a-strong-password-123", role: "admin" }),
+      body: JSON.stringify({ email: "boss@tiralta.example", password: "a-strong-password-123", role: "admin" }),
     });
     assert.equal(escalate.status, 403);
     assert.equal(((await escalate.json()) as Envelope).error?.code, "PRIVILEGE_ESCALATION_DENIED");
@@ -368,7 +368,7 @@ test("W1: admin creates a user (201), cannot grant an admin role, duplicate emai
     const dupe = await fetch(`${base}/api/v1/admin/users`, {
       method: "POST",
       headers: bearer(admin),
-      body: JSON.stringify({ email: "newbie@velora.example", password: "a-strong-password-123" }),
+      body: JSON.stringify({ email: "newbie@tiralta.example", password: "a-strong-password-123" }),
     });
     assert.equal(dupe.status, 409);
   });
@@ -379,7 +379,7 @@ test("W1: a super_admin may invite an admin-level role; an admin may not", async
     const invite = await fetch(`${base}/api/v1/admin/users/invite`, {
       method: "POST",
       headers: bearer(superAdmin),
-      body: JSON.stringify({ email: "guest@velora.example", role: "admin" }),
+      body: JSON.stringify({ email: "guest@tiralta.example", role: "admin" }),
     });
     const ibody = (await invite.json()) as Envelope<{ token: string; expiresAt: string; role: string }>;
     assert.equal(invite.status, 200, JSON.stringify(ibody));
@@ -392,7 +392,7 @@ test("W1: a super_admin may invite an admin-level role; an admin may not", async
     const escalate = await fetch(`${base}/api/v1/admin/users/invite`, {
       method: "POST",
       headers: bearer(admin),
-      body: JSON.stringify({ email: "guest2@velora.example", role: "super_admin" }),
+      body: JSON.stringify({ email: "guest2@tiralta.example", role: "super_admin" }),
     });
     assert.equal(escalate.status, 403);
     assert.equal(((await escalate.json()) as Envelope).error?.code, "PRIVILEGE_ESCALATION_DENIED");
@@ -402,7 +402,7 @@ test("W1: a super_admin may invite an admin-level role; an admin may not", async
 test("W1: admin sets a user's subscription plan; unknown user is 404; bad plan is 422", async () => {
   await withServer(async ({ base, store }, { admin }) => {
     const created = await store.createUser({
-      email: "subbie@velora.example",
+      email: "subbie@tiralta.example",
       passwordHash: "x",
       fullName: "Subbie",
       timezone: "UTC",
@@ -441,7 +441,7 @@ test("SENSITIVE: an admin gets no ip/user-agent; a super_admin gets them; a plai
     id: "1",
     occurredAt: "2026-10-04T10:00:00.000Z",
     userId: "2",
-    email: "someone@velora.example",
+    email: "someone@tiralta.example",
     eventType: "login",
     result: "success",
     reason: null,
@@ -469,7 +469,7 @@ test("SENSITIVE: an admin gets no ip/user-agent; a super_admin gets them; a plai
 
 test("SENSITIVE: the per-user session list omits the fields for an admin and includes them for a super_admin", async () => {
   await withServer(async ({ base, store }, { admin, superAdmin }) => {
-    const target = await store.findUserByEmail("console-bob@velora.example");
+    const target = await store.findUserByEmail("console-bob@tiralta.example");
     assert.ok(target !== null);
     await store.createSession({
       userId: target.id,
@@ -504,7 +504,7 @@ test("SENSITIVE: the System Owner sees the raw address without holding a super_a
     id: "1",
     occurredAt: "2026-10-04T10:00:00.000Z",
     userId: "2",
-    email: "someone@velora.example",
+    email: "someone@tiralta.example",
     eventType: "signup",
     result: "success",
     reason: null,
@@ -530,7 +530,7 @@ test("VALIDATION: ranges, paging, filters and unknown ids are rejected with a 4X
     // A REAL id for the per-user cases: existence is checked BEFORE pagination
     // (an unknown user is a 404, never a 422 dressed up as one), so the paging
     // assertions must address a user who exists.
-    const bob = await store.findUserByEmail("console-bob@velora.example");
+    const bob = await store.findUserByEmail("console-bob@tiralta.example");
     assert.ok(bob !== null);
     const cases: [string, number, Record<string, string>][] = [
       ["/api/v1/admin/analytics/users?range=nonsense", 422, { allowed: "today,7d,30d,90d,all" }],
@@ -585,7 +585,7 @@ test("METHOD: an owned read path refuses a write with 405 (never a silent 404)",
 
 test("REVOKE: revoking every session of a user ends them, reports the count, and audits the act", async () => {
   await withServer(async ({ base, store, audit }, { bob, admin }) => {
-    const target = await store.findUserByEmail("console-bob@velora.example");
+    const target = await store.findUserByEmail("console-bob@tiralta.example");
     assert.ok(target !== null);
     for (let i = 0; i < 2; i += 1) {
       await store.createSession({
@@ -632,8 +632,8 @@ test("REVOKE: revoking every session of a user ends them, reports the count, and
 
 test("REVOKE: a single session is revocable by id, and a foreign or already-revoked id is a 404", async () => {
   await withServer(async ({ base, store }, { admin }) => {
-    const target = await store.findUserByEmail("console-bob@velora.example");
-    const other = await store.findUserByEmail("console-alice@velora.example");
+    const target = await store.findUserByEmail("console-bob@tiralta.example");
+    const other = await store.findUserByEmail("console-alice@tiralta.example");
     assert.ok(target !== null && other !== null);
     const session = await store.createSession({
       userId: target.id,
@@ -687,10 +687,10 @@ test("REVOKE: a single session is revocable by id, and a foreign or already-revo
 
 test("GUARDS: an admin cannot revoke a privileged target's sessions, cannot act on themselves, and cannot touch the owner", async () => {
   await withServer(async ({ base, store }, { admin, superAdmin }) => {
-    const adminSelf = await store.findUserByEmail("console-admin@velora.example");
-    const superTarget = await store.findUserByEmail("console-super@velora.example");
-    const ownerTarget = await store.findUserByEmail("console-owner@velora.example");
-    const plain = await store.findUserByEmail("console-alice@velora.example");
+    const adminSelf = await store.findUserByEmail("console-admin@tiralta.example");
+    const superTarget = await store.findUserByEmail("console-super@tiralta.example");
+    const ownerTarget = await store.findUserByEmail("console-owner@tiralta.example");
+    const plain = await store.findUserByEmail("console-alice@tiralta.example");
     assert.ok(adminSelf && superTarget && ownerTarget && plain);
 
     const self = await fetch(`${base}/api/v1/admin/users/${adminSelf.id}/session-revocations`, {
@@ -738,7 +738,7 @@ test("VERIFY: admin-triggered verification flips the account once, audits it, an
     // subject here is the ADMIN verification endpoint, so the fixture is the row
     // it operates on.
     const created = await store.createUser({
-      email: "console-unverified@velora.example",
+      email: "console-unverified@tiralta.example",
       passwordHash: "not-a-real-hash",
       fullName: "Unverified Person",
       timezone: "UTC",
@@ -781,7 +781,7 @@ test("VERIFY: admin-triggered verification flips the account once, audits it, an
 
 test("VERIFY: a plain user cannot call it at all, and an admin cannot verify a privileged target", async () => {
   await withServer(async ({ base, store }, { alice, admin }) => {
-    const superTarget = await store.findUserByEmail("console-super@velora.example");
+    const superTarget = await store.findUserByEmail("console-super@tiralta.example");
     assert.ok(superTarget !== null);
     const asUser = await fetch(`${base}/api/v1/admin/users/${superTarget.id}/email-verification`, {
       method: "POST",

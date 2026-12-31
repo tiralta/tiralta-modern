@@ -77,7 +77,7 @@ const q = async (sql, params = []) => await db.unsafe(sql, params);
 
 // ── disposable fixtures ──────────────────────────────────────────────────────
 const purgeProbe = async () => {
-  const rows = await q(`SELECT id FROM users WHERE email = 'live-probe@velora.test'`);
+  const rows = await q(`SELECT id FROM users WHERE email = 'live-probe@tiralta.test'`);
   for (const row of rows) {
     await q(`DELETE FROM telegram_outbox_posts WHERE user_id = $1`, [row.id]);
     await q(`DELETE FROM telegram_post_templates WHERE user_id = $1`, [row.id]);
@@ -100,7 +100,7 @@ if (stale > 0) console.log(`removed ${String(stale)} probe user(s) left by an ea
 
 const [user] = await q(
   `INSERT INTO users (email,password_hash,role,locale,status,plan,timezone,created_at,updated_at)
-   VALUES ('live-probe@velora.test',$1,'user','fa','active','free','Asia/Tehran',now(),now()) RETURNING id`,
+   VALUES ('live-probe@tiralta.test',$1,'user','fa','active','free','Asia/Tehran',now(),now()) RETURNING id`,
   ["x".repeat(60)],
 );
 await q(
@@ -123,7 +123,7 @@ const env = {
   TELEGRAM_BOT_TOKEN: TOKEN,
   TELEGRAM_WEBHOOK_SECRET: SECRET,
   TELEGRAM_UPDATE_MODE: "webhook",
-  VELORA_APP_URL: "https://app.velora.test",
+  VELORA_APP_URL: "https://app.tiralta.test",
   APP_ENV: "production",
   TELEGRAM_API_BASE: `http://127.0.0.1:${STUB_PORT}`,
   TELEGRAM_BOT_USERNAME: "MyVeloratradeBot",
@@ -244,7 +244,7 @@ console.log("\n── cleanup ──");
 await q(`DELETE FROM rate_limits WHERE bucket LIKE '%' || $1 || '%'`, [TG_USER]);
 await q(`DELETE FROM telegram_updates WHERE update_id >= $1`, [String(8_500_000)]);
 await purgeProbe();
-const leftovers = await q(`SELECT count(*)::int AS n FROM users WHERE email = 'live-probe@velora.test'`);
+const leftovers = await q(`SELECT count(*)::int AS n FROM users WHERE email = 'live-probe@tiralta.test'`);
 check("the disposable user is gone", leftovers[0].n === 0);
 
 console.log(`\nSUMMARY: ${failures === 0 ? "ALL PASS" : `${String(failures)} FAIL`} · Bot API reads forwarded live: ${String(forwarded.length)} · writes recorded and withheld: ${String(outbound.filter((c) => !c.forwarded).length)}`);

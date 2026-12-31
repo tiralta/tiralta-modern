@@ -204,7 +204,7 @@ function makeBot(options: { now?: () => Date; limiter?: RateLimiter; posts?: boo
     journal,
     analysis: new JournalAnalysisService({ coach, journal }),
     media: { interpreter: new UnconfiguredMediaInterpreter(), attempts },
-    appUrl: () => "https://app.velora.example",
+    appUrl: () => "https://app.tiralta.example",
     getUserLocale: async () => "fa",
     log: () => undefined,
     ...(options.limiter === undefined ? {} : { limiter: options.limiter }),
@@ -239,7 +239,7 @@ function makeBot(options: { now?: () => Date; limiter?: RateLimiter; posts?: boo
           tradeFor: async () => null,
           todayFor: async () => "2026-10-19",
         },
-        allowedLinkHosts: ["app.velora.example"],
+        allowedLinkHosts: ["app.tiralta.example"],
         ...(options.now === undefined ? {} : { now: options.now }),
       })
     : undefined;
@@ -1132,7 +1132,7 @@ function makeProbedBot(options: ProbedBotOptions = {}) {
     journal,
     analysis: new JournalAnalysisService({ coach, journal }),
     media: { interpreter: new UnconfiguredMediaInterpreter(), attempts },
-    appUrl: () => "https://app.velora.example",
+    appUrl: () => "https://app.tiralta.example",
     getUserLocale,
     limiter,
     log: () => undefined,
@@ -1198,7 +1198,7 @@ test("L3: an unlinked sender still pays the gate, and costs no profile read at a
   assert.equal(await probed.bot.handleUpdate(messageUpdate(9003, "سلام", 777103)), "handled");
   assert.equal(limiter.countFor("telegram:update", "tg:777103"), 1, "unlinked identities are throttled too");
   assert.ok(
-    probed.api.urls.some((u) => u.startsWith("https://app.velora.example/telegram/connect")),
+    probed.api.urls.some((u) => u.startsWith("https://app.tiralta.example/telegram/connect")),
     "the reply carries the connect button — that is where the link lives",
   );
   assert.equal(probed.store.drafts.length, 0, "…and nothing else was written");
@@ -1812,7 +1812,7 @@ test("template text cannot mint a button or a link outside the allowlist", async
   await bot.handleUpdate(commandUpdate(921, "/post phish"));
   const preview = api.sent.at(-1);
   const urls = (preview?.options?.inlineKeyboard ?? []).flat().map((b) => (b as { url?: string }).url).filter((u): u is string => typeof u === "string");
-  for (const url of urls) assert.ok(url.includes("app.velora.example"), `a template cannot introduce a destination: ${url}`);
+  for (const url of urls) assert.ok(url.includes("app.tiralta.example"), `a template cannot introduce a destination: ${url}`);
   // The only buttons are the ones the bot owns — publish, edit, dismiss — and every one of them carries a
   // callback this bot minted. A template that could introduce a BUTTON (not just a URL) would be an
   // open redirect with the platform's own authority behind it.
@@ -2069,7 +2069,7 @@ test("the banner is rasterized for the preview and uploaded on publish, once, to
       todayFor: async () => "2026-10-18",
     },
     api: built.api,
-    allowedLinkHosts: ["app.velora.example"],
+    allowedLinkHosts: ["app.tiralta.example"],
     renderBannerPng: async (svg: string) => {
       renders += 1;
       return await store.toPng(svg);

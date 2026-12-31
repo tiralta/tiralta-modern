@@ -67,7 +67,7 @@ test("register: 201 + 4-field envelope + verificationRequired; tokens never in b
     const res = await fetch(`${base}/api/v1/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "route@velora.example", password: "a-strong-password-123", fullName: "Route Test" }),
+      body: JSON.stringify({ email: "route@tiralta.example", password: "a-strong-password-123", fullName: "Route Test" }),
     });
     assert.equal(res.status, 201);
     const body = (await res.json()) as Envelope<{ verificationRequired: boolean; email: string }>;
@@ -75,7 +75,7 @@ test("register: 201 + 4-field envelope + verificationRequired; tokens never in b
     assert.equal(body.error, null);
     assert.match(body.timestamp, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00$/);
     assert.equal(body.data.verificationRequired, true);
-    assert.equal(body.data.email, "route@velora.example");
+    assert.equal(body.data.email, "route@tiralta.example");
     assert.ok(!JSON.stringify(body).includes("accessToken"));
     assert.ok(!JSON.stringify(body).includes("refreshToken"));
   });
@@ -114,13 +114,13 @@ test("FULL HTTP JOURNEY: register → verify-email → login → me → refresh 
     const reg = await fetch(`${base}/api/v1/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "journey@velora.example", password: "a-strong-password-123", fullName: "Journey" }),
+      body: JSON.stringify({ email: "journey@tiralta.example", password: "a-strong-password-123", fullName: "Journey" }),
     });
     assert.equal(reg.status, 201);
     const verificationToken = tokens.shift();
 
     // 2. unverified login is rejected with the Remote-verified code
-    const unv = await post(base, "/api/v1/auth/login", { email: "journey@velora.example", password: "a-strong-password-123" });
+    const unv = await post(base, "/api/v1/auth/login", { email: "journey@tiralta.example", password: "a-strong-password-123" });
     assert.equal(unv.status, 401);
     assert.equal((unv.body as Envelope<null>).error?.code, "EMAIL_NOT_VERIFIED");
 
@@ -136,7 +136,7 @@ test("FULL HTTP JOURNEY: register → verify-email → login → me → refresh 
     const login = await fetch(`${base}/api/v1/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "journey@velora.example", password: "a-strong-password-123" }),
+      body: JSON.stringify({ email: "journey@tiralta.example", password: "a-strong-password-123" }),
     });
     assert.equal(login.status, 200);
     const loginBody = (await login.json()) as Envelope<{
@@ -146,7 +146,7 @@ test("FULL HTTP JOURNEY: register → verify-email → login → me → refresh 
     const tokensBody = loginBody.data.tokens;
     assert.equal(tokensBody.expiresIn, 900);
     assert.equal(tokensBody.tokenType, "Bearer");
-    assert.equal(tokensBody.user.email, "journey@velora.example");
+    assert.equal(tokensBody.user.email, "journey@tiralta.example");
     assert.equal(tokensBody.user.plan, "free");
     assert.ok(!JSON.stringify(loginBody).includes("refreshToken"));
     const setCookie = login.headers.get("set-cookie") ?? "";
@@ -167,7 +167,7 @@ test("FULL HTTP JOURNEY: register → verify-email → login → me → refresh 
     const me = await fetch(`${base}/api/v1/auth/me`, { headers: { Authorization: `Bearer ${tokensBody.accessToken}` } });
     assert.equal(me.status, 200);
     const meBody = (await me.json()) as Envelope<{ user: { email: string; fullName: string } }>;
-    assert.equal(meBody.data.user.email, "journey@velora.example");
+    assert.equal(meBody.data.user.email, "journey@tiralta.example");
     assert.equal(meBody.data.user.fullName, "Journey");
 
     // 6. refresh via cookie → rotated cookie + new tokens.
@@ -242,7 +242,7 @@ test("refresh S1: a token supplied in the REQUEST BODY is never accepted (cookie
     const reg = await fetch(`${base}/api/v1/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "s1-body@velora.example", password: "a-strong-password-123", fullName: "S One" }),
+      body: JSON.stringify({ email: "s1-body@tiralta.example", password: "a-strong-password-123", fullName: "S One" }),
     });
     assert.equal(reg.status, 201);
     const verificationToken = tokens.shift();
@@ -255,7 +255,7 @@ test("refresh S1: a token supplied in the REQUEST BODY is never accepted (cookie
     const login = await fetch(`${base}/api/v1/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "s1-body@velora.example", password: "a-strong-password-123" }),
+      body: JSON.stringify({ email: "s1-body@tiralta.example", password: "a-strong-password-123" }),
     });
     assert.equal(login.status, 200);
     const cookie = (login.headers.get("set-cookie") ?? "").match(/__Host-tiralta_refresh=([^;]+)/)?.[1] ?? "";
@@ -311,7 +311,7 @@ test("auth routes fail closed (503 SERVICE_UNAVAILABLE) when the capability is u
       const res = await fetch(`${base}/api/v1/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: "x@velora.example", password: "a-strong-password-123" }),
+        body: JSON.stringify({ email: "x@tiralta.example", password: "a-strong-password-123" }),
       });
       assert.equal(res.status, 503);
       assert.equal(((await res.json()) as Envelope<null>).error?.code, "SERVICE_UNAVAILABLE");
@@ -323,12 +323,12 @@ test("auth routes fail closed (503 SERVICE_UNAVAILABLE) when the capability is u
 test("IDENTITY COMPLETION: change-password journey (wrong current → change → sessions revoked → new login)", async () => {
   await withAuthServer(async (base, tokens) => {
     // setup: registered + verified user with an active session
-    await post(base, "/api/v1/auth/register", { email: "chg@velora.example", password: "first-strong-password-1" });
+    await post(base, "/api/v1/auth/register", { email: "chg@tiralta.example", password: "first-strong-password-1" });
     await post(base, "/api/v1/auth/verify-email", { token: tokens.shift() });
     const login1 = await fetch(`${base}/api/v1/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "chg@velora.example", password: "first-strong-password-1" }),
+      body: JSON.stringify({ email: "chg@tiralta.example", password: "first-strong-password-1" }),
     });
     const refreshToken = /__Host-tiralta_refresh=([^;]+)/.exec(login1.headers.get("set-cookie") ?? "")?.[1] ?? "";
     const accessToken = ((await login1.json()) as Envelope<{ tokens: { accessToken: string } }>).data.tokens.accessToken;
@@ -382,21 +382,21 @@ test("IDENTITY COMPLETION: change-password journey (wrong current → change →
     assert.equal(deadRefresh.status, 401);
 
     // old password no longer logs in; the new one does
-    const oldLogin = await post(base, "/api/v1/auth/login", { email: "chg@velora.example", password: "first-strong-password-1" });
+    const oldLogin = await post(base, "/api/v1/auth/login", { email: "chg@tiralta.example", password: "first-strong-password-1" });
     assert.equal(oldLogin.status, 401);
-    const newLogin = await post(base, "/api/v1/auth/login", { email: "chg@velora.example", password: "second-strong-password-2" });
+    const newLogin = await post(base, "/api/v1/auth/login", { email: "chg@tiralta.example", password: "second-strong-password-2" });
     assert.equal(newLogin.status, 200);
   });
 });
 
 test("PREFERENCES: PATCH /me/preferences (locale + ai_consent) contract", async () => {
   await withAuthServer(async (base, tokens) => {
-    await post(base, "/api/v1/auth/register", { email: "pref@velora.example", password: "a-strong-password-123" });
+    await post(base, "/api/v1/auth/register", { email: "pref@tiralta.example", password: "a-strong-password-123" });
     await post(base, "/api/v1/auth/verify-email", { token: tokens.shift() });
     const login = await fetch(`${base}/api/v1/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "pref@velora.example", password: "a-strong-password-123" }),
+      body: JSON.stringify({ email: "pref@tiralta.example", password: "a-strong-password-123" }),
     });
     const accessToken = ((await login.json()) as Envelope<{ tokens: { accessToken: string } }>).data.tokens.accessToken;
     const auth = { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` };
@@ -434,12 +434,12 @@ test("PREFERENCES: PATCH /me/preferences (locale + ai_consent) contract", async 
 
 test("EMAIL PREFERENCES: GET defaults (PHP 6-key shape, all ON) + PUT partial merge", async () => {
   await withAuthServer(async (base, tokens) => {
-    await post(base, "/api/v1/auth/register", { email: "emailpref@velora.example", password: "a-strong-password-123" });
+    await post(base, "/api/v1/auth/register", { email: "emailpref@tiralta.example", password: "a-strong-password-123" });
     await post(base, "/api/v1/auth/verify-email", { token: tokens.shift() });
     const login = await fetch(`${base}/api/v1/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "emailpref@velora.example", password: "a-strong-password-123" }),
+      body: JSON.stringify({ email: "emailpref@tiralta.example", password: "a-strong-password-123" }),
     });
     const accessToken = ((await login.json()) as Envelope<{ tokens: { accessToken: string } }>).data.tokens.accessToken;
     const auth = { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` };

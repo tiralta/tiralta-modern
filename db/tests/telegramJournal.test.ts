@@ -108,8 +108,8 @@ test("0023: the telegram tables exist and the widened vocabularies accept exactl
 test("telegram_identities: one LIVE link per Telegram id and per account; revocation frees both", async () => {
   const engine = await migrated();
   try {
-    const alice = await seedUser(engine, "alice@velora.ir");
-    const bob = await seedUser(engine, "bob@velora.ir");
+    const alice = await seedUser(engine, "alice@tiralta.ir");
+    const bob = await seedUser(engine, "bob@tiralta.ir");
     await seedIdentity(engine, alice, "555000111");
 
     // A second account cannot capture an identity that is already connected.
@@ -138,7 +138,7 @@ test("telegram_identities: one LIVE link per Telegram id and per account; revoca
 test("telegram_link_tokens: opaque hash shape, one PENDING per user, coherent terminal states", async () => {
   const engine = await migrated();
   try {
-    const alice = await seedUser(engine, "alice@velora.ir");
+    const alice = await seedUser(engine, "alice@tiralta.ir");
     const hash = "a".repeat(64);
 
     // The stored value is a sha256 hex digest — never a token, never base64.
@@ -221,7 +221,7 @@ test("telegram_updates: update_id is the dedupe claim, and stored classification
 test("telegram_journal_drafts: one draft per source message, a real confirmation claim, and no confirmed draft without a trade", async () => {
   const engine = await migrated();
   try {
-    const alice = await seedUser(engine, "alice@velora.ir");
+    const alice = await seedUser(engine, "alice@tiralta.ir");
     const draft = JSON.stringify({ symbol: "XAUUSD", direction: "buy" });
     const insert = (state: string, tradeId: string | null = null, missing: string = '["entryPrice","exitPrice","volume"]') =>
       engine.query(
@@ -365,8 +365,8 @@ test("0035: completed update markers are backfilled and an unstarted update cann
 test("telegram_channel_posts: the mirror is idempotent and cannot publish another account's trade", async () => {
   const engine = await migrated();
   try {
-    const alice = await seedUser(engine, "alice@velora.ir");
-    const bob = await seedUser(engine, "bob@velora.ir");
+    const alice = await seedUser(engine, "alice@tiralta.ir");
+    const bob = await seedUser(engine, "bob@tiralta.ir");
     const trade = await seedTrade(engine, alice);
     const channel = String(
       (await engine.query(

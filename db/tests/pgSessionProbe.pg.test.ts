@@ -47,8 +47,8 @@ async function verifiedUser(auth: AuthService, users: PgUserStore, email: string
 test("PG probe: five probes leave the session row byte-identical, and the token still refreshes", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    await verifiedUser(h.auth, h.users, "probe.pg@velora.test");
-    const pair = await h.auth.login({ email: "probe.pg@velora.test", password: PASSWORD });
+    await verifiedUser(h.auth, h.users, "probe.pg@tiralta.test");
+    const pair = await h.auth.login({ email: "probe.pg@tiralta.test", password: PASSWORD });
 
     const before = await h.pool.query(
       "SELECT id, refresh_token_hash, access_token_hash, revoked_at, expires_at FROM user_sessions",
@@ -79,8 +79,8 @@ test("PG probe: five probes leave the session row byte-identical, and the token 
 test("PG probe: revoking the session (logout) turns the probe to unauthenticated immediately", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    await verifiedUser(h.auth, h.users, "probe.logout@velora.test");
-    const pair = await h.auth.login({ email: "probe.logout@velora.test", password: PASSWORD });
+    await verifiedUser(h.auth, h.users, "probe.logout@tiralta.test");
+    const pair = await h.auth.login({ email: "probe.logout@tiralta.test", password: PASSWORD });
     assert.deepEqual(await h.auth.sessionProbe(pair.refreshToken), { authenticated: true, role: "user" });
 
     // Revoke out-of-band, like an admin device-revocation would: the probe must
@@ -92,7 +92,7 @@ test("PG probe: revoking the session (logout) turns the probe to unauthenticated
     // And a suspension does the same without touching the session.
     await h.pool.query("UPDATE user_sessions SET revoked_at = NULL");
     assert.deepEqual(await h.auth.sessionProbe(pair.refreshToken), { authenticated: true, role: "user" });
-    const user = await h.users.findUserByEmail("probe.logout@velora.test");
+    const user = await h.users.findUserByEmail("probe.logout@tiralta.test");
     await h.users.updateUserStatus(user!.id, "suspended", new Date());
     assert.deepEqual(await h.auth.sessionProbe(pair.refreshToken), { authenticated: false }, "a suspended account is not a session");
   } finally {
@@ -103,8 +103,8 @@ test("PG probe: revoking the session (logout) turns the probe to unauthenticated
 test("PG probe: concurrent probes during a real refresh never deadlock or double-rotate", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    await verifiedUser(h.auth, h.users, "probe.race@velora.test");
-    const pair = await h.auth.login({ email: "probe.race@velora.test", password: PASSWORD });
+    await verifiedUser(h.auth, h.users, "probe.race@tiralta.test");
+    const pair = await h.auth.login({ email: "probe.race@tiralta.test", password: PASSWORD });
 
     const probes = Array.from({ length: 8 }, () => h.auth.sessionProbe(pair.refreshToken));
     const rotations = [h.auth.refresh(pair.refreshToken), h.auth.refresh(pair.refreshToken)];

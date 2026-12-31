@@ -61,7 +61,7 @@ async function setup(): Promise<Ctx> {
   const pool = prepared.pool as unknown as Ctx["pool"];
   const query = q(pool);
   seq += 1;
-  const email = `ai-pg-${Date.now()}-${seq}@velora.test`;
+  const email = `ai-pg-${Date.now()}-${seq}@tiralta.test`;
   const rows = await query(
     `INSERT INTO users (email, password_hash, locale, timezone, role, email_verified_at)
      VALUES ($1, 'x', 'fa', 'Asia/Tehran', 'user', now()) RETURNING id::text AS id`,

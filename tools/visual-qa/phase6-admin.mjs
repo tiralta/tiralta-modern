@@ -108,9 +108,9 @@ const FA = {
 
 async function main() {
   clearRateLimits();
-  const ownerEmail = `adm-qa-owner-${stamp}@velora.test`;   // super_admin: the operator under test
-  const staffEmail = `adm-qa-staff-${stamp}@velora.test`;   // admin: audit.view WITHOUT view_sensitive
-  const userEmail = `adm-qa-user-${stamp}@velora.test`;     // user: must be refused by the console
+  const ownerEmail = `adm-qa-owner-${stamp}@tiralta.test`;   // super_admin: the operator under test
+  const staffEmail = `adm-qa-staff-${stamp}@tiralta.test`;   // admin: audit.view WITHOUT view_sensitive
+  const userEmail = `adm-qa-user-${stamp}@tiralta.test`;     // user: must be refused by the console
 
   await registerAndVerify(ownerEmail, "مدیر ارشد آزمون");
   await registerAndVerify(staffEmail, "مدیر آزمون");

@@ -57,7 +57,7 @@ async function withServer(fn: (h: Harness, tokens: { alice: string; bob: string;
   });
   const support = new SupportService({ store: new MemorySupportStore() });
   const app = createApp({
-    allowedOrigins: ["https://app.velora.example"],
+    allowedOrigins: ["https://app.tiralta.example"],
     checks: { database: async () => "ok" as const },
     auth,
     support,
@@ -100,9 +100,9 @@ async function withServer(fn: (h: Harness, tokens: { alice: string; bob: string;
   }
 
   try {
-    const alice = await login("sup-alice@velora.example");
-    const bob = await login("sup-bob@velora.example");
-    const admin = await login("sup-admin@velora.example", "admin");
+    const alice = await login("sup-alice@tiralta.example");
+    const bob = await login("sup-bob@tiralta.example");
+    const admin = await login("sup-admin@tiralta.example", "admin");
     await fn({ base, store, roles, close: async () => undefined }, { alice, bob, admin });
   } finally {
     await new Promise<void>((r) => app.close(() => r()));
@@ -360,11 +360,11 @@ test("INTERNAL NOTES: an admin cannot write one (fail-closed), and a super_admin
     assert.equal(asAdmin.status, 403);
     assert.equal(((await asAdmin.json()) as Envelope).error?.code, "FORBIDDEN");
 
-    await roles("sup-admin@velora.example", "super_admin");
+    await roles("sup-admin@tiralta.example", "super_admin");
     const superAdmin = ((await (await fetch(`${base}/api/v1/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "sup-admin@velora.example", password: "a-strong-password-123" }),
+      body: JSON.stringify({ email: "sup-admin@tiralta.example", password: "a-strong-password-123" }),
     })).json()) as Envelope<{ tokens: { accessToken: string } }>).data.tokens.accessToken;
 
     const note = await fetch(`${base}/api/v1/admin/communications/tickets/${id}/messages`, {

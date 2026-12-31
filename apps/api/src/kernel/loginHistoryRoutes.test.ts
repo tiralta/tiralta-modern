@@ -114,7 +114,7 @@ async function seed(store: MemoryUserStore, email: string) {
 
 test("SEC-03: reading a user's history requires authentication and users.view", async () => {
   await withServer(async (base, store) => {
-    const target = await seed(store, "target@velora.test");
+    const target = await seed(store, "target@tiralta.test");
 
     // No token at all.
     assert.equal((await get(base, `/api/v1/admin/users/${target.id}/login-history`)).status, 401);
@@ -127,7 +127,7 @@ test("SEC-03: reading a user's history requires authentication and users.view", 
     assert.equal(asUser.body.error?.code, "FORBIDDEN");
 
     // The holder of users.view (an admin) is allowed.
-    const admin = await seed(store, "admin@velora.test");
+    const admin = await seed(store, "admin@tiralta.test");
     const adminTok = await tokenFor(admin.id, "admin");
     assert.equal((await get(base, `/api/v1/admin/users/${target.id}/login-history`, adminTok)).status, 200);
   });
@@ -135,9 +135,9 @@ test("SEC-03: reading a user's history requires authentication and users.view", 
 
 test("SEC-03: the raw address fields are absent for an admin and present for super_admin", async () => {
   await withServer(async (base, store, events) => {
-    const target = await seed(store, "target@velora.test");
-    const admin = await seed(store, "admin@velora.test");
-    const owner = await seed(store, "owner@velora.test");
+    const target = await seed(store, "target@tiralta.test");
+    const admin = await seed(store, "admin@tiralta.test");
+    const owner = await seed(store, "owner@tiralta.test");
 
     await events.record({
       userId: target.id,
@@ -182,9 +182,9 @@ test("SEC-03: the raw address fields are absent for an admin and present for sup
 
 test("SEC-03: a missing user is a 404, an invalid filter is a validation error, pagination is bounded", async () => {
   await withServer(async (base, store) => {
-    const admin = await seed(store, "admin@velora.test");
+    const admin = await seed(store, "admin@tiralta.test");
     const tok = await tokenFor(admin.id, "admin");
-    const target = await seed(store, "target@velora.test");
+    const target = await seed(store, "target@tiralta.test");
 
     const missing = await get(base, "/api/v1/admin/users/999999/login-history", tok);
     assert.equal(missing.status, 404);
@@ -205,8 +205,8 @@ test("SEC-03: a missing user is a 404, an invalid filter is a validation error, 
 
 test("SEC-03: the result filter narrows the history without changing the total contract", async () => {
   await withServer(async (base, store, events) => {
-    const target = await seed(store, "target@velora.test");
-    const admin = await seed(store, "admin@velora.test");
+    const target = await seed(store, "target@tiralta.test");
+    const admin = await seed(store, "admin@tiralta.test");
     const tok = await tokenFor(admin.id, "admin");
 
     await events.record({ userId: target.id, eventType: "login", result: "success" });
@@ -248,7 +248,7 @@ test("SEC-03: with no history store configured the route fails closed, not empty
   });
   const port = await listen(app);
   try {
-    const admin = await seed(store, "admin@velora.test");
+    const admin = await seed(store, "admin@tiralta.test");
     const res = await get(
       `http://127.0.0.1:${port}`,
       `/api/v1/admin/users/${admin.id}/login-history`,

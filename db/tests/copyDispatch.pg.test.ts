@@ -56,12 +56,12 @@ async function harness(): Promise<Fixture> {
   const pool = new Pool({ connectionString: PG_URL });
   const users = await pool.query(
     `INSERT INTO users (email, password_hash) VALUES ($1,$2), ($3,$4) RETURNING id::text AS id, email`,
-    ["copy-leader@velora.test", "x", "copy-follower@velora.test", "y"],
+    ["copy-leader@tiralta.test", "x", "copy-follower@tiralta.test", "y"],
   );
   const idOf = (email: string): string =>
     String((users.rows as { id: string; email: string }[]).find((r) => r.email === email)?.id);
-  const owner = idOf("copy-leader@velora.test");
-  const follower = idOf("copy-follower@velora.test");
+  const owner = idOf("copy-leader@tiralta.test");
+  const follower = idOf("copy-follower@tiralta.test");
 
   const accounts = await pool.query(
     `INSERT INTO trading_accounts

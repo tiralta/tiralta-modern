@@ -53,8 +53,8 @@ async function harness(label: string): Promise<Ctx> {
   const pool = db.pool;
   const q = poolQuery(pool);
 
-  const email = `${label}-owner@velora.test`;
-  const otherEmail = `${label}-other@velora.test`;
+  const email = `${label}-owner@tiralta.test`;
+  const otherEmail = `${label}-other@tiralta.test`;
   await pool.query("INSERT INTO users (email, password_hash) VALUES ($1,$2), ($3,$4) ON CONFLICT (email) DO NOTHING", [
     email,
     "x",
@@ -569,7 +569,7 @@ test("public profiles and copy relationships obey 0020's constraints", { skip: S
     // A third party touches nothing.
     const thirdUser = await ctx.pool.query(
       "INSERT INTO users (email, password_hash) VALUES ($1,'x') ON CONFLICT (email) DO UPDATE SET password_hash = 'x' RETURNING id",
-      [`${"tn"}-third@velora.test`],
+      [`${"tn"}-third@tiralta.test`],
     );
     const thirdId = String(thirdUser.rows[0].id);
     assert.equal(await store.setRelationshipStatus(thirdId, created.relationship.id, "paused"), null);

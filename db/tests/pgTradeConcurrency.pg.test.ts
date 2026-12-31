@@ -84,11 +84,11 @@ async function harness(): Promise<{
   pool.on("error", () => { /* idle-client socket errors must not crash the battery */ });
   await pool.query(
     "INSERT INTO users (email, password_hash) VALUES ($1,'x'), ($2,'y') ON CONFLICT (email) DO NOTHING",
-    ["pgd4-owner@velora.test", "pgd4-other@velora.test"],
+    ["pgd4-owner@tiralta.test", "pgd4-other@tiralta.test"],
   );
   const ids = await pool.query(
     "SELECT id, email FROM users WHERE email IN ($1, $2)",
-    ["pgd4-owner@velora.test", "pgd4-other@velora.test"],
+    ["pgd4-owner@tiralta.test", "pgd4-other@tiralta.test"],
   );
   const byEmail = new Map<string, string>(
     ids.rows.map((r: { id: string; email: string }) => [r.email, String(r.id)]),
@@ -107,8 +107,8 @@ async function harness(): Promise<{
   return {
     pool,
     store: new PgTradeStore(pool),
-    owner: byEmail.get("pgd4-owner@velora.test")!,
-    other: byEmail.get("pgd4-other@velora.test")!,
+    owner: byEmail.get("pgd4-owner@tiralta.test")!,
+    other: byEmail.get("pgd4-other@tiralta.test")!,
     svcA: mkService(),
     svcB: mkService(),
     close: () => pool.end(),

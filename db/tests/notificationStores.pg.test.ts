@@ -24,9 +24,9 @@ const MIGRATIONS = join(import.meta.dirname, "..", "migrations");
 async function freshUser(engine: Awaited<ReturnType<typeof createEngine>>, n: number): Promise<string> {
   await engine.query(
     "INSERT INTO users(email, password_hash, full_name) VALUES ($1,$2,$3)",
-    [`u${n}@velora.test`, "x", `User ${n}`],
+    [`u${n}@tiralta.test`, "x", `User ${n}`],
   );
-  const res = await engine.query(`SELECT id FROM users WHERE email = $1`, [`u${n}@velora.test`]);
+  const res = await engine.query(`SELECT id FROM users WHERE email = $1`, [`u${n}@tiralta.test`]);
   return String((res.rows[0] as Record<string, unknown>)["id"]);
 }
 
@@ -38,12 +38,12 @@ test("email_notifications: outcomes round-trip; event-type CHECK holds; newest-f
     const log = new PgEmailNotificationLog(engine as never);
 
     await log.log(
-      { userId: uid, eventType: "VERIFICATION_EMAIL", recipientEmail: "u1@velora.test",
+      { userId: uid, eventType: "VERIFICATION_EMAIL", recipientEmail: "u1@tiralta.test",
         subject: "s1", status: "sent", errorMessage: null },
       new Date("2026-10-06T10:00:00Z"),
     );
     await log.log(
-      { userId: uid, eventType: "PASSWORD_CHANGED", recipientEmail: "u1@velora.test",
+      { userId: uid, eventType: "PASSWORD_CHANGED", recipientEmail: "u1@tiralta.test",
         subject: "s2", status: "failed", errorMessage: "rejected" },
       new Date("2026-10-06T11:00:00Z"),
     );

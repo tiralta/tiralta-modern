@@ -47,7 +47,7 @@ test("B-2 real PostgreSQL: audit credential contract (0011)", { skip: URL === un
   await (await prepareDatabase(URL as string)).close();
   await resetSchema(pool);
   const actor = await users.createUser({
-    email: "b2-actor@velora.ir", passwordHash: "x", fullName: "Actor",
+    email: "b2-actor@tiralta.ir", passwordHash: "x", fullName: "Actor",
     locale: "en", timezone: "UTC", now: NOW,
   });
 

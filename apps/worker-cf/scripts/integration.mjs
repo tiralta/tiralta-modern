@@ -86,7 +86,7 @@ await admin.unsafe(`
   DELETE FROM trade_events; DELETE FROM trades; DELETE FROM audit_log;
   DELETE FROM trading_accounts; DELETE FROM users;`, []);
 const [user] = await admin.unsafe(`INSERT INTO users (email,password_hash,role,locale,status,plan,timezone,created_at,updated_at)
-  VALUES ('probe@velora.test',$1,'user','fa','active','free','Asia/Tehran',now(),now()) RETURNING id`, ["x".repeat(60)]);
+  VALUES ('probe@tiralta.test',$1,'user','fa','active','free','Asia/Tehran',now(),now()) RETURNING id`, ["x".repeat(60)]);
 const [acct] = await admin.unsafe(`INSERT INTO trading_accounts (user_id,provider,platform,label,currency,leverage,timezone,status,sync_status,starting_balance,created_at,updated_at)
   VALUES ($1,'MANUAL','MANUAL','Probe','USD','100','Asia/Tehran','connected','DISCONNECTED',10000,now(),now()) RETURNING id`, [user.id]);
 await admin.unsafe(`INSERT INTO telegram_identities (user_id,telegram_user_id,username,status,linked_at,created_at,updated_at)
@@ -102,7 +102,7 @@ const env = {
   TELEGRAM_BOT_TOKEN: "123456:AA_fake_fake_fake_fake_fake_fake_fake1",
   TELEGRAM_WEBHOOK_SECRET: SECRET,
   TELEGRAM_UPDATE_MODE: "webhook",
-  VELORA_APP_URL: "https://app.velora.test",
+  VELORA_APP_URL: "https://app.tiralta.test",
   APP_ENV: "development",
   TELEGRAM_API_BASE: `http://127.0.0.1:${STUB_PORT}`,
   WORKER_ADMIN_TOKEN: "diagnostics-token-for-tests",

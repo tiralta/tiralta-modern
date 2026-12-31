@@ -110,10 +110,10 @@ test("a development .env satisfies the boot gate through the compose variable se
 test("a staging .env satisfies the boot gate through the compose variable set", () => {
   const env = substitute(apiEnv, {
     APP_ENV: "staging",
-    APP_ORIGIN: "https://staging.velora.example",
+    APP_ORIGIN: "https://staging.tiralta.example",
     JWT_SECRET: "staging-secret-0123456789abcdef0123456789abcdef",
-    API_ALLOWED_ORIGINS: "https://staging.velora.example",
-    CANONICAL_STAGING_ORIGINS: "https://staging.velora.example",
+    API_ALLOWED_ORIGINS: "https://staging.tiralta.example",
+    CANONICAL_STAGING_ORIGINS: "https://staging.tiralta.example",
     CANONICAL_PRODUCTION_ORIGINS: "",
   });
   const config = assertBootable(env);

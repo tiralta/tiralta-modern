@@ -19,7 +19,7 @@ import { LogMailProvider } from "../mail/logMailProvider.js";
 const SECRET = "auth-revocation-test-secret-0123456789abcdef";
 const VERIFICATION_TOKEN = "revocation-battery-verification-token-0123456789abcdef";
 const ORIGIN = "https://veloratrade.ir";
-const EMAIL = "revoke.route@velora.example";
+const EMAIL = "revoke.route@tiralta.example";
 const PASSWORD = "a-strong-password-1234";
 
 async function withServer(

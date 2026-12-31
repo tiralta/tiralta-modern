@@ -179,8 +179,8 @@ async function withServer(
   }
 
   try {
-    const ownerToken = await makeUser("prov-owner@velora.example");
-    const otherToken = await makeUser("prov-other@velora.example");
+    const ownerToken = await makeUser("prov-owner@tiralta.example");
+    const otherToken = await makeUser("prov-other@tiralta.example");
     const ownerId = JSON.parse(
       Buffer.from(ownerToken.split(".")[1]!, "base64url").toString("utf8"),
     ).sub as string;

@@ -437,13 +437,13 @@ describe("3B-4 admin user service — listing", () => {
       });
       const actor = { id: "admin-1", role: "admin" as const, isSystemOwner: false };
 
-      const out = await svc.create({ email: "newbie@velora.example", password: "a-strong-password-123", fullName: "Newbie User" }, actor);
-      assert.equal(out.user.email, "newbie@velora.example");
+      const out = await svc.create({ email: "newbie@tiralta.example", password: "a-strong-password-123", fullName: "Newbie User" }, actor);
+      assert.equal(out.user.email, "newbie@tiralta.example");
       assert.equal(out.user.role, "user");
       assert.equal(out.user.status, "active");
       assert.ok(out.user.emailVerifiedAt !== null);
 
-      const stored = await store.findUserByEmail("newbie@velora.example");
+      const stored = await store.findUserByEmail("newbie@tiralta.example");
       assert.ok(stored !== null);
 
       const rows = await audit.list();
@@ -456,12 +456,12 @@ describe("3B-4 admin user service — listing", () => {
     test("E2: create rejects a duplicate email with 409", async () => {
       const store = new MemoryUserStore();
       await store.createUser({
-        email: "taken@velora.example", passwordHash: "x", fullName: "Taken", timezone: "UTC", locale: "en", now: NOW,
+        email: "taken@tiralta.example", passwordHash: "x", fullName: "Taken", timezone: "UTC", locale: "en", now: NOW,
       });
       const svc = makeService(store);
       const actor = { id: "admin-1", role: "admin" as const, isSystemOwner: false };
       const err = await expectError(() =>
-        svc.create({ email: "taken@velora.example", password: "a-strong-password-123" }, actor));
+        svc.create({ email: "taken@tiralta.example", password: "a-strong-password-123" }, actor));
       assert.equal(err.status, 409);
       assert.equal(err.code, "EMAIL_ALREADY_REGISTERED");
     });
@@ -471,13 +471,13 @@ describe("3B-4 admin user service — listing", () => {
       const svc = makeService(store);
       const adminActor = { id: "admin-1", role: "admin" as const, isSystemOwner: false };
       const err = await expectError(() =>
-        svc.create({ email: "boss@velora.example", password: "a-strong-password-123", role: "admin" }, adminActor));
+        svc.create({ email: "boss@tiralta.example", password: "a-strong-password-123", role: "admin" }, adminActor));
       assert.equal(err.status, 403);
       assert.equal(err.code, "PRIVILEGE_ESCALATION_DENIED");
 
       // A super_admin may grant an admin-level role.
       const superActor = { id: "sa-1", role: "super_admin" as const, isSystemOwner: false };
-      const out = await svc.create({ email: "boss@velora.example", password: "a-strong-password-123", role: "admin" }, superActor);
+      const out = await svc.create({ email: "boss@tiralta.example", password: "a-strong-password-123", role: "admin" }, superActor);
       assert.equal(out.user.role, "admin");
     });
 
@@ -486,7 +486,7 @@ describe("3B-4 admin user service — listing", () => {
       const svc = makeService(store);
       const actor = { id: "admin-1", role: "admin" as const, isSystemOwner: false };
       const err = await expectError(() =>
-        svc.create({ email: "x@velora.example", password: "p", role: "root" as unknown as string }, actor));
+        svc.create({ email: "x@tiralta.example", password: "p", role: "root" as unknown as string }, actor));
       assert.equal(err.status, 400);
       assert.equal(err.code, "INVALID_ROLE");
     });
@@ -504,8 +504,8 @@ describe("3B-4 admin user service — listing", () => {
       const actor = { id: "admin-1", role: "admin" as const, isSystemOwner: false };
       const now = new Date();
 
-      const out = await svc.invite({ email: "guest@velora.example", role: "user" }, actor);
-      assert.equal(out.email, "guest@velora.example");
+      const out = await svc.invite({ email: "guest@tiralta.example", role: "user" }, actor);
+      assert.equal(out.email, "guest@tiralta.example");
       assert.equal(out.role, "user");
       assert.ok(typeof out.token === "string" && out.token.length > 0);
       const exp = new Date(out.expiresAt);
@@ -531,12 +531,12 @@ describe("3B-4 admin user service — listing", () => {
       const svc = makeService(store);
       const adminActor = { id: "admin-1", role: "admin" as const, isSystemOwner: false };
       const err = await expectError(() =>
-        svc.invite({ email: "guest@velora.example", role: "admin" }, adminActor));
+        svc.invite({ email: "guest@tiralta.example", role: "admin" }, adminActor));
       assert.equal(err.status, 403);
       assert.equal(err.code, "PRIVILEGE_ESCALATION_DENIED");
 
       const superActor = { id: "sa-1", role: "super_admin" as const, isSystemOwner: false };
-      const out = await svc.invite({ email: "guest@velora.example", role: "admin" }, superActor);
+      const out = await svc.invite({ email: "guest@tiralta.example", role: "admin" }, superActor);
       assert.equal(out.role, "admin");
     });
 
@@ -545,7 +545,7 @@ describe("3B-4 admin user service — listing", () => {
       const svc = makeService(store);
       const actor = { id: "admin-1", role: "admin" as const, isSystemOwner: false };
       const err = await expectError(() =>
-        svc.invite({ email: "x@velora.example", role: "root" as unknown as string }, actor));
+        svc.invite({ email: "x@tiralta.example", role: "root" as unknown as string }, actor));
       assert.equal(err.status, 400);
       assert.equal(err.code, "INVALID_ROLE");
     });

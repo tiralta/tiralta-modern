@@ -82,7 +82,7 @@ function ownershipHarness(audit: AuditStore = new MemoryAuditStore()) {
 // --------------------------------------------------------------------------
 test("C-34/1: a successful ownership claim writes exactly one OWNERSHIP_CLAIMED record", async () => {
   const h = ownershipHarness();
-  const actorId = await seedUser(h.users, "owner@velora.ir", "admin", { verified: true });
+  const actorId = await seedUser(h.users, "owner@tiralta.ir", "admin", { verified: true });
 
   await h.service.claim({
     actorId,
@@ -109,8 +109,8 @@ test("C-34/1: a successful ownership claim writes exactly one OWNERSHIP_CLAIMED 
 // --------------------------------------------------------------------------
 test("C-34/2: rejected claims (duplicate, wrong password, bad confirm) write no audit record", async () => {
   const h = ownershipHarness();
-  const first = await seedUser(h.users, "first@velora.ir", "admin", { verified: true });
-  const second = await seedUser(h.users, "second@velora.ir", "admin", { verified: true });
+  const first = await seedUser(h.users, "first@tiralta.ir", "admin", { verified: true });
+  const second = await seedUser(h.users, "second@tiralta.ir", "admin", { verified: true });
 
   await h.service.claim({ actorId: first, password: PASSWORD, confirm: OWNERSHIP_CLAIM_CONFIRMATION });
   assert.equal((await h.audit.list()).length, 1);
@@ -127,7 +127,7 @@ test("C-34/2: rejected claims (duplicate, wrong password, bad confirm) write no 
 
   // A fresh installation: wrong password and wrong confirmation phrase.
   const h2 = ownershipHarness();
-  const admin = await seedUser(h2.users, "admin@velora.ir", "admin", { verified: true });
+  const admin = await seedUser(h2.users, "admin@tiralta.ir", "admin", { verified: true });
   await assert.rejects(
     h2.service.claim({ actorId: admin, password: "wrong-password", confirm: OWNERSHIP_CLAIM_CONFIRMATION }),
     (e: unknown) => e instanceof AuthError && e.code === "INVALID_CREDENTIALS",
@@ -137,7 +137,7 @@ test("C-34/2: rejected claims (duplicate, wrong password, bad confirm) write no 
     (e: unknown) => e instanceof AuthError,
   );
   // An ineligible (unverified) admin.
-  const unverified = await seedUser(h2.users, "unverified@velora.ir", "admin");
+  const unverified = await seedUser(h2.users, "unverified@tiralta.ir", "admin");
   await assert.rejects(
     h2.service.claim({ actorId: unverified, password: PASSWORD, confirm: OWNERSHIP_CLAIM_CONFIRMATION }),
     (e: unknown) => e instanceof AuthError && e.code === "OWNERSHIP_CLAIM_FORBIDDEN",
@@ -151,8 +151,8 @@ test("C-34/2: rejected claims (duplicate, wrong password, bad confirm) write no 
 // --------------------------------------------------------------------------
 test("C-34/3: a successful role change writes exactly one USER_ROLE_CHANGED record", async () => {
   const h = adminHarness();
-  const actor = await seedUser(h.store, "sa@velora.ir", "super_admin");
-  const target = await seedUser(h.store, "target@velora.ir", "user");
+  const actor = await seedUser(h.store, "sa@tiralta.ir", "super_admin");
+  const target = await seedUser(h.store, "target@tiralta.ir", "user");
 
   await h.service.setRole(target, "admin", { id: actor, role: "super_admin", requestId: "req-role-1" });
 
@@ -173,10 +173,10 @@ test("C-34/3: a successful role change writes exactly one USER_ROLE_CHANGED reco
 // --------------------------------------------------------------------------
 test("C-34/4: rejected role mutations write no audit record", async () => {
   const h = adminHarness();
-  const actor = await seedUser(h.store, "sa@velora.ir", "super_admin");
-  const peer = await seedUser(h.store, "peer@velora.ir", "super_admin");
-  const target = await seedUser(h.store, "target@velora.ir", "user");
-  const admin = await seedUser(h.store, "admin@velora.ir", "admin");
+  const actor = await seedUser(h.store, "sa@tiralta.ir", "super_admin");
+  const peer = await seedUser(h.store, "peer@tiralta.ir", "super_admin");
+  const target = await seedUser(h.store, "target@tiralta.ir", "user");
+  const admin = await seedUser(h.store, "admin@tiralta.ir", "admin");
 
   // Self-action.
   await assert.rejects(
@@ -212,8 +212,8 @@ test("C-34/4: rejected role mutations write no audit record", async () => {
 // --------------------------------------------------------------------------
 test("C-34/5: a successful status change writes exactly one USER_STATUS_CHANGED record", async () => {
   const h = adminHarness();
-  const actor = await seedUser(h.store, "admin@velora.ir", "admin");
-  const target = await seedUser(h.store, "target@velora.ir", "user");
+  const actor = await seedUser(h.store, "admin@tiralta.ir", "admin");
+  const target = await seedUser(h.store, "target@tiralta.ir", "user");
 
   const res = await h.service.setStatus(target, "suspended", { id: actor, role: "admin", requestId: "req-status-1" });
   assert.equal(res.sessionsRevoked, true); // E: session-revocation semantics preserved
@@ -241,9 +241,9 @@ test("C-34/5: a successful status change writes exactly one USER_STATUS_CHANGED 
 // --------------------------------------------------------------------------
 test("C-34/6: rejected status mutations write no audit record", async () => {
   const h = adminHarness();
-  const actor = await seedUser(h.store, "admin@velora.ir", "admin");
-  const sa = await seedUser(h.store, "sa@velora.ir", "super_admin");
-  const target = await seedUser(h.store, "target@velora.ir", "user");
+  const actor = await seedUser(h.store, "admin@tiralta.ir", "admin");
+  const sa = await seedUser(h.store, "sa@tiralta.ir", "super_admin");
+  const target = await seedUser(h.store, "target@tiralta.ir", "user");
 
   await assert.rejects(
     h.service.setStatus(actor, "suspended", { id: actor, role: "admin" }),
@@ -270,8 +270,8 @@ test("C-34/6: rejected status mutations write no audit record", async () => {
 // --------------------------------------------------------------------------
 test("C-34/7: System Owner immutability still holds and logs nothing", async () => {
   const h = adminHarness();
-  const sa = await seedUser(h.store, "sa@velora.ir", "super_admin");
-  const ownerId = await seedUser(h.store, "owner@velora.ir", "admin", { verified: true });
+  const sa = await seedUser(h.store, "sa@tiralta.ir", "super_admin");
+  const ownerId = await seedUser(h.store, "owner@tiralta.ir", "admin", { verified: true });
   await h.owner.claimOwnership({
     ownerUserId: ownerId,
     claimedByUserId: ownerId,
@@ -300,8 +300,8 @@ test("C-34/7: System Owner immutability still holds and logs nothing", async () 
 // --------------------------------------------------------------------------
 test("C-34/8: super-admin peer protection still holds and logs nothing", async () => {
   const h = adminHarness();
-  const sa = await seedUser(h.store, "sa1@velora.ir", "super_admin");
-  const peer = await seedUser(h.store, "sa2@velora.ir", "super_admin");
+  const sa = await seedUser(h.store, "sa1@tiralta.ir", "super_admin");
+  const peer = await seedUser(h.store, "sa2@tiralta.ir", "super_admin");
 
   await assert.rejects(
     h.service.setRole(peer, "user", { id: sa, role: "super_admin" }),
@@ -322,8 +322,8 @@ test("C-34/8: super-admin peer protection still holds and logs nothing", async (
 // --------------------------------------------------------------------------
 test("C-34/9: the audit trail is append-only from the application layer", async () => {
   const h = adminHarness();
-  const actor = await seedUser(h.store, "sa@velora.ir", "super_admin");
-  const target = await seedUser(h.store, "target@velora.ir", "user");
+  const actor = await seedUser(h.store, "sa@tiralta.ir", "super_admin");
+  const target = await seedUser(h.store, "target@tiralta.ir", "user");
   await h.service.setRole(target, "admin", { id: actor, role: "super_admin" });
 
   // The port exposes no mutation surface at all: append + list only.
@@ -385,13 +385,13 @@ test("C-34/10: audit records never contain passwords, hashes or tokens", async (
 
   // Ownership claim: the service re-authenticates with the real password.
   const oh = ownershipHarness(recorder);
-  const ownerId = await seedUser(oh.users, "owner@velora.ir", "admin", { verified: true });
+  const ownerId = await seedUser(oh.users, "owner@tiralta.ir", "admin", { verified: true });
   await oh.service.claim({ actorId: ownerId, password: PASSWORD, confirm: OWNERSHIP_CLAIM_CONFIRMATION });
 
   // Role and status changes.
   const ah = adminHarness(recorder);
-  const actor = await seedUser(ah.store, "sa@velora.ir", "super_admin");
-  const target = await seedUser(ah.store, "target@velora.ir", "user");
+  const actor = await seedUser(ah.store, "sa@tiralta.ir", "super_admin");
+  const target = await seedUser(ah.store, "target@tiralta.ir", "user");
   await ah.service.setRole(target, "admin", { id: actor, role: "super_admin" });
   await ah.service.setStatus(target, "suspended", { id: actor, role: "super_admin" });
 
@@ -424,8 +424,8 @@ test("C-34/11: a failed audit write prevents the privileged mutation from commit
   // Role change.
   const failing = new FailingAuditStore();
   const h = adminHarness(failing);
-  const actor = await seedUser(h.store, "sa@velora.ir", "super_admin");
-  const target = await seedUser(h.store, "target@velora.ir", "user");
+  const actor = await seedUser(h.store, "sa@tiralta.ir", "super_admin");
+  const target = await seedUser(h.store, "target@tiralta.ir", "user");
 
   await assert.rejects(
     h.service.setRole(target, "admin", { id: actor, role: "super_admin" }),
@@ -442,8 +442,8 @@ test("C-34/11: a failed audit write prevents the privileged mutation from commit
   // Status change.
   const failing2 = new FailingAuditStore();
   const h2 = adminHarness(failing2);
-  const actor2 = await seedUser(h2.store, "sa@velora.ir", "super_admin");
-  const target2 = await seedUser(h2.store, "target@velora.ir", "user");
+  const actor2 = await seedUser(h2.store, "sa@tiralta.ir", "super_admin");
+  const target2 = await seedUser(h2.store, "target@tiralta.ir", "user");
   await assert.rejects(
     h2.service.setStatus(target2, "suspended", { id: actor2, role: "super_admin" }),
     /audit backend unavailable/,
@@ -453,7 +453,7 @@ test("C-34/11: a failed audit write prevents the privileged mutation from commit
   // Ownership claim: the installation must remain unclaimed.
   const failing3 = new FailingAuditStore();
   const oh = ownershipHarness(failing3);
-  const admin = await seedUser(oh.users, "owner@velora.ir", "admin", { verified: true });
+  const admin = await seedUser(oh.users, "owner@tiralta.ir", "admin", { verified: true });
   await assert.rejects(
     oh.service.claim({ actorId: admin, password: PASSWORD, confirm: OWNERSHIP_CLAIM_CONFIRMATION }),
     /audit backend unavailable/,

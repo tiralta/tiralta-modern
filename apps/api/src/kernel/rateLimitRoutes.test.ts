@@ -124,7 +124,7 @@ test("register: 5 attempts pass, the 6th is 429 TOO_MANY_REQUESTS with the PHP e
       assert.equal(r.status, 503, `attempt ${i}: not throttled yet (auth unconfigured → fail-closed 503)`);
     }
     const blocked = await post(base, "/api/v1/auth/register", {
-      email: "sixth@velora.example",
+      email: "sixth@tiralta.example",
       password: "a-strong-password-123",
       fullName: "Sixth",
     });
@@ -154,7 +154,7 @@ test("attempts count BEFORE validation/auth (PHP dispatch-level ordering)", asyn
     }
     // a VALID register body is now throttled — the 6th attempt never reaches the handler
     const blocked = await post(base, "/api/v1/auth/register", {
-      email: "valid@velora.example",
+      email: "valid@tiralta.example",
       password: "a-strong-password-123",
       fullName: "Valid",
     });
@@ -165,10 +165,10 @@ test("attempts count BEFORE validation/auth (PHP dispatch-level ordering)", asyn
 test("login: 8 attempts pass, the 9th is 429 with Retry-After 300", async () => {
   await withServer(async (base) => {
     for (let i = 1; i <= 8; i++) {
-      const r = await post(base, "/api/v1/auth/login", { email: "a@velora.example", password: "wrong" });
+      const r = await post(base, "/api/v1/auth/login", { email: "a@tiralta.example", password: "wrong" });
       assert.equal(r.status, 503, `attempt ${i}`);
     }
-    const blocked = await post(base, "/api/v1/auth/login", { email: "a@velora.example", password: "wrong" });
+    const blocked = await post(base, "/api/v1/auth/login", { email: "a@tiralta.example", password: "wrong" });
     assert.equal(blocked.status, 429);
     assert.equal(blocked.retryAfter, "300");
     assert.equal(((blocked.body) as Envelope<null>).error?.code, "TOO_MANY_REQUESTS");
@@ -248,7 +248,7 @@ test("limiter store failure → fail-closed 503 SERVICE_UNAVAILABLE (never a sil
     },
   };
   await withServer(async (base) => {
-    const r = await post(base, "/api/v1/auth/login", { email: "a@velora.example", password: "x" });
+    const r = await post(base, "/api/v1/auth/login", { email: "a@tiralta.example", password: "x" });
     assert.equal(r.status, 503);
     const env = r.body as Envelope<null>;
     assert.equal(env.error?.code, "SERVICE_UNAVAILABLE");

@@ -377,7 +377,7 @@ test("PGlite: migrations 0001+0002 apply; full identity journey through the port
   try {
     // register → verify → login → me → refresh → logout (all through real SQL)
     const reg = await h.service.register({
-      email: "pglite@velora.example",
+      email: "pglite@tiralta.example",
       password: "a-strong-password-123",
       fullName: "P Glite",
       timezone: "Europe/Amsterdam",
@@ -386,7 +386,7 @@ test("PGlite: migrations 0001+0002 apply; full identity journey through the port
     await h.service.verifyEmail(h.tokens.shift()!);
 
     const pair = await h.service.login({
-      email: "pglite@velora.example",
+      email: "pglite@tiralta.example",
       password: "a-strong-password-123",
       ipAddress: "127.0.0.1",
       userAgent: "pglite-test-agent",
@@ -395,7 +395,7 @@ test("PGlite: migrations 0001+0002 apply; full identity journey through the port
     assert.equal(pair.user.timezone, "Europe/Amsterdam");
 
     const me = await h.service.me(pair.user.id.toString());
-    assert.equal(me.email, "pglite@velora.example");
+    assert.equal(me.email, "pglite@tiralta.example");
 
     const rotated = await h.service.refresh(pair.refreshToken, "127.0.0.1", "pglite-test-agent");
     assert.notEqual(rotated.refreshToken, pair.refreshToken);
@@ -412,7 +412,7 @@ test("PGlite: legacy $2y$ login rehashes to exact Argon2id and is PERSISTED in P
   const h = await freshHarness();
   try {
     const legacy = await (h.service as unknown as { deps: { store: PgliteUserStore } }).deps.store.createUser({
-      email: "legacy-pg@velora.example",
+      email: "legacy-pg@tiralta.example",
       passwordHash: PHP_BCRYPT_2Y_COST10,
       fullName: "",
       timezone: "UTC",
@@ -423,8 +423,8 @@ test("PGlite: legacy $2y$ login rehashes to exact Argon2id and is PERSISTED in P
       legacy.id,
       new Date(),
     );
-    const pair = await h.service.login({ email: "legacy-pg@velora.example", password: VECTOR_PASSWORD });
-    assert.equal(pair.user.email, "legacy-pg@velora.example");
+    const pair = await h.service.login({ email: "legacy-pg@tiralta.example", password: VECTOR_PASSWORD });
+    assert.equal(pair.user.email, "legacy-pg@tiralta.example");
 
     const row = await h.engine.query("SELECT password_hash FROM users WHERE id = $1", [legacy.id]);
     const storedHash = String((row.rows[0] as { password_hash: string }).password_hash);
@@ -435,7 +435,7 @@ test("PGlite: legacy $2y$ login rehashes to exact Argon2id and is PERSISTED in P
 
     // second login uses the upgraded hash (and does not rehash again)
     const before = storedHash;
-    await h.service.login({ email: "legacy-pg@velora.example", password: VECTOR_PASSWORD });
+    await h.service.login({ email: "legacy-pg@tiralta.example", password: VECTOR_PASSWORD });
     const after = await h.engine.query("SELECT password_hash FROM users WHERE id = $1", [legacy.id]);
     assert.equal(String((after.rows[0] as { password_hash: string }).password_hash), before);
   } finally {
@@ -450,7 +450,7 @@ test("PGlite: DB constraints surface through the port (email UNIQUE, token UNIQU
     // the unit suite; the DB constraint itself is asserted at the store level.)
     const store = (h.service as unknown as { deps: { store: PgliteUserStore } }).deps.store;
     await store.createUser({
-      email: "dup@velora.example",
+      email: "dup@tiralta.example",
       passwordHash: "x",
       fullName: "",
       timezone: "UTC",
@@ -459,7 +459,7 @@ test("PGlite: DB constraints surface through the port (email UNIQUE, token UNIQU
     });
     await assert.rejects(
       store.createUser({
-        email: "dup@velora.example",
+        email: "dup@tiralta.example",
         passwordHash: "x",
         fullName: "",
         timezone: "UTC",
@@ -498,9 +498,9 @@ test("PGlite: DB constraints surface through the port (email UNIQUE, token UNIQU
 test("PGlite: change-password revokes all sessions and persists the new hash in PG", async () => {
   const h = await freshHarness();
   try {
-    await h.service.register({ email: "chg@velora.example", password: "first-strong-password-1" });
+    await h.service.register({ email: "chg@tiralta.example", password: "first-strong-password-1" });
     await h.service.verifyEmail(h.tokens.shift()!);
-    const pair = await h.service.login({ email: "chg@velora.example", password: "first-strong-password-1" });
+    const pair = await h.service.login({ email: "chg@tiralta.example", password: "first-strong-password-1" });
 
     const result = await h.service.changePassword(pair.user.id.toString(), {
       currentPassword: "first-strong-password-1",
@@ -514,9 +514,9 @@ test("PGlite: change-password revokes all sessions and persists the new hash in 
       (e: unknown) => e instanceof Error && (e as { code?: string }).code === "INVALID_TOKEN",
     );
     // old password rejected; new password works
-    await assert.rejects(h.service.login({ email: "chg@velora.example", password: "first-strong-password-1" }));
-    const reLogin = await h.service.login({ email: "chg@velora.example", password: "second-strong-password-2" });
-    const row = await h.engine.query("SELECT password_hash FROM users WHERE email = $1", ["chg@velora.example"]);
+    await assert.rejects(h.service.login({ email: "chg@tiralta.example", password: "first-strong-password-1" }));
+    const reLogin = await h.service.login({ email: "chg@tiralta.example", password: "second-strong-password-2" });
+    const row = await h.engine.query("SELECT password_hash FROM users WHERE email = $1", ["chg@tiralta.example"]);
     assert.ok(String((row.rows[0] as { password_hash: string }).password_hash).startsWith("$argon2id$v=19$m=19456,t=2,p=1$"));
     void reLogin;
   } finally {
@@ -527,7 +527,7 @@ test("PGlite: change-password revokes all sessions and persists the new hash in 
 test("PGlite: email preferences persist through the port (0003 migration)", async () => {
   const h = await freshHarness();
   try {
-    await h.service.register({ email: "prefs@velora.example", password: "a-strong-password-123" });
+    await h.service.register({ email: "prefs@tiralta.example", password: "a-strong-password-123" });
     await h.service.verifyEmail(h.tokens.shift()!);
 
     // defaults (no row) — PHP shape, all ON
@@ -563,7 +563,7 @@ test("PGlite: email preferences persist through the port (0003 migration)", asyn
 test("PGlite: preferences update persists locale + ai_consent_at", async () => {
   const h = await freshHarness();
   try {
-    await h.service.register({ email: "pref2@velora.example", password: "a-strong-password-123" });
+    await h.service.register({ email: "pref2@tiralta.example", password: "a-strong-password-123" });
     await h.service.verifyEmail(h.tokens.shift()!);
     const r = await h.service.updatePreferences("1", { locale: "en", ai_consent: true });
     assert.equal(r.updated, true);
