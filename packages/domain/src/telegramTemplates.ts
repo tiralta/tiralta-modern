@@ -522,7 +522,7 @@ export interface TemplateDefinition {
  */
 export const BUILT_IN_TEMPLATES: readonly TemplateDefinition[] = [
   {
-    id: "velora.bias",
+    id: "tiralta.bias",
     version: 1,
     builtIn: true,
     name: { fa: "کارت بایاس معاملاتی", en: "Trading Bias Card" },
@@ -571,7 +571,7 @@ export const BUILT_IN_TEMPLATES: readonly TemplateDefinition[] = [
     },
   },
   {
-    id: "velora.setup",
+    id: "tiralta.setup",
     version: 1,
     builtIn: true,
     name: { fa: "کارت ستاپ/چک‌لیست", en: "Setup Checklist Card" },
@@ -606,7 +606,7 @@ export const BUILT_IN_TEMPLATES: readonly TemplateDefinition[] = [
     },
   },
   {
-    id: "velora.weekly",
+    id: "tiralta.weekly",
     version: 1,
     builtIn: true,
     name: { fa: "خلاصهٔ عملکرد", en: "Performance Summary" },
@@ -640,8 +640,14 @@ export const BUILT_IN_TEMPLATES: readonly TemplateDefinition[] = [
   },
 ];
 
+/** Pre-rename built-in ids (`velora.*`) still resolve to their `tiralta.*` successor (transition, one release). */
+export function canonicalBuiltinId(id: string): string {
+  return id.startsWith("velora.") ? `tiralta.${id.slice("velora.".length)}` : id;
+}
+
 export function builtinTemplate(id: string): TemplateDefinition | null {
-  return BUILT_IN_TEMPLATES.find((t) => t.id === id) ?? null;
+  const canonical = canonicalBuiltinId(id);
+  return BUILT_IN_TEMPLATES.find((t) => t.id === canonical) ?? null;
 }
 
 /** Placeholders a caller must be able to fill for a definition — used by `missing` messaging. */

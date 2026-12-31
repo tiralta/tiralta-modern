@@ -1708,7 +1708,7 @@ test("a wired deployment advertises /post in help and in the menu", async () => 
 test("a preview without a bound channel names the missing step and writes no post row", async () => {
   const built = makeBot({ posts: true });
   await linkAccount(built.links);
-  await built.bot.handleUpdate(commandUpdate(906, "/post velora.bias"));
+  await built.bot.handleUpdate(commandUpdate(906, "/post tiralta.bias"));
   assert.ok((built.api.sent.at(-1)?.text ?? "").includes(copyFor("fa").postNoChannel));
   assert.deepEqual(await built.store.listRecentPosts("1", 5), [], "a preview must not persist a destination it does not have");
   // No buttons either: an "approve" that could only fail is the same lie as an unadvertised command.
@@ -1719,7 +1719,7 @@ test("the publish button sends to the CHANNEL, once; a second tap cannot send tw
   const { bot, api, store, posts } = await linkedBotWithChannel();
   // The bias card needs the day's checklist before it can be published (see postBlockedFix).
   await fileCompleteChecklist(bot, 9061);
-  await bot.handleUpdate(commandUpdate(907, "/post velora.bias"));
+  await bot.handleUpdate(commandUpdate(907, "/post tiralta.bias"));
   const preview = api.sent.at(-1);
   assert.ok(preview !== undefined, "a preview must be sent");
   const keyboard = preview.options?.inlineKeyboard ?? [];
@@ -1752,7 +1752,7 @@ test("the publish button sends to the CHANNEL, once; a second tap cannot send tw
 
 test("a publish button is worthless to anybody but its owner", async () => {
   const { api, store, bot, posts } = await linkedBotWithChannel();
-  await bot.handleUpdate(commandUpdate(910, "/post velora.bias"));
+  await bot.handleUpdate(commandUpdate(910, "/post tiralta.bias"));
   const rows = await store.listRecentPosts("1", 5);
   const data = `post_pub:${rows[0]?.id ?? ""}`;
   // A second Telegram account that is NOT linked to user 1. The id travels; the permission does not.
@@ -1763,7 +1763,7 @@ test("a publish button is worthless to anybody but its owner", async () => {
 
 test("dismissing a preview sends nothing and leaves the draft alone", async () => {
   const { api, bot, store } = await linkedBotWithChannel();
-  await bot.handleUpdate(commandUpdate(912, "/post velora.bias"));
+  await bot.handleUpdate(commandUpdate(912, "/post tiralta.bias"));
   const rows = await store.listRecentPosts("1", 5);
   await bot.handleUpdate(callbackUpdate(913, `post_no:${rows[0]?.id ?? ""}`));
   assert.ok((api.sent.at(-1)?.text ?? "").includes(copyFor("fa").postDismissed));
@@ -1777,7 +1777,7 @@ test("a rate-limited publish is refused before the transport is touched", async 
     hit: async () => ({ allowed: allow, remaining: allow ? 1 : 0, retryAfterSec: allow ? null : 60 }) as RateLimitDecision,
   };
   const { api, bot, store } = await linkedBotWithChannel({ limiter });
-  await bot.handleUpdate(commandUpdate(914, "/post velora.bias"));
+  await bot.handleUpdate(commandUpdate(914, "/post tiralta.bias"));
   const rows = await store.listRecentPosts("1", 5);
   allow = false;
   await bot.handleUpdate(callbackUpdate(915, `post_pub:${rows[0]?.id ?? ""}`));
@@ -1844,7 +1844,7 @@ test("/channel list and /channel use move the active target without revoking the
   // A channel that was never bound cannot be selected — and never becomes a destination either.
   await bot.handleUpdate(commandUpdate(925, "/channel use -1001111111111"));
   assert.ok((api.sent.at(-1)?.text ?? "").includes(copyFor("fa").channelNotFound));
-  await bot.handleUpdate(commandUpdate(926, "/post velora.bias"));
+  await bot.handleUpdate(commandUpdate(926, "/post tiralta.bias"));
   const rows = await store.listRecentPosts("1", 5);
   assert.equal(rows[0]?.chatId, "-1009876543210", "and the post follows the newly selected channel");
 });
@@ -1882,7 +1882,7 @@ test("the agent handles what the parser cannot use, and never takes a journal en
 
 test("a re-delivered preview request reuses the same row instead of drafting a second post", async () => {
   const { api, bot, store } = await linkedBotWithChannel();
-  await bot.handleUpdate(commandUpdate(931, "/post velora.bias"));
+  await bot.handleUpdate(commandUpdate(931, "/post tiralta.bias"));
   // A RETRY as Telegram actually sends it: a different update id for the same undelivered message.
   // (The same update id twice is refused earlier, by the update claim, and the bot tests already pin
   // that — so this must exercise the post-level key, which is the message id.)
@@ -1893,7 +1893,7 @@ test("a re-delivered preview request reuses the same row instead of drafting a s
       from: { id: 555, username: "trader" },
       chat: { id: 555, type: "private" },
       date: 1_770_000_000,
-      text: "/post velora.bias",
+      text: "/post tiralta.bias",
     },
   });
   const rows = await store.listRecentPosts("1", 5);
@@ -2080,7 +2080,7 @@ test("the banner is rasterized for the preview and uploaded on publish, once, to
   const preview = await wired.preview({
     userId: "1",
     locale: "fa",
-    templateId: "velora.bias",
+    templateId: "tiralta.bias",
     dedupeKey: "msg:9450",
     banner: true,
   });
@@ -2113,11 +2113,11 @@ test("a runtime without a rasterizer says so at both preview and publish, and st
   if (posts === undefined) throw new Error("the harness must wire the post service");
   await linkAccount(built.links);
   await built.bot.handleUpdate(commandUpdate(946, "/channel -1001234567890"));
-  await built.bot.handleUpdate(commandUpdate(947, "/post velora.bias"));
+  await built.bot.handleUpdate(commandUpdate(947, "/post tiralta.bias"));
   const previewTexts = built.api.sent.filter((m) => (m.text ?? "").includes(copyFor("fa").postPreviewTitle));
   assert.ok(previewTexts.length > 0, "the preview still explains what the banner will and will not be");
   assert.equal(built.api.photos.length, 0, "no image is claimed when nothing could render one");
-  const preview = await posts.preview({ userId: "1", locale: "fa", templateId: "velora.bias", dedupeKey: "msg:9470", banner: true });
+  const preview = await posts.preview({ userId: "1", locale: "fa", templateId: "tiralta.bias", dedupeKey: "msg:9470", banner: true });
   if (preview.status !== "ready") throw new Error("preview must succeed for the publish leg");
   assert.equal(await posts.previewPng({ userId: "1", postId: preview.post.id }), null, "and the image preview is honestly unavailable");
   await posts.approve({ userId: "1", postId: preview.post.id });
@@ -2217,7 +2217,7 @@ test("/help names a tool only when its credential resolves, and names the missin
 
 test("a publish leaves exactly one audit row, and a preview leaves none", async () => {
   const { bot, audit, posts } = await linkedBotWithChannel();
-  const preview = await posts.preview({ userId: "1", locale: "fa", templateId: "velora.bias", dedupeKey: "msg:9600", banner: false });
+  const preview = await posts.preview({ userId: "1", locale: "fa", templateId: "tiralta.bias", dedupeKey: "msg:9600", banner: false });
   if (preview.status !== "ready") throw new Error("the preview must succeed to test the button");
   const postId = preview.post.id;
   assert.equal(
@@ -2249,7 +2249,7 @@ test("a publish leaves exactly one audit row, and a preview leaves none", async 
 
 test("a publish the transport refuses is recorded as failed and never audited as a success", async () => {
   const { bot, api, audit, store, posts } = await linkedBotWithChannel();
-  const preview = await posts.preview({ userId: "1", locale: "fa", templateId: "velora.bias", dedupeKey: "msg:9620", banner: false });
+  const preview = await posts.preview({ userId: "1", locale: "fa", templateId: "tiralta.bias", dedupeKey: "msg:9620", banner: false });
   if (preview.status !== "ready") throw new Error("preview must succeed for the publish leg");
   const postId = preview.post.id;
   // The failure is driven through the BUTTON, not by calling the service directly: the audit append sits
@@ -2608,7 +2608,7 @@ test("AI tools: the status screen names what is missing and no secret value", as
 test("a publish tap from a DIFFERENT identity is refused", async () => {
   const { bot, api, store, links } = await linkedBotWithChannel();
   await fileCompleteChecklist(bot, 2799);
-  await bot.handleUpdate(commandUpdate(2800, "/post velora.bias"));
+  await bot.handleUpdate(commandUpdate(2800, "/post tiralta.bias"));
   const data = (api.sent.at(-1)?.options?.inlineKeyboard ?? []).flat()
     .map((b) => (b as { callbackData?: string }).callbackData ?? "")
     .find((d) => d.startsWith("post_pub:"));
@@ -2636,7 +2636,7 @@ test("a journal message is never captured by an open template prompt", async () 
 test("post editing: the revised bytes replace the row and REVOKE the previous approval", async () => {
   const { bot, api, store } = await linkedBotWithChannel();
   await fileCompleteChecklist(bot, 2999);
-  await bot.handleUpdate(commandUpdate(3000, "/post velora.bias"));
+  await bot.handleUpdate(commandUpdate(3000, "/post tiralta.bias"));
   const preview = api.sent.at(-1);
   const editData = (preview?.options?.inlineKeyboard ?? []).flat()
     .map((b) => (b as { callbackData?: string }).callbackData ?? "")
@@ -2662,7 +2662,7 @@ test("post editing: the revised bytes replace the row and REVOKE the previous ap
 test("post editing: a post that was already published is not editable", async () => {
   const { bot, api, store } = await linkedBotWithChannel();
   await fileCompleteChecklist(bot, 3009);
-  await bot.handleUpdate(commandUpdate(3010, "/post velora.bias"));
+  await bot.handleUpdate(commandUpdate(3010, "/post tiralta.bias"));
   const postId = (await store.listRecentPosts("1", 5))[0]!.id;
   const data = (api.sent.at(-1)?.options?.inlineKeyboard ?? []).flat()
     .map((b) => (b as { callbackData?: string }).callbackData ?? "")
@@ -2687,7 +2687,7 @@ test("the publish-result screen shows the real outcome, and names why a send is 
   // With a channel and a real publish, the row is reported as published with its message id.
   const { bot, api, store } = await linkedBotWithChannel();
   await fileCompleteChecklist(bot, 3020);
-  await bot.handleUpdate(commandUpdate(3021, "/post velora.bias"));
+  await bot.handleUpdate(commandUpdate(3021, "/post tiralta.bias"));
   const data = (api.sent.at(-1)?.options?.inlineKeyboard ?? []).flat()
     .map((b) => (b as { callbackData?: string }).callbackData ?? "")
     .find((d) => d.startsWith("post_pub:"));
@@ -2710,7 +2710,7 @@ test("a blocked preview offers the fix button for ITS cause, and never a publish
   await built.bot.handleUpdate(commandUpdate(950, "/channel -1001234567890"));
   // The bot is removed from the chat: a stored ACTIVE row, a live "left".
   built.api.memberResult = { status: "left", canPostMessages: false };
-  await built.bot.handleUpdate(commandUpdate(951, "/post velora.bias"));
+  await built.bot.handleUpdate(commandUpdate(951, "/post tiralta.bias"));
   const preview = built.api.sent.at(-1);
   const data = (preview?.options?.inlineKeyboard ?? []).flat().map((b) => (b as { callbackData?: string }).callbackData ?? "");
   assert.equal(data.some((d) => d.startsWith("post_pub:")), false, "no publish button for a chat Telegram refuses");
@@ -2722,7 +2722,7 @@ test("a preview missing checklist fields points at the checklist, not at the cha
   const built = makeBot({ posts: true });
   await linkAccount(built.links);
   await built.bot.handleUpdate(commandUpdate(952, "/channel -1001234567890"));
-  await built.bot.handleUpdate(commandUpdate(953, "/post velora.bias"));
+  await built.bot.handleUpdate(commandUpdate(953, "/post tiralta.bias"));
   const preview = built.api.sent.at(-1);
   const data = (preview?.options?.inlineKeyboard ?? []).flat().map((b) => (b as { callbackData?: string }).callbackData ?? "");
   // The fake data port reports a partial checklist, so gaps exist and the fix is the checklist.

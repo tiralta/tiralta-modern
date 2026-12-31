@@ -235,7 +235,7 @@ const FA = {
     ...(o.posts === true
       ? [
           "/post — پیش‌نویس پست کانال از داده‌های واقعی؛ انتشار فقط با تأیید شما",
-          "/post <قالب> <تاریخ> — مثال: /post velora.bias ۱۴۰۵-۰۷-۲۷",
+          "/post <قالب> <تاریخ> — مثال: /post tiralta.bias ۱۴۰۵-۰۷-۲۷",
           "/template — فهرست قالب‌ها · /template save <نام> <متن> · /template delete <نام>",
           "/channel list — کانال‌های ثبت‌شده و کانال فعال",
           "/channel use <شناسه> — انتخاب کانال فعال از کانال‌های تأییدشده",
@@ -337,7 +337,7 @@ const FA = {
   btnTradeEmotion: "🙂 ثبت احساس",
   // ── قالب و پست آماده (0037/0038) ──
   postNoService: "🚫 ساخت پست آماده در این استقرار فعال نیست.",
-  postUsage: "استفاده: /post [قالب] — مثال: /post velora.bias",
+  postUsage: "استفاده: /post [قالب] — مثال: /post tiralta.bias",
   postPreviewTitle: "📋 پیش‌نویس پست برای کانال",
   postNoChannel: "کانال فعالی نداری. با /channel کانالت را ببند و تأیید کن.",
   postChannelNotOurs: "این کانال را نمی‌شناسم یا متعلق به شما نیست.",
@@ -398,7 +398,7 @@ const FA = {
   chartNotStored: "هیچ چیزی در ژورنال ثبت نشد: خواندنِ تصویر، تأییدِ کاربر نیست.",
   templateUsage: "دستورها: /template (لیست) · /template save <نام> <متن> · /template delete <نام>",
   templateListTitle: "🧩 قالب‌های شما",
-  templateEmpty: "قالب شخصی نداری؛ قالب‌های آماده: velora.bias، velora.setup، velora.weekly",
+  templateEmpty: "قالب شخصی نداری؛ قالب‌های آماده: tiralta.bias، tiralta.setup، tiralta.weekly",
   templateSaved: (name: string, version: number) => `✅ قالب «${name}» نسخهٔ ${version} ذخیره شد.`,
   templateConflict: "⚠️ این قالب هم‌زمان ویرایش شده؛ فهرست را دوباره ببینید تا نسخهٔ فعلی را ببینید.",
   templateExists: "این نام قبلاً ذخیره شده. برای ویرایش، اول /template را ببینید و شمارهٔ نسخه را بدهید.",
@@ -696,7 +696,7 @@ const EN: typeof FA = {
     ...(o.posts === true
       ? [
           "/post — draft a channel post from recorded data; it is published only when you confirm",
-          "/post <template> <date> — e.g. /post velora.bias 2026-10-19",
+          "/post <template> <date> — e.g. /post tiralta.bias 2026-10-19",
           "/template — list · /template save <name> <text> · /template delete <name>",
           "/channel list — your registered channels and which one is active",
           "/channel use <id> — pick the active channel among the verified ones",
@@ -786,7 +786,7 @@ const EN: typeof FA = {
   btnTradeEmotion: "🙂 Log emotion",
   // ── prepared posts and templates (0037/0038) ──
   postNoService: "🚫 Prepared posts are not enabled in this deployment.",
-  postUsage: "Usage: /post [template] — e.g. /post velora.bias",
+  postUsage: "Usage: /post [template] — e.g. /post tiralta.bias",
   postPreviewTitle: "📋 Draft post for your channel",
   postNoChannel: "You have no active channel. Bind and verify one with /channel first.",
   postChannelNotOurs: "I do not know that channel, or it is not yours.",
@@ -842,7 +842,7 @@ const EN: typeof FA = {
   chartNotStored: "Nothing was written to the journal: a model reading an image is not a confirmation from you.",
   templateUsage: "Commands: /template (list) · /template save <name> <text> · /template delete <name>",
   templateListTitle: "🧩 Your templates",
-  templateEmpty: "No personal templates. Built-in cards: velora.bias, velora.setup, velora.weekly",
+  templateEmpty: "No personal templates. Built-in cards: tiralta.bias, tiralta.setup, tiralta.weekly",
   templateSaved: (name: string, version: number) => `✅ Saved “${name}” as version ${version}.`,
   templateConflict: "⚠️ That template changed while you were editing. Run /template again to see the current version.",
   templateExists: "That name is already saved. Run /template first, then pass the version you saw.",

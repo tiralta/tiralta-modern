@@ -2469,3 +2469,7 @@ remains the no-egress path.
 ## AC-92 — 2026-12-31 · rename: test-fixture domains `velora.test`/`velora.example`/`velora.ir` → `tiralta.*` (category 6a, fixtures only)
 - 75 code/test files (apps, db/tests, tools, worker scripts) now use `tiralta.test|example|ir` fixture domains, incl. uppercase variants. `docs/` and `db/data-step` fixtures untouched; `docs/audits/` untouched. `veloratrade.ir` real domains, DB roles, env names NOT changed (owner-decision categories).
 - Migration impact: none. Evidence: typecheck; migrations test; secret-scan 0; full `npm test`; new guard `noLegacyFixtureDomains.test.ts`. Review: self-review (independent reviewer unavailable).
+
+## AC-93 — 2026-12-31 · rename: built-in Telegram template ids `velora.bias|setup|weekly` → `tiralta.*` (category 2c, legacy alias for one release)
+- Built-in ids, bot default, user-facing copy and tests now use `tiralta.*`. `builtinTemplate()` (and the checklist-requirement lookup) map legacy `velora.*` ids to their `tiralta.*` successor, so already-stored `templateKey` values and typed commands keep working. Queue name `velora.dlq` (runtime state) NOT changed — owner/infra category. `docs/audits/` untouched.
+- Migration impact: none. Evidence: typecheck; migrations test; secret-scan; full `npm test`; new test covers both id forms. Review: self-review (independent reviewer unavailable).

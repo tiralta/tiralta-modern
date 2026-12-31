@@ -1386,7 +1386,7 @@ export class TelegramBot {
     // because a caller that sends a name and silently gets a different card is worse than one that
     // gets a refusal. But `/post` with no argument is not a typo — it is the shortcut this command
     // exists to be, and the bias card is what "a post about today" means in this product.
-    if (templateId === undefined && templateName === undefined) templateId = "velora.bias";
+    if (templateId === undefined && templateName === undefined) templateId = "tiralta.bias";
 
     let out: Awaited<ReturnType<TelegramPostService["preview"]>>;
     try {
