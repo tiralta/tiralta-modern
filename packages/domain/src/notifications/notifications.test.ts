@@ -93,7 +93,7 @@ test("template: RTL/LTR structure, escaping, icon CID, footer", () => {
   assert.ok(html.includes('dir="rtl"'));
   assert.ok(html.includes("text-align:right"));
   assert.ok(html.includes("border-right:4px solid #d4af37"));
-  assert.ok(html.includes('src="cid:velora-verification"'));
+  assert.ok(html.includes('src="cid:tiralta-verification"'));
   assert.ok(html.includes('src="cid:tiralta-logo"'));
   // XSS: the script payload is escaped, never raw
   assert.ok(!html.includes("<script>alert(1)</script>"));
@@ -162,7 +162,7 @@ test("all ten builders resolve copy in both locales (no raw keys, icon set)", ()
     assert.ok(built.subject.length > 3, `${kind}: empty subject`);
     // html renders the shell + the icon; text is a real plain alternative
     assert.ok(built.html.includes("cid:tiralta-logo"), `${kind}: no logo`);
-    assert.ok(built.html.includes(`cid:velora-${built.iconName}`), `${kind}: no icon`);
+    assert.ok(built.html.includes(`cid:tiralta-${built.iconName}`), `${kind}: no icon`);
     assert.ok(!built.text.includes("<"), `${kind}: text not plain`);
     assert.ok(built.text.length > 20, `${kind}: empty text`);
     // no unresolved copy keys leaked into the html

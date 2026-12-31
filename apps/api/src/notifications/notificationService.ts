@@ -144,7 +144,7 @@ export class NotificationService {
     const entries = await Promise.all(
       Object.entries(ICON_FILES).map(async ([name, file]) => {
         const content = await readFile(join(dir, file));
-        return [name, { cid: `velora-${name}`, filename: file, contentBase64: content.toString("base64") }] as const;
+        return [name, { cid: `tiralta-${name}`, filename: file, contentBase64: content.toString("base64") }] as const;
       }),
     );
     const logo = await readFile(join(dir, "tiralta-email-logo.png"));

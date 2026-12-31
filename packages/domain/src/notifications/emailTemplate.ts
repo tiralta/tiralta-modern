@@ -79,7 +79,7 @@ export function renderEmailTemplate(input: EmailTemplateInput): string {
 
   let iconHtml = "";
   if (typeof input.iconName === "string" && /^[a-z0-9-]+$/.test(input.iconName)) {
-    const iconCidSafe = escapeHtml(`velora-${input.iconName}`);
+    const iconCidSafe = escapeHtml(`tiralta-${input.iconName}`);
     const iconAltSafe = escapeHtml(input.iconAlt ?? input.badge);
     iconHtml =
       `<table role="presentation" align="center" width="78" height="78" cellspacing="0" cellpadding="0" border="0" bgcolor="#141f31" style="width:78px;height:78px;margin:0 auto 22px;background:#141f31;border:1px solid #9b782e;border-radius:24px;border-collapse:separate;box-shadow:inset 0 0 0 3px #0e1829,0 12px 28px rgba(0,0,0,0.28);">` +

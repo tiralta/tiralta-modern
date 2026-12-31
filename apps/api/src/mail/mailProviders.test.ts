@@ -125,7 +125,7 @@ test("RESEND: inline CID images become attachments with content_id (Legacy parit
     html: '<img src="cid:tiralta-logo" />',
     inlineImages: [
       { cid: "tiralta-logo", filename: "tiralta-email-logo.png", contentBase64: "aGVsbG8=" },
-      { cid: "velora-verification", filename: "verification.png", contentBase64: "d29ybGQ=" },
+      { cid: "tiralta-verification", filename: "verification.png", contentBase64: "d29ybGQ=" },
     ],
   });
 
@@ -142,7 +142,7 @@ test("RESEND: inline CID images become attachments with content_id (Legacy parit
   assert.deepEqual(sent.attachments[1], {
     filename: "verification.png",
     content: "d29ybGQ=",
-    content_id: "velora-verification",
+    content_id: "tiralta-verification",
   });
 });
 
