@@ -16,7 +16,7 @@ import { JwtService } from "../auth/jwt.js";
 import { LogMailProvider } from "../mail/logMailProvider.js";
 
 const SECRET = "auth-session-probe-test-secret-0123456789abcdef";
-const REFRESH_COOKIE = "__Host-velora_refresh";
+const REFRESH_COOKIE = "__Host-tiralta_refresh";
 
 interface Envelope<T = unknown> {
   status: string;
@@ -125,7 +125,7 @@ test("SEC-04 probe: a live session reports its own role, and probing does NOT ro
       password: "a-strong-password-1234",
     });
     assert.equal(login.status, 200, "a verified user logs in");
-    const token = /__Host-velora_refresh=([^;]+)/.exec(login.setCookie)?.[1] ?? "";
+    const token = /__Host-tiralta_refresh=([^;]+)/.exec(login.setCookie)?.[1] ?? "";
     assert.notEqual(token, "", "login must set the SEC-04 cookie");
 
     const r = await probe(base, `${REFRESH_COOKIE}=${token}`);
@@ -152,7 +152,7 @@ test("SEC-04 probe: an ADMIN session reports the panel role the /admin gate need
       email: "probe.admin@velora.example",
       password: "a-strong-password-1234",
     });
-    const token = /__Host-velora_refresh=([^;]+)/.exec(login.setCookie)?.[1] ?? "";
+    const token = /__Host-tiralta_refresh=([^;]+)/.exec(login.setCookie)?.[1] ?? "";
     assert.deepEqual((await probe(base, `${REFRESH_COOKIE}=${token}`)).body.data, {
       authenticated: true,
       role: "user",

@@ -72,10 +72,10 @@ async function loggedIn(base: string): Promise<{ accessToken: string; cookie: st
   assert.equal((await call(base, "POST", "/api/v1/auth/verify-email", { body: { token: VERIFICATION_TOKEN } })).status, 200);
   const login = await call(base, "POST", "/api/v1/auth/login", { body: { email: EMAIL, password: PASSWORD } });
   assert.equal(login.status, 200);
-  const refresh = /__Host-velora_refresh=([^;]+)/.exec(login.setCookie)?.[1] ?? "";
+  const refresh = /__Host-tiralta_refresh=([^;]+)/.exec(login.setCookie)?.[1] ?? "";
   return {
     accessToken: login.body.data.tokens.accessToken as string,
-    cookie: `__Host-velora_refresh=${refresh}`,
+    cookie: `__Host-tiralta_refresh=${refresh}`,
     userId: String(login.body.data.tokens.user.id),
   };
 }

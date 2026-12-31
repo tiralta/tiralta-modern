@@ -3,7 +3,7 @@
  * API client — W1 auth frontend, modern contract adaptation.
  *
  * Preserves 6F's security model (access token in memory only, HttpOnly
- * __Host-velora_refresh cookie (SEC-04; was `refresh_token`), single-flight refresh,
+ * __Host-tiralta_refresh cookie (SEC-04; was `refresh_token`), single-flight refresh,
  * envelope → data) but reconciled
  * to Modern @ 80f0ade + W0 landing architecture:
  *  - string IDs (Modern uses string ULIDs, not numbers)
@@ -100,7 +100,7 @@ function purgeLegacyAuthStorage(): void {
 }
 
 /**
- * Readable companion marker for the HttpOnly `__Host-velora_refresh` cookie
+ * Readable companion marker for the HttpOnly `__Host-tiralta_refresh` cookie
  * (SEC-04 — the localStorage keys purged above are the OLD theme-journal keys, not
  * this cookie's name).
  *

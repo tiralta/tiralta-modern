@@ -109,7 +109,7 @@ test("a large body is delivered whole — the bridge does not truncate", async (
 test("the collector keeps both refresh cookies: set-cookie is never comma-joined", async () => {
   const collector = createResponseCollector();
   collector.res.writeHead(200, {
-    "set-cookie": ["__Host-velora_refresh=aaaa; Path=/", "refresh_token=; Max-Age=0"],
+    "set-cookie": ["__Host-tiralta_refresh=aaaa; Path=/", "refresh_token=; Max-Age=0"],
     "x-single": "one",
   });
   collector.res.end("body");
@@ -117,7 +117,7 @@ test("the collector keeps both refresh cookies: set-cookie is never comma-joined
   const out = collector.collect();
   assert.equal(out.status, 200);
   assert.deepEqual(out.headers["set-cookie"], [
-    "__Host-velora_refresh=aaaa; Path=/",
+    "__Host-tiralta_refresh=aaaa; Path=/",
     "refresh_token=; Max-Age=0",
   ]);
   assert.equal(out.headers["x-single"], "one");

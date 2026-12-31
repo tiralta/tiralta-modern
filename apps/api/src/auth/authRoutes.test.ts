@@ -150,17 +150,18 @@ test("FULL HTTP JOURNEY: register → verify-email → login → me → refresh 
     assert.equal(tokensBody.user.plan, "free");
     assert.ok(!JSON.stringify(loginBody).includes("refreshToken"));
     const setCookie = login.headers.get("set-cookie") ?? "";
-    // SEC-04: the cookie is Legacy's `__Host-velora_refresh`. The `__Host-`
+    // SEC-04: the cookie is Legacy's `__Host-tiralta_refresh`. The `__Host-`
     // prefix is a BROWSER-enforced invariant (Secure + Path=/ + no Domain), so
     // the attribute assertions below are the ones the browser will re-check.
-    assert.ok(setCookie.startsWith("__Host-velora_refresh="), "cookie name (Legacy __Host- prefix)");
+    assert.ok(setCookie.startsWith("__Host-tiralta_refresh="), "cookie name (Legacy __Host- prefix)");
     assert.ok(setCookie.includes("Path=/; HttpOnly; Secure; SameSite=Strict"), "cookie attrs");
     assert.equal(/;\s*Domain=/i.test(setCookie), false, "__Host- forbids a Domain attribute");
     // The pre-SEC-04 name is expired in the same response: the rename must not
     // leave a stale credential behind in any browser.
     assert.ok(setCookie.includes("refresh_token=;"), "the legacy cookie name is cleared on the same response");
+    assert.ok(setCookie.includes("__Host-velora_refresh=;"), "AC-90: the pre-rename brand cookie is cleared on the same response");
     assert.ok(setCookie.includes("Max-Age=2592000"), "cookie max-age (30 days)");
-    const refreshToken = /__Host-velora_refresh=([^;]+)/.exec(setCookie)?.[1] ?? "";
+    const refreshToken = /__Host-tiralta_refresh=([^;]+)/.exec(setCookie)?.[1] ?? "";
 
     // 5. /me with Bearer token
     const me = await fetch(`${base}/api/v1/auth/me`, { headers: { Authorization: `Bearer ${tokensBody.accessToken}` } });
@@ -169,7 +170,10 @@ test("FULL HTTP JOURNEY: register → verify-email → login → me → refresh 
     assert.equal(meBody.data.user.email, "journey@velora.example");
     assert.equal(meBody.data.user.fullName, "Journey");
 
-    // 6. refresh via cookie → rotated cookie + new tokens
+    // 6. refresh via cookie → rotated cookie + new tokens.
+    // AC-90 transition: the session is presented under the OLD brand cookie name
+    // (a session issued before the rename) and must still be accepted; the response
+    // writes the NEW name. The new-name path is exercised by steps 7-8.
     const refresh = await fetch(`${base}/api/v1/auth/refresh`, {
       method: "POST",
       headers: { Cookie: `__Host-velora_refresh=${refreshToken}` },
@@ -178,13 +182,13 @@ test("FULL HTTP JOURNEY: register → verify-email → login → me → refresh 
     const refreshBody = (await refresh.json()) as Envelope<{ tokens: { accessToken: string } }>;
     assert.notEqual(refreshBody.data.tokens.accessToken, tokensBody.accessToken);
     const rotatedCookie = refresh.headers.get("set-cookie") ?? "";
-    const rotatedToken = /__Host-velora_refresh=([^;]+)/.exec(rotatedCookie)?.[1] ?? "";
+    const rotatedToken = /__Host-tiralta_refresh=([^;]+)/.exec(rotatedCookie)?.[1] ?? "";
     assert.notEqual(rotatedToken, refreshToken);
 
     // 7. old refresh token no longer works (rotation) → 401 + cookie cleared
     const oldRefresh = await fetch(`${base}/api/v1/auth/refresh`, {
       method: "POST",
-      headers: { Cookie: `__Host-velora_refresh=${refreshToken}` },
+      headers: { Cookie: `__Host-tiralta_refresh=${refreshToken}` },
     });
     assert.equal(oldRefresh.status, 401);
     assert.equal(((await oldRefresh.json()) as Envelope<null>).error?.code, "INVALID_TOKEN");
@@ -193,7 +197,7 @@ test("FULL HTTP JOURNEY: register → verify-email → login → me → refresh 
     // 8. logout with the rotated cookie → revoked + cookie cleared
     const logout = await fetch(`${base}/api/v1/auth/logout`, {
       method: "POST",
-      headers: { Cookie: `__Host-velora_refresh=${rotatedToken}`, Origin: "https://veloratrade.ir" },
+      headers: { Cookie: `__Host-tiralta_refresh=${rotatedToken}`, Origin: "https://veloratrade.ir" },
     });
     assert.equal(logout.status, 200);
     assert.deepEqual(((await logout.json()) as Envelope<{ loggedOut: boolean }>).data, { loggedOut: true });
@@ -202,7 +206,7 @@ test("FULL HTTP JOURNEY: register → verify-email → login → me → refresh 
     // 9. post-logout refresh → INVALID_TOKEN
     const after = await fetch(`${base}/api/v1/auth/refresh`, {
       method: "POST",
-      headers: { Cookie: `__Host-velora_refresh=${rotatedToken}` },
+      headers: { Cookie: `__Host-tiralta_refresh=${rotatedToken}` },
     });
     assert.equal(after.status, 401);
     assert.equal(((await after.json()) as Envelope<null>).error?.code, "INVALID_TOKEN");
@@ -226,7 +230,7 @@ test("refresh: missing cookie/body → 401 REFRESH_COOKIE_MISSING + clearing coo
     const body = (await res.json()) as Envelope<null>;
     assert.equal(body.error?.code, "REFRESH_COOKIE_MISSING");
     const setCookie = res.headers.get("set-cookie") ?? "";
-    assert.ok(setCookie.includes("__Host-velora_refresh=;"));
+    assert.ok(setCookie.includes("__Host-tiralta_refresh=;"));
     assert.ok(setCookie.includes("refresh_token=;"), "the legacy cookie name is cleared too");
     assert.ok(setCookie.includes("Max-Age=0"));
   });
@@ -254,7 +258,7 @@ test("refresh S1: a token supplied in the REQUEST BODY is never accepted (cookie
       body: JSON.stringify({ email: "s1-body@velora.example", password: "a-strong-password-123" }),
     });
     assert.equal(login.status, 200);
-    const cookie = (login.headers.get("set-cookie") ?? "").match(/__Host-velora_refresh=([^;]+)/)?.[1] ?? "";
+    const cookie = (login.headers.get("set-cookie") ?? "").match(/__Host-tiralta_refresh=([^;]+)/)?.[1] ?? "";
     assert.ok(cookie !== "", "fixture: login issued the refresh cookie");
 
     // The SAME valid token, sent ONLY in the body (no cookie), must be
@@ -274,7 +278,7 @@ test("refresh S1: a token supplied in the REQUEST BODY is never accepted (cookie
     const tooLong = "x".repeat(129);
     const oversize = await fetch(`${base}/api/v1/auth/refresh`, {
       method: "POST",
-      headers: { Cookie: `__Host-velora_refresh=${tooLong}` },
+      headers: { Cookie: `__Host-tiralta_refresh=${tooLong}` },
     });
     assert.equal(oversize.status, 401);
     assert.equal(((await oversize.json()) as Envelope<null>).error?.code, "INVALID_TOKEN");
@@ -326,7 +330,7 @@ test("IDENTITY COMPLETION: change-password journey (wrong current → change →
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: "chg@velora.example", password: "first-strong-password-1" }),
     });
-    const refreshToken = /__Host-velora_refresh=([^;]+)/.exec(login1.headers.get("set-cookie") ?? "")?.[1] ?? "";
+    const refreshToken = /__Host-tiralta_refresh=([^;]+)/.exec(login1.headers.get("set-cookie") ?? "")?.[1] ?? "";
     const accessToken = ((await login1.json()) as Envelope<{ tokens: { accessToken: string } }>).data.tokens.accessToken;
 
     // wrong current password → 400 VALIDATION_FAILED + details.currentPassword
@@ -373,7 +377,7 @@ test("IDENTITY COMPLETION: change-password journey (wrong current → change →
     // the pre-change refresh session is revoked
     const deadRefresh = await fetch(`${base}/api/v1/auth/refresh`, {
       method: "POST",
-      headers: { Cookie: `__Host-velora_refresh=${refreshToken}` },
+      headers: { Cookie: `__Host-tiralta_refresh=${refreshToken}` },
     });
     assert.equal(deadRefresh.status, 401);
 
