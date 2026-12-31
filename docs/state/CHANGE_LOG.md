@@ -2473,3 +2473,7 @@ remains the no-egress path.
 ## AC-93 — 2026-12-31 · rename: built-in Telegram template ids `velora.bias|setup|weekly` → `tiralta.*` (category 2c, legacy alias for one release)
 - Built-in ids, bot default, user-facing copy and tests now use `tiralta.*`. `builtinTemplate()` (and the checklist-requirement lookup) map legacy `velora.*` ids to their `tiralta.*` successor, so already-stored `templateKey` values and typed commands keep working. Queue name `velora.dlq` (runtime state) NOT changed — owner/infra category. `docs/audits/` untouched.
 - Migration impact: none. Evidence: typecheck; migrations test; secret-scan; full `npm test`; new test covers both id forms. Review: self-review (independent reviewer unavailable).
+
+## AC-94 — 2026-12-31 · rename: email inline-logo CID/filename `velora-logo`/`velora-email-logo.png` → `tiralta-*` (category 2d)
+- CID, attachment filename and asset file renamed together (template, notification service, mail port docs, tests); no external consumer depends on the CID. New guard test checks the asset rename.
+- Migration impact: none. Evidence: typecheck; migrations test; secret-scan; full `npm test`. Review: self-review (independent reviewer unavailable).

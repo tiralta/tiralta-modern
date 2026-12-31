@@ -52,8 +52,8 @@ test("notification: verification email sends branded mail and logs sent", async 
   assert.equal(res.outcome, "sent");
   const sent = mail.lastTo(RECIPIENT.email);
   assert.ok(sent !== null);
-  assert.ok(sent.html?.includes("cid:velora-logo"));
-  assert.ok(sent.html?.includes("cid:velora-verification"));
+  assert.ok(sent.html?.includes("cid:tiralta-logo"));
+  assert.ok(sent.html?.includes("cid:tiralta-verification"));
   assert.equal(sent.inlineImages?.length, 2);
   // log: sent with the legacy event type
   assert.equal(log.count("VERIFICATION_EMAIL"), 1);
@@ -154,7 +154,7 @@ test("notification: support emails address the desk / the user, log under their 
   assert.equal(res2.outcome, "sent");
   const user = mail.lastTo(RECIPIENT.email);
   assert.ok(user !== null);
-  assert.ok(user.html?.includes("cid:velora-security")); // legacy support icon
+  assert.ok(user.html?.includes("cid:tiralta-security")); // legacy support icon
   assert.equal(log.entries[1]!.eventType, "SUPPORT_FIRST_REPLY");
 });
 

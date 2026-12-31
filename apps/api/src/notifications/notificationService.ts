@@ -144,13 +144,13 @@ export class NotificationService {
     const entries = await Promise.all(
       Object.entries(ICON_FILES).map(async ([name, file]) => {
         const content = await readFile(join(dir, file));
-        return [name, { cid: `velora-${name}`, filename: file, contentBase64: content.toString("base64") }] as const;
+        return [name, { cid: `tiralta-${name}`, filename: file, contentBase64: content.toString("base64") }] as const;
       }),
     );
-    const logo = await readFile(join(dir, "velora-email-logo.png"));
+    const logo = await readFile(join(dir, "tiralta-email-logo.png"));
     entries.push([
       "logo",
-      { cid: "velora-logo", filename: "velora-email-logo.png", contentBase64: logo.toString("base64") },
+      { cid: "tiralta-logo", filename: "tiralta-email-logo.png", contentBase64: logo.toString("base64") },
     ] as const);
     const cache = new Map<string, MailInlineImage>(entries);
     this.iconCache = cache;

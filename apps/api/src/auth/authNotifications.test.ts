@@ -98,7 +98,7 @@ test("wiring: register → branded verification email (template, icons, log)", a
 
   assert.equal(h.mail.outbox.length, 1);
   const msg = h.mail.lastTo("trader@tiralta.example");
-  assert.ok(msg?.html?.includes("cid:velora-logo"), "branded template with CID logo");
+  assert.ok(msg?.html?.includes("cid:tiralta-logo"), "branded template with CID logo");
   assert.ok(msg?.html?.includes('dir="rtl"'), "default fa locale renders RTL");
   assert.ok(msg?.inlineImages?.length === 2, "logo + type icon attached");
   // plain alternative carries the verification link (htmlToPlain folding)
