@@ -597,7 +597,7 @@ test("an image file id is written WITH the transition and can never be wiped by 
 test("a flow can be started AND cleared: updated_at never borrows the flow's start time", async () => {
   const h = await harness();
   try {
-    const alice = await h.user("flow@velora.test");
+    const alice = await h.user("flow@tiralta.test");
 
     await h.store.setPendingFlow({ userId: alice, flow: { kind: "tpl_new_name", name: null, body: null, templateId: null, postId: null, startedAt: at(1) }, at: at(1) });
     assert.equal((await h.store.getPostPreferences(alice)).pendingFlow?.kind, "tpl_new_name");

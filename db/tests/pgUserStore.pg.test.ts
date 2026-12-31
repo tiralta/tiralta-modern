@@ -36,7 +36,7 @@ test("PG: user lifecycle — create, find by email/id, password update, verify, 
   const h = await harness();
   try {
     const u = await h.store.createUser({
-      email: "pguser-lifecycle@velora.test",
+      email: "pguser-lifecycle@tiralta.test",
       passwordHash: "bcrypt$hash",
       fullName: "Lifecycle Probe",
       timezone: "Asia/Tehran",
@@ -44,13 +44,13 @@ test("PG: user lifecycle — create, find by email/id, password update, verify, 
       now: T0,
     });
     assert.match(u.id, /^\d+$/);
-    assert.equal(u.email, "pguser-lifecycle@velora.test");
+    assert.equal(u.email, "pguser-lifecycle@tiralta.test");
     assert.equal(u.plan, "free"); // 0002 defaults
     assert.equal(u.status, "active");
     assert.equal(u.emailVerifiedAt, null);
     assert.equal(typeof u.createdAt, "string");
 
-    const byEmail = await h.store.findUserByEmail("pguser-lifecycle@velora.test");
+    const byEmail = await h.store.findUserByEmail("pguser-lifecycle@tiralta.test");
     assert.notEqual(byEmail, null);
     assert.equal(byEmail!.id, u.id);
 
@@ -62,7 +62,7 @@ test("PG: user lifecycle — create, find by email/id, password update, verify, 
     assert.equal(byId!.emailVerifiedAt, T1.toISOString()); // timestamptz → exact ISO (S4)
     assert.equal(byId!.id, u.id); // BIGINT stable as string (S3)
 
-    assert.equal(await h.store.findUserByEmail("absent@velora.test"), null);
+    assert.equal(await h.store.findUserByEmail("absent@tiralta.test"), null);
     assert.equal(await h.store.findUserById("999999999"), null);
   } finally {
     await h.close();
@@ -73,12 +73,12 @@ test("PG: duplicate email maps SQLSTATE 23505 → UserEmailExistsError", { skip:
   const h = await harness();
   try {
     await h.store.createUser({
-      email: "pguser-dup@velora.test", passwordHash: "h", fullName: "First",
+      email: "pguser-dup@tiralta.test", passwordHash: "h", fullName: "First",
       timezone: "UTC", locale: "en", now: T0,
     });
     await assert.rejects(
       h.store.createUser({
-        email: "pguser-dup@velora.test", passwordHash: "h", fullName: "Second",
+        email: "pguser-dup@tiralta.test", passwordHash: "h", fullName: "Second",
         timezone: "UTC", locale: "en", now: T1,
       }),
       (e: unknown) => e instanceof UserEmailExistsError,
@@ -92,7 +92,7 @@ test("PG: duplicate email maps SQLSTATE 23505 → UserEmailExistsError", { skip:
 test("PG: CONCURRENT duplicate create — exactly one row, losers get UserEmailExistsError", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    const email = "pguser-race@velora.test";
+    const email = "pguser-race@tiralta.test";
     const results = await Promise.allSettled(
       Array.from({ length: 6 }, (_, i) =>
         h.store.createUser({
@@ -119,7 +119,7 @@ test("PG: sessions — create, find by refresh hash, rotate, revoke, revoke-all"
   const h = await harness();
   try {
     const u = await h.store.createUser({
-      email: "pguser-sessions@velora.test", passwordHash: "h", fullName: "S",
+      email: "pguser-sessions@tiralta.test", passwordHash: "h", fullName: "S",
       timezone: "UTC", locale: "en", now: T0,
     });
     const s1 = await h.store.createSession({
@@ -179,7 +179,7 @@ test("PG: verifications — create, count-since, latest, consume, delete-all", {
   const h = await harness();
   try {
     const u = await h.store.createUser({
-      email: "pguser-verify@velora.test", passwordHash: "h", fullName: "V",
+      email: "pguser-verify@tiralta.test", passwordHash: "h", fullName: "V",
       timezone: "UTC", locale: "en", now: T0,
     });
     const v1 = await h.store.createVerification({ userId: u.id, tokenHash: "th-1", expiresAt: T2, createdAt: T0 });
@@ -210,7 +210,7 @@ test("PG: preferences — locale patch, aiConsentAt set/null-clear, email prefs 
   const h = await harness();
   try {
     const u = await h.store.createUser({
-      email: "pguser-prefs@velora.test", passwordHash: "h", fullName: "P",
+      email: "pguser-prefs@tiralta.test", passwordHash: "h", fullName: "P",
       timezone: "UTC", locale: "fa", now: T0,
     });
     // absent locale keeps current value; aiConsentAt set

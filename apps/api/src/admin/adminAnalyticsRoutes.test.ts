@@ -52,7 +52,7 @@ async function withServer(
     ? { users, console: new AdminConsoleService({ store: opts.console ?? new MemoryAdminConsoleStore(), users }) }
     : undefined;
   const app = createApp({
-    allowedOrigins: ["https://app.velora.example"],
+    allowedOrigins: ["https://app.tiralta.example"],
     checks: { database: async () => "ok" as const },
     auth,
     adminUsers: users,
@@ -90,9 +90,9 @@ async function withServer(
     return ((await res.json()) as Envelope<{ tokens: { accessToken: string } }>).data.tokens.accessToken;
   }
   try {
-    const user = await login("ana-user@velora.example", "user");
-    const admin = await login("ana-admin@velora.example", "admin");
-    const superAdmin = await login("ana-super@velora.example", "super_admin");
+    const user = await login("ana-user@tiralta.example", "user");
+    const admin = await login("ana-admin@tiralta.example", "admin");
+    const superAdmin = await login("ana-super@tiralta.example", "super_admin");
     await fn(base, { user, admin, superAdmin });
   } finally {
     await closeServer();

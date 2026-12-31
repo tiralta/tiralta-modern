@@ -35,15 +35,15 @@ async function harness(): Promise<{
   const pool = new Pool({ connectionString: PG_URL });
   await pool.query(
     "INSERT INTO users (email, password_hash) VALUES ($1,$2), ($3,$4) ON CONFLICT (email) DO NOTHING",
-    ["pgacct-owner@velora.test", "x", "pgacct-other@velora.test", "y"],
+    ["pgacct-owner@tiralta.test", "x", "pgacct-other@tiralta.test", "y"],
   );
   const ids = await pool.query(
     "SELECT id, email FROM users WHERE email IN ($1, $2)",
-    ["pgacct-owner@velora.test", "pgacct-other@velora.test"],
+    ["pgacct-owner@tiralta.test", "pgacct-other@tiralta.test"],
   );
   const byEmail = new Map<string, string>(ids.rows.map((r: { id: string; email: string }) => [r.email, String(r.id)]));
-  const owner = byEmail.get("pgacct-owner@velora.test")!;
-  const other = byEmail.get("pgacct-other@velora.test")!;
+  const owner = byEmail.get("pgacct-owner@tiralta.test")!;
+  const other = byEmail.get("pgacct-other@tiralta.test")!;
   return { pool, store: new PgAccountStore(pool), owner, other, close: () => pool.end() };
 }
 

@@ -52,7 +52,7 @@ const trade = (over: Record<string, string | null> = {}) => {
   return { columns: Object.keys(merged), rows: [merged] };
 };
 
-const users = csv("id,email,locale,plan,legacy_flag", "1,fixture.one@velora.test,fa,pro,x");
+const users = csv("id,email,locale,plan,legacy_flag", "1,fixture.one@tiralta.test,fa,pro,x");
 const accounts = csv("id,user_id,leverage", "1,1,1:100");
 const exits = csv("id,trade_id,exit_price,volume", "1,1,1.10300000,0.5");
 

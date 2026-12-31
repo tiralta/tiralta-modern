@@ -71,7 +71,7 @@ const CLEAN = `DELETE FROM rate_limits; DELETE FROM telegram_journal_drafts; DEL
 await seed.unsafe(CLEAN);
 const [user] = await seed.unsafe(
   `INSERT INTO users (email,password_hash,role,locale,status,plan,timezone,created_at,updated_at)
-     VALUES ('lp@velora.test',$1,'user','fa','active','free','Asia/Tehran',now(),now()) RETURNING id`,
+     VALUES ('lp@tiralta.test',$1,'user','fa','active','free','Asia/Tehran',now(),now()) RETURNING id`,
   ["x".repeat(60)],
 );
 await seed.unsafe(
@@ -93,7 +93,7 @@ const env = {
   TELEGRAM_BOT_TOKEN: "123456:AA_fake_fake_fake_fake_fake_fake_fake1",
   TELEGRAM_WEBHOOK_SECRET: SECRET,
   TELEGRAM_UPDATE_MODE: "webhook",
-  VELORA_APP_URL: "https://app.velora.test",
+  VELORA_APP_URL: "https://app.tiralta.test",
   APP_ENV: "development",
   TELEGRAM_API_BASE: `http://127.0.0.1:${STUB_PORT}`,
   TELEGRAM_TEST_USER_ID: TG_USER,

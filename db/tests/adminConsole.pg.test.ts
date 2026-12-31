@@ -60,9 +60,9 @@ async function seed(
     );
     return String(r.rows[0]!.id);
   };
-  const userA = await mk(`console-a-${tag}@velora.test`);
-  const userB = await mk(`console-b-${tag}@velora.test`);
-  const admin = await mk(`console-admin-${tag}@velora.test`, "admin");
+  const userA = await mk(`console-a-${tag}@tiralta.test`);
+  const userB = await mk(`console-b-${tag}@tiralta.test`);
+  const admin = await mk(`console-admin-${tag}@tiralta.test`, "admin");
   const mkAccount = async (userId: string, label: string, balance: string, equity: string): Promise<string> => {
     const r = await pool.query(
       `INSERT INTO trading_accounts (user_id, label, provider, platform, currency, sync_status, status, balance, equity)

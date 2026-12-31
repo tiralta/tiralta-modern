@@ -209,7 +209,7 @@ const SECURITY_ROW = {
   id: "1",
   occurredAt: "2026-10-04T11:00:00.000Z",
   userId: "7",
-  email: "person@velora.example",
+  email: "person@tiralta.example",
   eventType: "login" as const,
   result: "success",
   reason: null,
@@ -224,7 +224,7 @@ test("SENSITIVE: an admin receives no ip/user-agent KEYS at all (not nulls)", as
   assert.equal("ipAddress" in page.items[0]!, false);
   assert.equal("userAgent" in page.items[0]!, false);
   // The rest of the row is intact: redaction must not degrade the feed itself.
-  assert.equal(page.items[0]!.email, "person@velora.example");
+  assert.equal(page.items[0]!.email, "person@tiralta.example");
   assert.equal(page.items[0]!.result, "success");
 });
 

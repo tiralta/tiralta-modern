@@ -44,7 +44,7 @@ const envFor = (): Env => {
     TELEGRAM_BOT_TOKEN: "123456:AA_fake_fake_fake_fake_fake_fake_fake1",
     TELEGRAM_WEBHOOK_SECRET: "deferredregressiontestdeferredregressiont",
     TELEGRAM_UPDATE_MODE: "webhook",
-    VELORA_APP_URL: "https://app.velora.test",
+    VELORA_APP_URL: "https://app.tiralta.test",
     APP_ENV: "development",
   } as Env;
 };
@@ -189,7 +189,7 @@ test("the refusal paths still carry a usable handle", async () => {
     TELEGRAM_BOT_TOKEN: "123456:AA_fake_fake_fake_fake_fake_fake_fake1",
     TELEGRAM_WEBHOOK_SECRET: "deferredregressiontestdeferredregressiont",
     TELEGRAM_UPDATE_MODE: "webhook",
-    VELORA_APP_URL: "https://app.velora.test",
+    VELORA_APP_URL: "https://app.tiralta.test",
     APP_ENV: "development",
   } as Env, mkCtx());
   try {

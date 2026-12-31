@@ -56,11 +56,11 @@ test("B-3 real PostgreSQL: credential lifecycle audit is transactional", { skip:
   await (await prepareDatabase(URL as string)).close();
   await resetSchema(pool);
   const owner = await users.createUser({
-    email: "b3-owner@velora.ir", passwordHash: "x", fullName: "Owner",
+    email: "b3-owner@tiralta.ir", passwordHash: "x", fullName: "Owner",
     locale: "en", timezone: "UTC", now: NOW,
   });
   const other = await users.createUser({
-    email: "b3-other@velora.ir", passwordHash: "x", fullName: "Other",
+    email: "b3-other@tiralta.ir", passwordHash: "x", fullName: "Other",
     locale: "en", timezone: "UTC", now: NOW,
   });
 

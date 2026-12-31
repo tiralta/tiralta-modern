@@ -88,7 +88,7 @@ test("PG: auth_events stores an unknown-account attempt with user_id NULL", { sk
 test("PG: a success can never carry a failure reason (CHECK), and a failure keeps its code", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    const user = await mkUser(h.users, "pg-auth-events-1@velora.test");
+    const user = await mkUser(h.users, "pg-auth-events-1@tiralta.test");
     // The adapter normalises a success's reason away BEFORE the database sees it…
     await h.events.record({
       userId: user.id,
@@ -122,8 +122,8 @@ test("PG: a success can never carry a failure reason (CHECK), and a failure keep
 test("PG: history is newest-first, filtered, paginated, and scoped to one user", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    const a = await mkUser(h.users, "pg-auth-events-a@velora.test");
-    const b = await mkUser(h.users, "pg-auth-events-b@velora.test");
+    const a = await mkUser(h.users, "pg-auth-events-a@tiralta.test");
+    const b = await mkUser(h.users, "pg-auth-events-b@tiralta.test");
 
     await h.events.record({ userId: a.id, eventType: "signup", result: "success", occurredAt: T0 });
     await h.events.record({ userId: a.id, eventType: "login", result: "failure", reason: "INVALID_CREDENTIALS", occurredAt: T1 });
@@ -186,7 +186,7 @@ test("PG: the history is append-only at the privilege layer, and a real login wr
       now: () => T1,
     });
     const user = await h.users.createUser({
-      email: "pg-auth-events-login@velora.test",
+      email: "pg-auth-events-login@tiralta.test",
       passwordHash: "pg$correct-horse-battery",
       fullName: "Real Login",
       timezone: "UTC",
@@ -196,14 +196,14 @@ test("PG: the history is append-only at the privilege layer, and a real login wr
     await h.users.markEmailVerified(user.id, T0);
 
     const wrong = await auth
-      .login({ email: "pg-auth-events-login@velora.test", password: "nope", ipAddress: "198.51.100.4", userAgent: "pg-battery" })
+      .login({ email: "pg-auth-events-login@tiralta.test", password: "nope", ipAddress: "198.51.100.4", userAgent: "pg-battery" })
       .catch((e) => e as { code: string });
     assert.equal(wrong.code, "INVALID_CREDENTIALS");
     const unknown = await auth
-      .login({ email: "pg-nobody@velora.test", password: "nope", ipAddress: "198.51.100.5", userAgent: "pg-battery" })
+      .login({ email: "pg-nobody@tiralta.test", password: "nope", ipAddress: "198.51.100.5", userAgent: "pg-battery" })
       .catch((e) => e as { code: string });
     assert.equal(unknown.code, "INVALID_CREDENTIALS");
-    await auth.login({ email: "pg-auth-events-login@velora.test", password: "correct-horse-battery", ipAddress: "198.51.100.6" });
+    await auth.login({ email: "pg-auth-events-login@tiralta.test", password: "correct-horse-battery", ipAddress: "198.51.100.6" });
 
     const rows = await h.pool.query(
       "SELECT user_id, result, reason, ip_address FROM auth_events ORDER BY occurred_at, id",

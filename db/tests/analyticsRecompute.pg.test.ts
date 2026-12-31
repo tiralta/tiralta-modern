@@ -54,12 +54,12 @@ async function harness(): Promise<Fixture> {
 
   const users = await pool.query(
     `INSERT INTO users (email, password_hash) VALUES ($1,$2), ($3,$4) RETURNING id::text AS id, email`,
-    ["analytics-owner@velora.test", "x", "analytics-other@velora.test", "y"],
+    ["analytics-owner@tiralta.test", "x", "analytics-other@tiralta.test", "y"],
   );
   const idOf = (email: string): string =>
     String((users.rows as { id: string; email: string }[]).find((r) => r.email === email)?.id);
-  const user = idOf("analytics-owner@velora.test");
-  const other = idOf("analytics-other@velora.test");
+  const user = idOf("analytics-owner@tiralta.test");
+  const other = idOf("analytics-other@tiralta.test");
 
   const accounts = await pool.query(
     `INSERT INTO trading_accounts

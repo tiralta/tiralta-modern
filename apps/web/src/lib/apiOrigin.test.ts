@@ -38,8 +38,8 @@ test("unset origin in development keeps the documented loopback default", () => 
 test("an explicitly set origin wins in every environment", () => {
   for (const nodeEnv of ["development", "production", undefined]) {
     assert.equal(
-      resolveApiOrigin({ NODE_ENV: nodeEnv, VELORA_API_ORIGIN: "https://api.velora.example" }),
-      "https://api.velora.example",
+      resolveApiOrigin({ NODE_ENV: nodeEnv, VELORA_API_ORIGIN: "https://api.tiralta.example" }),
+      "https://api.tiralta.example",
     );
   }
 });

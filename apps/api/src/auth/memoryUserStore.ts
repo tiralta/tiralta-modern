@@ -85,7 +85,7 @@ export class MemoryUserStore implements UserStore {
     const now = iso(input.now ?? new Date());
     const user: UserRecord = {
       id: input.id,
-      email: input.email ?? `user-${input.id}@velora.test`,
+      email: input.email ?? `user-${input.id}@tiralta.test`,
       passwordHash: "",
       fullName: `User ${input.id}`,
       timezone: "UTC",

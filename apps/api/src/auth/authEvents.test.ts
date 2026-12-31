@@ -63,11 +63,11 @@ test("SEC-03: a successful login and a signup are recorded once each", async () 
   const events = new MemoryAuthEventStore();
   const { store, auth } = makeService(events);
 
-  await auth.register({ email: "fresh@velora.test", password: "a-strong-password-1" });
-  await seedVerifiedUser(store, "known@velora.test", "a-strong-password-2");
+  await auth.register({ email: "fresh@tiralta.test", password: "a-strong-password-1" });
+  await seedVerifiedUser(store, "known@tiralta.test", "a-strong-password-2");
 
   const page = await events.listForUser(
-    (await store.findUserByEmail("fresh@velora.test"))!.id,
+    (await store.findUserByEmail("fresh@tiralta.test"))!.id,
   );
   assert.equal(page.total, 1);
   assert.equal(page.events[0]!.eventType, "signup");
@@ -75,8 +75,8 @@ test("SEC-03: a successful login and a signup are recorded once each", async () 
   assert.equal(page.events[0]!.reason, null, "a success carries no failure reason");
 
   // The signup of a SECOND account must not appear in the first account's history.
-  const other = await store.findUserByEmail("known@velora.test");
-  await auth.login({ email: "known@velora.test", password: "a-strong-password-2" });
+  const other = await store.findUserByEmail("known@tiralta.test");
+  await auth.login({ email: "known@tiralta.test", password: "a-strong-password-2" });
   const otherPage = await events.listForUser(other!.id);
   assert.equal(otherPage.total, 1);
   assert.equal(otherPage.events[0]!.eventType, "login");
@@ -88,9 +88,9 @@ test("SEC-03: every refusal is recorded with the SAME code the caller received",
   const { store, auth } = makeService(events);
 
   // 1. wrong password
-  const wrongPw = await seedVerifiedUser(store, "wrongpw@velora.test", "a-strong-password-3");
+  const wrongPw = await seedVerifiedUser(store, "wrongpw@tiralta.test", "a-strong-password-3");
   const e1 = (await auth
-    .login({ email: "wrongpw@velora.test", password: "not-the-password" })
+    .login({ email: "wrongpw@tiralta.test", password: "not-the-password" })
     .then(() => null, (e: unknown) => e as { code: string }))!;
   const h1 = await events.listForUser(wrongPw.id);
   assert.equal(e1.code, "INVALID_CREDENTIALS");
@@ -98,10 +98,10 @@ test("SEC-03: every refusal is recorded with the SAME code the caller received",
   assert.equal(h1.events[0]!.reason, e1.code, "the recorded reason must be the code the caller got");
 
   // 2. inactive account
-  const inactive = await seedVerifiedUser(store, "inactive@velora.test", "a-strong-password-4");
+  const inactive = await seedVerifiedUser(store, "inactive@tiralta.test", "a-strong-password-4");
   await store.updateUserStatus(inactive.id, "suspended", new Date("2026-10-02T00:00:00.000Z"));
   const e2 = (await auth
-    .login({ email: "inactive@velora.test", password: "a-strong-password-4" })
+    .login({ email: "inactive@tiralta.test", password: "a-strong-password-4" })
     .then(() => null, (e: unknown) => e as { code: string }))!;
   assert.equal(e2.code, "ACCOUNT_INACTIVE");
   const h2 = await events.listForUser(inactive.id);
@@ -109,7 +109,7 @@ test("SEC-03: every refusal is recorded with the SAME code the caller received",
 
   // 3. unverified e-mail
   const unverified = await store.createUser({
-    email: "unverified@velora.test",
+    email: "unverified@tiralta.test",
     passwordHash: "fake$a-strong-password-5",
     fullName: "U",
     timezone: "UTC",
@@ -117,7 +117,7 @@ test("SEC-03: every refusal is recorded with the SAME code the caller received",
     now: new Date("2026-10-01T00:00:00.000Z"),
   });
   const e3 = (await auth
-    .login({ email: "unverified@velora.test", password: "a-strong-password-5" })
+    .login({ email: "unverified@tiralta.test", password: "a-strong-password-5" })
     .then(() => null, (e: unknown) => e as { code: string }))!;
   assert.equal(e3.code, "EMAIL_NOT_VERIFIED");
   const h3 = await events.listForUser(unverified.id);
@@ -129,7 +129,7 @@ test("SEC-03: an unknown address records user_id NULL and never the address itse
   const { auth } = makeService(events);
 
   await auth
-    .login({ email: "nobody-here@velora.test", password: "whatever-1-2-3-4" })
+    .login({ email: "nobody-here@tiralta.test", password: "whatever-1-2-3-4" })
     .catch(() => undefined);
 
   // Nothing is filed under any user…
@@ -142,17 +142,17 @@ test("SEC-03: an unknown address records user_id NULL and never the address itse
   assert.equal(probe.total, 0);
   // The attempted address must not be present anywhere in the stored rows.
   const dumped = JSON.stringify((events as unknown as { records: unknown[] }).records ?? []);
-  assert.equal(dumped.includes("nobody-here@velora.test"), false, "the attempted address must never be stored");
+  assert.equal(dumped.includes("nobody-here@tiralta.test"), false, "the attempted address must never be stored");
 });
 
 test("SEC-03: a broken history store cannot break authentication (fail open)", async () => {
   const events = new MemoryAuthEventStore();
   const { store, auth } = makeService(events);
-  await seedVerifiedUser(store, "resilient@velora.test", "a-strong-password-6");
+  await seedVerifiedUser(store, "resilient@tiralta.test", "a-strong-password-6");
 
   // 1. the adapter swallows its own failure…
   events.failWrites();
-  const pair = await auth.login({ email: "resilient@velora.test", password: "a-strong-password-6" });
+  const pair = await auth.login({ email: "resilient@tiralta.test", password: "a-strong-password-6" });
   assert.ok(pair.accessToken.length > 0, "the login must still succeed");
   assert.ok(events.lastWriteError() instanceof Error, "the failure is still observable");
 
@@ -164,12 +164,12 @@ test("SEC-03: a broken history store cannot break authentication (fail open)", a
     listForUser: async () => ({ events: [], total: 0, page: 1, perPage: 25 }),
   };
   const { store: store2, auth: auth2 } = makeService(throwing);
-  await seedVerifiedUser(store2, "resilient2@velora.test", "a-strong-password-7");
-  const pair2 = await auth2.login({ email: "resilient2@velora.test", password: "a-strong-password-7" });
+  await seedVerifiedUser(store2, "resilient2@tiralta.test", "a-strong-password-7");
+  const pair2 = await auth2.login({ email: "resilient2@tiralta.test", password: "a-strong-password-7" });
   assert.ok(pair2.accessToken.length > 0, "a throwing recorder must not surface to the caller");
   // And a FAILED login still reports the real reason rather than the store error.
   const err = (await auth2
-    .login({ email: "resilient2@velora.test", password: "wrong" })
+    .login({ email: "resilient2@tiralta.test", password: "wrong" })
     .then(() => null, (e: unknown) => e as { code: string }))!;
   assert.equal(err.code, "INVALID_CREDENTIALS");
 });

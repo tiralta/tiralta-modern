@@ -25,17 +25,17 @@ test("canonical email: write-time canonicalization + plain UNIQUE (ADR-003/D-02)
   try {
     await migrate(engine, MIGRATIONS);
     await engine.query(
-      "INSERT INTO users(email, password_hash) VALUES ($1,$2)", ["owner@velora.ir", "x"]);
+      "INSERT INTO users(email, password_hash) VALUES ($1,$2)", ["owner@tiralta.ir", "x"]);
     // exact duplicates are rejected by the DB constraint…
     await assert.rejects(
-      engine.query("INSERT INTO users(email, password_hash) VALUES ($1,$2)", ["owner@velora.ir", "y"]),
+      engine.query("INSERT INTO users(email, password_hash) VALUES ($1,$2)", ["owner@tiralta.ir", "y"]),
       /duplicate key|unique/i,
     );
     // …mixed-case input converges to the canonical form BEFORE the write,
     // so it must also collide (application-layer canonicalization is the gate).
     const { canonicalEmail } = await import("@tiralta/contracts");
-    const canonical = canonicalEmail("  Owner@Velora.IR ");
-    assert.equal(canonical, "owner@velora.ir");
+    const canonical = canonicalEmail("  Owner@Tiralta.IR ");
+    assert.equal(canonical, "owner@tiralta.ir");
     await assert.rejects(
       engine.query("INSERT INTO users(email, password_hash) VALUES ($1,$2)", [canonical, "y"]),
       /duplicate key|unique/i,
@@ -1185,7 +1185,7 @@ test("0042: one preferences row per user, with defaults by absence and a coheren
     await migrate(engine, MIGRATIONS);
     const userId = (await engine.query(
       "INSERT INTO users(email, password_hash) VALUES ($1,$2) RETURNING id",
-      ["prefs@velora.ir", "x"],
+      ["prefs@tiralta.ir", "x"],
     )).rows[0]?.id;
     assert.ok(userId !== undefined);
 
@@ -1266,7 +1266,7 @@ test("0042: a post-edit step carries a post id and never a template id", async (
     await migrate(engine, MIGRATIONS);
     const userId = (await engine.query(
       "INSERT INTO users(email, password_hash) VALUES ($1,$2) RETURNING id",
-      ["prefs2@velora.ir", "x"],
+      ["prefs2@tiralta.ir", "x"],
     )).rows[0]?.id;
     assert.ok(userId !== undefined);
     await engine.query("INSERT INTO telegram_post_preferences (user_id) VALUES ($1)", [userId]);
@@ -1335,7 +1335,7 @@ test("0044 invitations: USER_CREATED is writable and invitation_tokens enforces 
     await migrate(engine, MIGRATIONS);
     const u = await engine.query(
       "INSERT INTO users(email, password_hash) VALUES ($1,$2) RETURNING id",
-      ["inviter@velora.ir", "x"],
+      ["inviter@tiralta.ir", "x"],
     );
     const inviterId = String((u.rows as { id: string | number }[])[0]!.id);
 
@@ -1363,30 +1363,30 @@ test("0044 invitations: USER_CREATED is writable and invitation_tokens enforces 
     await engine.query(
       `INSERT INTO invitation_tokens(email, role, token_hash, expires_at, invited_by_user_id)
        VALUES ($1,'user','hash-abc', now() + interval '7 days', $2)`,
-      ["alice@velora.ir", inviterId],
+      ["alice@tiralta.ir", inviterId],
     );
     // A second pending invite for the same e-mail collides (partial unique index).
     await assert.rejects(
       engine.query(
         `INSERT INTO invitation_tokens(email, role, token_hash, expires_at, invited_by_user_id)
          VALUES ($1,'admin','hash-def', now() + interval '7 days', $2)`,
-        ["alice@velora.ir", inviterId],
+        ["alice@tiralta.ir", inviterId],
       ),
       /duplicate key|unique/i,
       "one pending invitation per e-mail",
     );
     // Consuming the first frees the e-mail for a new pending invite.
     await engine.query("UPDATE invitation_tokens SET used_at = now() WHERE email = $1", [
-      "alice@velora.ir",
+      "alice@tiralta.ir",
     ]);
     await engine.query(
       `INSERT INTO invitation_tokens(email, role, token_hash, expires_at, invited_by_user_id)
        VALUES ($1,'admin','hash-def', now() + interval '7 days', $2)`,
-      ["alice@velora.ir", inviterId],
+      ["alice@tiralta.ir", inviterId],
     );
     const rows = await engine.query(
       "SELECT count(*)::int AS n FROM invitation_tokens WHERE email = $1",
-      ["alice@velora.ir"],
+      ["alice@tiralta.ir"],
     );
     assert.equal((rows.rows as { n: number }[])[0]!.n, 2, "a consumed invite frees the e-mail");
   } finally {

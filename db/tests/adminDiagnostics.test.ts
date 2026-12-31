@@ -32,7 +32,7 @@ test("PGlite: adminDiagnostics (effectiveConfig + diagnostics + refresh + activi
     assert.equal(meta.latencyMs, 42);
 
     const rows = await q("INSERT INTO users (email, password_hash) VALUES ($1,'hash') RETURNING id", [
-      `pglite-activity-${Date.now()}@velora.test`,
+      `pglite-activity-${Date.now()}@tiralta.test`,
     ]);
     const uid = String(rows[0]!.id);
     await q("INSERT INTO user_sessions (user_id, refresh_token_hash, ip_address, user_agent, expires_at) VALUES ($1,'h1','1.1.1.1','UA/1', now() + interval '1 day')", [uid]);

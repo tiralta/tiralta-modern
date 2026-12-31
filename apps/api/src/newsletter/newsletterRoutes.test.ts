@@ -29,7 +29,7 @@ class MemoryNewsletterStore implements NewsletterStore {
 async function withStore(fn: (base: string) => Promise<void>): Promise<void> {
   const store = new MemoryNewsletterStore();
   const app = createApp({
-    allowedOrigins: ["https://app.velora.example"],
+    allowedOrigins: ["https://app.tiralta.example"],
     checks: { database: async () => "ok" as const },
     newsletter: store,
   });
@@ -119,7 +119,7 @@ test("GET on the subscribe path is 404", async () => {
 
 test("newsletter absent from config answers 503 SERVICE_UNAVAILABLE", async () => {
   const app = createApp({
-    allowedOrigins: ["https://app.velora.example"],
+    allowedOrigins: ["https://app.tiralta.example"],
     checks: { database: async () => "ok" as const },
   });
   try {

@@ -118,7 +118,7 @@ async function race<T>(callers: readonly (() => Promise<T>)[]): Promise<T[]> {
 test("LINK RACE: two Telegram identities consume one token at the same instant — exactly one SUCCESS, one REJECTED", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    const userId = await makeUser(h, "link-race@velora.test");
+    const userId = await makeUser(h, "link-race@tiralta.test");
     const { token } = await h.linksA.startLinking(userId, null);
     const tokenHash = createHash("sha256").update(token).digest("hex");
 
@@ -169,7 +169,7 @@ test("LINK RACE: two Telegram identities consume one token at the same instant �
 test("LINK RACE (lock-forced): two spenders WAIT on the same row lock and still produce one link", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    const userId = await makeUser(h, "lock-forced@velora.test");
+    const userId = await makeUser(h, "lock-forced@tiralta.test");
     const { token } = await h.linksA.startLinking(userId, null);
     const tokenHash = createHash("sha256").update(token).digest("hex");
 
@@ -210,7 +210,7 @@ test("LINK RACE (lock-forced): two spenders WAIT on the same row lock and still 
 test("LINK RACE: the SAME Telegram identity sends the same token twice — one link, one audit row, no duplicate", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    const userId = await makeUser(h, "same-identity@velora.test");
+    const userId = await makeUser(h, "same-identity@tiralta.test");
     const { token } = await h.linksA.startLinking(userId, null);
 
     const [a, b] = await race([
@@ -235,7 +235,7 @@ test("LINK RACE: the SAME Telegram identity sends the same token twice — one l
 test("LINK RACE: an EXPIRED token loses to the clock even under concurrency (no last-moment spend)", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    const userId = await makeUser(h, "expiry@velora.test");
+    const userId = await makeUser(h, "expiry@tiralta.test");
     const { token } = await h.linksA.startLinking(userId, null);
     // The expiry predicate is part of the same guarded UPDATE, so it cannot be
     // satisfied by a caller that wins the row lock a moment later.
@@ -311,7 +311,7 @@ test("START RACE: two workers cannot begin side effects for one claimed update",
 test("DRAFT RACE: two confirmation presses on one draft — exactly one claim wins", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    const userId = await makeUser(h, "draft-race@velora.test");
+    const userId = await makeUser(h, "draft-race@tiralta.test");
     const created = await h.storeA.createDraft({
       userId,
       telegramUserId: "111111",
@@ -347,7 +347,7 @@ test("DRAFT RACE: two confirmation presses on one draft — exactly one claim wi
 test("CHANNEL RACE: one trade is enqueued to a channel once, even when two publishers try", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    const userId = await makeUser(h, "channel-race@velora.test");
+    const userId = await makeUser(h, "channel-race@tiralta.test");
     const channel = await h.storeA.upsertChannel({
       userId,
       chatId: "-100200300",
@@ -386,7 +386,7 @@ test("CHANNEL RACE: one trade is enqueued to a channel once, even when two publi
 test("AUDIT UNDER RACE: the trail has no gap and no duplicate when the same action is attempted twice", { skip: SKIP }, async () => {
   const h = await harness();
   try {
-    const userId = await makeUser(h, "audit-race@velora.test");
+    const userId = await makeUser(h, "audit-race@tiralta.test");
     const { token } = await h.linksA.startLinking(userId, null);
     await race([
       () => h.linksA.completeFromPayload({ payload: token, telegramUserId: "666666", username: "dave", requestId: "req-1" }),

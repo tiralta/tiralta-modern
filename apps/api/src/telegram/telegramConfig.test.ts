@@ -16,7 +16,7 @@ const base = {
   TELEGRAM_BOT_USERNAME: "velora_journal_bot",
   TELEGRAM_WEBHOOK_SECRET: SECRET,
   TELEGRAM_UPDATE_MODE: "webhook",
-  VELORA_APP_URL: "https://app.velora.example",
+  VELORA_APP_URL: "https://app.tiralta.example",
   APP_ENV: "development",
 } as const;
 
@@ -79,7 +79,7 @@ test("a missing bot username disables LINKING only, and a missing secret disable
 });
 
 test("a non-https application URL is refused, with loopback allowed for development", async () => {
-  const plain = resolveTelegramConfig({ ...base, VELORA_APP_URL: "http://app.velora.example" });
+  const plain = resolveTelegramConfig({ ...base, VELORA_APP_URL: "http://app.tiralta.example" });
   assert.equal(plain.appUrl, null);
   assert.ok(plain.findings.some((f) => f.code === "TG-005"));
 
@@ -88,8 +88,8 @@ test("a non-https application URL is refused, with loopback allowed for developm
   assert.equal(loopback.linkingConfigured, true);
 
   // APP_ORIGIN is the fallback (the same origin the platform already binds to).
-  const fallback = resolveTelegramConfig({ ...base, VELORA_APP_URL: "", APP_ORIGIN: "https://app.velora.example" });
-  assert.equal(fallback.appUrl, "https://app.velora.example");
+  const fallback = resolveTelegramConfig({ ...base, VELORA_APP_URL: "", APP_ORIGIN: "https://app.tiralta.example" });
+  assert.equal(fallback.appUrl, "https://app.tiralta.example");
 });
 
 test("the consumer is an explicit choice: no mode means no consumer, polling is refused in production", async () => {

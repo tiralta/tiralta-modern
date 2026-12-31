@@ -43,11 +43,11 @@ interface Seed {
 
 async function seedUsers(pool: { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }, opts: { admin?: boolean } = {}): Promise<Seed> {
   const user = await pool.query("INSERT INTO users (email, password_hash) VALUES ($1,'x') RETURNING id", [
-    `support-${process.pid}-${process.hrtime.bigint()}@velora.test`,
+    `support-${process.pid}-${process.hrtime.bigint()}@tiralta.test`,
   ]);
   const admin = await pool.query(
     `INSERT INTO users (email, password_hash, role) VALUES ($1,'x',$2) RETURNING id`,
-    [`support-admin-${process.pid}-${process.hrtime.bigint()}@velora.test`, opts.admin === false ? "user" : "admin"],
+    [`support-admin-${process.pid}-${process.hrtime.bigint()}@tiralta.test`, opts.admin === false ? "user" : "admin"],
   );
   return { userId: String(user.rows[0]!.id), adminId: String(admin.rows[0]!.id) };
 }

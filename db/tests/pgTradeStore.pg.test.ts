@@ -47,18 +47,18 @@ async function harness(): Promise<{
   const pool = new Pool({ connectionString: PG_URL });
   await pool.query(
     "INSERT INTO users (email, password_hash) VALUES ($1,$2), ($3,$4) ON CONFLICT (email) DO NOTHING",
-    ["pgtrade-owner@velora.test", "x", "pgtrade-other@velora.test", "y"],
+    ["pgtrade-owner@tiralta.test", "x", "pgtrade-other@tiralta.test", "y"],
   );
   const ids = await pool.query(
     "SELECT id, email FROM users WHERE email IN ($1, $2)",
-    ["pgtrade-owner@velora.test", "pgtrade-other@velora.test"],
+    ["pgtrade-owner@tiralta.test", "pgtrade-other@tiralta.test"],
   );
   const byEmail = new Map<string, string>(ids.rows.map((r: { id: string; email: string }) => [r.email, String(r.id)]));
   return {
     pool,
     store: new PgTradeStore(pool),
-    owner: byEmail.get("pgtrade-owner@velora.test")!,
-    other: byEmail.get("pgtrade-other@velora.test")!,
+    owner: byEmail.get("pgtrade-owner@tiralta.test")!,
+    other: byEmail.get("pgtrade-other@tiralta.test")!,
     close: () => pool.end(),
   };
 }
@@ -289,7 +289,7 @@ test("PG: searchTrades — filters, journal q, sort whitelist, pagination total"
     const u = await h.pool.query(
       "INSERT INTO users (email, password_hash) VALUES ($1, 'x') " +
         "ON CONFLICT (email) DO UPDATE SET email = EXCLUDED.email RETURNING id",
-      ["pgtrade-search@velora.test"],
+      ["pgtrade-search@tiralta.test"],
     );
     const searcher = String(u.rows[0].id);
     const mk = async (symbol: string, strategy: string, notes: string, open: string): Promise<TradeRecord> => {

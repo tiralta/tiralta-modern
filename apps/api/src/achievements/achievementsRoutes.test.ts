@@ -54,7 +54,7 @@ async function withServer(
     achievements,
   });
   const app = createApp({
-    allowedOrigins: ["https://app.velora.example"],
+    allowedOrigins: ["https://app.tiralta.example"],
     checks: { database: async () => "ok" as const },
     auth,
     ...(opts.withAchievements === false ? {} : { achievements }),
@@ -84,8 +84,8 @@ async function withServer(
   }
 
   try {
-    const alice = await login("ach-alice@velora.example");
-    const bob = await login("ach-bob@velora.example");
+    const alice = await login("ach-alice@tiralta.example");
+    const bob = await login("ach-bob@tiralta.example");
     await fn({ base, store, achievements, close: async () => undefined }, { alice, bob });
   } finally {
     await new Promise<void>((r) => app.close(() => r()));
@@ -127,8 +127,8 @@ test("ACHIEVEMENTS HTTP: empty list when no achievements yet", async () => {
 
 test("ACHIEVEMENTS HTTP: isolation — alice cannot see bob's achievements", async () => {
   await withServer(async ({ base, store, achievements }, { alice, bob }) => {
-    const aliceUser = await store.findUserByEmail("ach-alice@velora.example");
-    const bobUser = await store.findUserByEmail("ach-bob@velora.example");
+    const aliceUser = await store.findUserByEmail("ach-alice@tiralta.example");
+    const bobUser = await store.findUserByEmail("ach-bob@tiralta.example");
     assert.ok(aliceUser && bobUser);
     const now = new Date("2026-10-08T12:00:00.000Z");
     const meta = buildAchievementMetadata(ACHIEVEMENTS.FIRST_TRADE!, now);
@@ -153,7 +153,7 @@ test("ACHIEVEMENTS HTTP: isolation — alice cannot see bob's achievements", asy
 
 test("ACHIEVEMENTS HTTP: ordered DESC and shape includes i18n keys + timestamps", async () => {
   await withServer(async ({ base, store, achievements }, { alice }) => {
-    const aliceUser = await store.findUserByEmail("ach-alice@velora.example");
+    const aliceUser = await store.findUserByEmail("ach-alice@tiralta.example");
     assert.ok(aliceUser);
     const t1 = new Date("2026-10-08T10:00:00.000Z");
     const t2 = new Date("2026-10-08T12:00:00.000Z");

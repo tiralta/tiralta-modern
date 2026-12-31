@@ -77,8 +77,8 @@ function record(name, ok, detail) {
 
 async function main() {
   clearRateLimits();
-  const userEmail = `sup-qa-${stamp}@velora.test`;
-  const adminEmail = `sup-qa-admin-${stamp}@velora.test`;
+  const userEmail = `sup-qa-${stamp}@tiralta.test`;
+  const adminEmail = `sup-qa-admin-${stamp}@tiralta.test`;
 
   await registerAndVerify(userEmail, "پشتیبانی تست");
   await registerAndVerify(adminEmail, "مدیر تست");

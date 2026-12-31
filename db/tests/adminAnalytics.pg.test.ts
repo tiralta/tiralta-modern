@@ -27,7 +27,7 @@ const q = (pool: { query: (sql: string, params?: unknown[]) => Promise<{ rows: R
   (async (sql: string, params?: unknown[]) => (await pool.query(sql, params as unknown[] | undefined)).rows) as unknown as QueryFn;
 
 async function seedUser(pool: { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }): Promise<string> {
-  const r = await pool.query("INSERT INTO users (email, password_hash, role) VALUES ($1,'hash','user') RETURNING id", [`analytics-${process.pid}-${process.hrtime.bigint()}@velora.test`]);
+  const r = await pool.query("INSERT INTO users (email, password_hash, role) VALUES ($1,'hash','user') RETURNING id", [`analytics-${process.pid}-${process.hrtime.bigint()}@tiralta.test`]);
   return String(r.rows[0]!.id);
 }
 

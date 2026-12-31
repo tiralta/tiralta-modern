@@ -48,10 +48,10 @@ test("C-22 real PostgreSQL: encrypted credential storage", { skip: URL === undef
   // See db/tests/support/pgTestDb.ts.
   await resetSchema(pool);
   const a = await users.createUser({
-    email: "a@velora.ir", passwordHash: "x", fullName: "A", locale: "en", timezone: "UTC", now: NOW,
+    email: "a@tiralta.ir", passwordHash: "x", fullName: "A", locale: "en", timezone: "UTC", now: NOW,
   });
   const b = await users.createUser({
-    email: "b@velora.ir", passwordHash: "x", fullName: "B", locale: "en", timezone: "UTC", now: NOW,
+    email: "b@tiralta.ir", passwordHash: "x", fullName: "B", locale: "en", timezone: "UTC", now: NOW,
   });
 
   let credId = "";

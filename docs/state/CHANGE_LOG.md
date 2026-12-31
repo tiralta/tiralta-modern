@@ -2465,3 +2465,7 @@ remains the no-egress path.
 - `LOCALE_REGISTRY` (apps/web + legacy web/) now writes `tiralta.locale` (localStorage) and `tiralta_locale` (cookie); legacy names exposed as `legacyStorageKey`/`legacyCookieKey` and still READ (provider + pre-paint script) so saved language choices survive. Refresh marker is now `tiraltaHasRefresh`; `veloraHasRefresh` still honoured on read, both removed on clearAuth. No server code reads these (client-only).
 - Not changed: `velora_access_token` purge (intentional legacy cleanup). Removal of legacy reads: separate follow-up PR.
 - Migration impact: none. Evidence: typecheck; new `storageKeysRename.test.ts` (both marker paths, registry, no-writes guard); full `npm test`. Review: self-review (independent reviewer unavailable).
+
+## AC-92 — 2026-12-31 · rename: test-fixture domains `velora.test`/`velora.example`/`velora.ir` → `tiralta.*` (category 6a, fixtures only)
+- 75 code/test files (apps, db/tests, tools, worker scripts) now use `tiralta.test|example|ir` fixture domains, incl. uppercase variants. `docs/` and `db/data-step` fixtures untouched; `docs/audits/` untouched. `veloratrade.ir` real domains, DB roles, env names NOT changed (owner-decision categories).
+- Migration impact: none. Evidence: typecheck; migrations test; secret-scan 0; full `npm test`; new guard `noLegacyFixtureDomains.test.ts`. Review: self-review (independent reviewer unavailable).

@@ -313,7 +313,7 @@ async function freshHarness(): Promise<{
   const ran = await migrate(engine, MIGRATIONS);
   assert.ok(ran.includes("0005_trades_api_contract.sql"));
   await engine.query("INSERT INTO users (email, password_hash) VALUES ($1,$2), ($3,$4)",
-    ["owner@velora.example", "x", "other@velora.example", "y"]);
+    ["owner@tiralta.example", "x", "other@tiralta.example", "y"]);
   const store = new PgliteTradeStore(engine);
   let uid = 0;
   const svc = new TradeService({

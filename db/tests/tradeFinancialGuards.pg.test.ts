@@ -32,7 +32,7 @@ async function seedTrade(
   values: Record<string, unknown> = {},
 ): Promise<void> {
   const user = await pool.query("INSERT INTO users (email, password_hash) VALUES ($1,'x') ON CONFLICT (email) DO NOTHING RETURNING id", [
-    `guards-${process.pid}-${process.hrtime.bigint()}@velora.test`,
+    `guards-${process.pid}-${process.hrtime.bigint()}@tiralta.test`,
   ]);
   let userId: string;
   if (user.rows.length > 0) {
@@ -229,7 +229,7 @@ test("0025 — applied to a database holding a stale unresolved row the migratio
   const scratch = await createEngine(scratchUrl.toString());
   await migrate(scratch, dir);
   // …holding exactly the sort of row Legacy's guard refused to deploy with.
-  await scratch.query("INSERT INTO users (email, password_hash) VALUES ($1,'x')", ["stale@velora.test"]);
+  await scratch.query("INSERT INTO users (email, password_hash) VALUES ($1,'x')", ["stale@tiralta.test"]);
   await scratch.query(
     `INSERT INTO trades (user_id, symbol, direction, status, entry_price, exit_price, volume, occurred_at)
      VALUES ((SELECT id FROM users LIMIT 1), 'EURUSD', 'buy', 'CLOSED', '1.10000', '0', '1', now())`,

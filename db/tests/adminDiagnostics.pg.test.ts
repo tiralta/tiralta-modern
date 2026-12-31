@@ -74,7 +74,7 @@ test("PG: userActivity paginates revoked vs active correctly", { skip: SKIP as n
   try {
     const pool = db.pool;
     const userRes = await pool.query("INSERT INTO users (email, password_hash) VALUES ($1,'hash') RETURNING id", [
-      `activity-${process.pid}-${Date.now()}@velora.test`,
+      `activity-${process.pid}-${Date.now()}@tiralta.test`,
     ]);
     const uid = String(userRes.rows[0]!.id);
     // create 3 sessions: 2 active, 1 revoked

@@ -46,7 +46,7 @@ function makeService(start = new Date("2026-09-14T10:00:00Z")): Harness {
     jwt: JwtService.create(SECRET, { now: () => Math.floor(now().getTime() / 1000) }),
     now,
     mail,
-    appOrigin: "https://app.velora.example",
+    appOrigin: "https://app.tiralta.example",
     generateVerificationToken: () => {
       const t = `deterministic-reset-token-${++counter}-0123456789abcdef`;
       tokens.push(t);
@@ -57,7 +57,7 @@ function makeService(start = new Date("2026-09-14T10:00:00Z")): Harness {
   return { store, service, mail, tokens, setNow: (d) => { current = d; } };
 }
 
-async function verifiedUser(h: Harness, email = "user@velora.example"): Promise<void> {
+async function verifiedUser(h: Harness, email = "user@tiralta.example"): Promise<void> {
   await h.service.register({ email, password: PASSWORD });
   const token = h.tokens.shift();
   assert.ok(token !== undefined);
@@ -71,7 +71,7 @@ test("FORGOT: known address → uniform success and an email is dispatched", asy
   const h = makeService();
   await verifiedUser(h);
 
-  const res = await h.service.forgotPassword({ email: "user@velora.example" });
+  const res = await h.service.forgotPassword({ email: "user@tiralta.example" });
 
   assert.deepEqual(res, {
     requested: true,
@@ -79,16 +79,16 @@ test("FORGOT: known address → uniform success and an email is dispatched", asy
     params: {},
   });
   assert.equal(h.mail.outbox.length, 1);
-  assert.ok(h.mail.lastTo("user@velora.example")!.text.includes("/reset-password#token="));
+  assert.ok(h.mail.lastTo("user@tiralta.example")!.text.includes("/reset-password#token="));
 });
 
 test("FORGOT: UNKNOWN address → byte-identical response, NO email (no enumeration)", async () => {
   const h = makeService();
   await verifiedUser(h);
-  const known = await h.service.forgotPassword({ email: "user@velora.example" });
+  const known = await h.service.forgotPassword({ email: "user@tiralta.example" });
   h.mail.clear();
 
-  const unknown = await h.service.forgotPassword({ email: "nobody@velora.example" });
+  const unknown = await h.service.forgotPassword({ email: "nobody@tiralta.example" });
 
   assert.deepEqual(unknown, known); // responses must be indistinguishable
   assert.equal(h.mail.outbox.length, 0);
@@ -109,10 +109,10 @@ test("FORGOT: mail transport failure is NOT observable (would leak existence)", 
     hasher: new TiraltaHasher(),
     jwt: JwtService.create(SECRET),
     mail: throwing,
-    appOrigin: "https://app.velora.example",
+    appOrigin: "https://app.tiralta.example",
   });
 
-  const res = await svc.forgotPassword({ email: "user@velora.example" });
+  const res = await svc.forgotPassword({ email: "user@tiralta.example" });
   assert.equal(res.requested, true);
 });
 
@@ -120,7 +120,7 @@ test("FORGOT: email is case-insensitive and the raw token is never stored", asyn
   const h = makeService();
   await verifiedUser(h);
 
-  await h.service.forgotPassword({ email: "  USER@VELORA.EXAMPLE  " });
+  await h.service.forgotPassword({ email: "  USER@TIRALTA.EXAMPLE  " });
   const raw = h.tokens.at(-1)!;
 
   // Only the sha256 hash may be persisted.
@@ -134,9 +134,9 @@ test("FORGOT: a second request supersedes the first token", async () => {
   const h = makeService();
   await verifiedUser(h);
 
-  await h.service.forgotPassword({ email: "user@velora.example" });
+  await h.service.forgotPassword({ email: "user@tiralta.example" });
   const first = h.tokens.at(-1)!;
-  await h.service.forgotPassword({ email: "user@velora.example" });
+  await h.service.forgotPassword({ email: "user@tiralta.example" });
   const second = h.tokens.at(-1)!;
 
   await assert.rejects(
@@ -151,23 +151,23 @@ test("FORGOT: a second request supersedes the first token", async () => {
 test("RESET: valid token → password changed, new password works, old fails", async () => {
   const h = makeService();
   await verifiedUser(h);
-  await h.service.forgotPassword({ email: "user@velora.example" });
+  await h.service.forgotPassword({ email: "user@tiralta.example" });
   const token = h.tokens.at(-1)!;
 
   const res = await h.service.resetPassword({ token, newPassword: NEW_PASSWORD });
   assert.deepEqual(res, { reset: true, messageKey: "auth.passwordReset", params: {} });
 
-  const okLogin = await h.service.login({ email: "user@velora.example", password: NEW_PASSWORD });
+  const okLogin = await h.service.login({ email: "user@tiralta.example", password: NEW_PASSWORD });
   assert.ok(okLogin.accessToken.length > 0);
   await assert.rejects(() =>
-    h.service.login({ email: "user@velora.example", password: PASSWORD }),
+    h.service.login({ email: "user@tiralta.example", password: PASSWORD }),
   );
 });
 
 test("RESET: token is SINGLE-USE → replay is 409 TOKEN_ALREADY_USED", async () => {
   const h = makeService();
   await verifiedUser(h);
-  await h.service.forgotPassword({ email: "user@velora.example" });
+  await h.service.forgotPassword({ email: "user@tiralta.example" });
   const token = h.tokens.at(-1)!;
 
   await h.service.resetPassword({ token, newPassword: NEW_PASSWORD });
@@ -182,7 +182,7 @@ test("RESET: expired token → 410 TOKEN_EXPIRED", async () => {
   const start = new Date("2026-09-14T10:00:00Z");
   const h = makeService(start);
   await verifiedUser(h);
-  await h.service.forgotPassword({ email: "user@velora.example" });
+  await h.service.forgotPassword({ email: "user@tiralta.example" });
   const token = h.tokens.at(-1)!;
 
   h.setNow(new Date(start.getTime() + PASSWORD_RESET_TOKEN_TTL_MS + 1000));
@@ -197,7 +197,7 @@ test("RESET: token valid right up to the TTL boundary", async () => {
   const start = new Date("2026-09-14T10:00:00Z");
   const h = makeService(start);
   await verifiedUser(h);
-  await h.service.forgotPassword({ email: "user@velora.example" });
+  await h.service.forgotPassword({ email: "user@tiralta.example" });
   const token = h.tokens.at(-1)!;
 
   h.setNow(new Date(start.getTime() + PASSWORD_RESET_TOKEN_TTL_MS - 1000));
@@ -216,7 +216,7 @@ test("RESET: unknown/garbage token → 400 INVALID_TOKEN", async () => {
 test("RESET: weak password rejected and the token stays UNCONSUMED", async () => {
   const h = makeService();
   await verifiedUser(h);
-  await h.service.forgotPassword({ email: "user@velora.example" });
+  await h.service.forgotPassword({ email: "user@tiralta.example" });
   const token = h.tokens.at(-1)!;
 
   await assert.rejects(
@@ -230,10 +230,10 @@ test("RESET: weak password rejected and the token stays UNCONSUMED", async () =>
 test("RESET: SUCCESS revokes every active session", async () => {
   const h = makeService();
   await verifiedUser(h);
-  const s1 = await h.service.login({ email: "user@velora.example", password: PASSWORD });
-  const s2 = await h.service.login({ email: "user@velora.example", password: PASSWORD });
+  const s1 = await h.service.login({ email: "user@tiralta.example", password: PASSWORD });
+  const s2 = await h.service.login({ email: "user@tiralta.example", password: PASSWORD });
 
-  await h.service.forgotPassword({ email: "user@velora.example" });
+  await h.service.forgotPassword({ email: "user@tiralta.example" });
   await h.service.resetPassword({ token: h.tokens.at(-1)!, newPassword: NEW_PASSWORD });
 
   for (const s of [s1, s2]) {
@@ -248,29 +248,29 @@ test("RESET: SUCCESS revokes every active session", async () => {
 
 test("RESEND: unverified user → email dispatched, uniform response", async () => {
   const h = makeService();
-  await h.service.register({ email: "pending@velora.example", password: PASSWORD });
+  await h.service.register({ email: "pending@tiralta.example", password: PASSWORD });
   h.mail.clear();
   h.setNow(new Date("2026-09-14T10:05:00Z")); // clear the 60s retry interval
 
-  const res = await h.service.resendVerification({ email: "pending@velora.example" });
+  const res = await h.service.resendVerification({ email: "pending@tiralta.example" });
 
   assert.deepEqual(res, { requested: true, messageKey: "auth.verificationResent", params: {} });
   assert.equal(h.mail.outbox.length, 1);
-  assert.ok(h.mail.lastTo("pending@velora.example")!.text.includes("/verify-email#token="));
+  assert.ok(h.mail.lastTo("pending@tiralta.example")!.text.includes("/verify-email#token="));
 });
 
 test("RESEND: unknown address → uniform response, NO email (no enumeration)", async () => {
   const h = makeService();
-  const res = await h.service.resendVerification({ email: "nobody@velora.example" });
+  const res = await h.service.resendVerification({ email: "nobody@tiralta.example" });
   assert.deepEqual(res, { requested: true, messageKey: "auth.verificationResent", params: {} });
   assert.equal(h.mail.outbox.length, 0);
 });
 
 test("RESEND: ALREADY VERIFIED → uniform response, NO email (no status leak)", async () => {
   const h = makeService();
-  await verifiedUser(h, "done@velora.example");
+  await verifiedUser(h, "done@tiralta.example");
 
-  const res = await h.service.resendVerification({ email: "done@velora.example" });
+  const res = await h.service.resendVerification({ email: "done@tiralta.example" });
 
   assert.deepEqual(res, { requested: true, messageKey: "auth.verificationResent", params: {} });
   assert.equal(h.mail.outbox.length, 0);
@@ -279,11 +279,11 @@ test("RESEND: ALREADY VERIFIED → uniform response, NO email (no status leak)",
 test("RESEND: 60s retry interval is enforced", async () => {
   const start = new Date("2026-09-14T10:00:00Z");
   const h = makeService(start);
-  await h.service.register({ email: "pending@velora.example", password: PASSWORD });
+  await h.service.register({ email: "pending@tiralta.example", password: PASSWORD });
 
   h.setNow(new Date(start.getTime() + 30_000)); // < 60s
   await assert.rejects(
-    () => h.service.resendVerification({ email: "pending@velora.example" }),
+    () => h.service.resendVerification({ email: "pending@tiralta.example" }),
     (e: unknown) => e instanceof AuthError && e.code === "VERIFICATION_RETRY_DELAY",
   );
 });
@@ -310,16 +310,16 @@ test("RESEND: 60s retry interval is enforced", async () => {
 test("RESEND: DEFECT-3B1-1 — per-24h cap is unreachable (delete-then-create)", async () => {
   const start = new Date("2026-09-14T10:00:00Z");
   const h = makeService(start);
-  await h.service.register({ email: "pending@velora.example", password: PASSWORD });
+  await h.service.register({ email: "pending@tiralta.example", password: PASSWORD });
 
   // Four issuances well past the cap of 3: none is rejected today.
   for (let i = 1; i <= 4; i += 1) {
     h.setNow(new Date(start.getTime() + i * 120_000));
-    await h.service.resendVerification({ email: "pending@velora.example" });
+    await h.service.resendVerification({ email: "pending@tiralta.example" });
   }
 
   const dayAgo = new Date(start.getTime() - 86_400 * 1000);
-  const user = await h.store.findUserByEmail("pending@velora.example");
+  const user = await h.store.findUserByEmail("pending@tiralta.example");
   assert.equal(
     await h.store.countVerificationsSince(user!.id, dayAgo),
     1,
@@ -330,10 +330,10 @@ test("RESEND: DEFECT-3B1-1 — per-24h cap is unreachable (delete-then-create)",
 test("RESEND: the newly issued token actually verifies the account", async () => {
   const start = new Date("2026-09-14T10:00:00Z");
   const h = makeService(start);
-  await h.service.register({ email: "pending@velora.example", password: PASSWORD });
+  await h.service.register({ email: "pending@tiralta.example", password: PASSWORD });
   h.setNow(new Date(start.getTime() + 120_000));
 
-  await h.service.resendVerification({ email: "pending@velora.example" });
+  await h.service.resendVerification({ email: "pending@tiralta.example" });
   const token = h.tokens.at(-1)!;
 
   const v = await h.service.verifyEmail(token);
