@@ -222,9 +222,7 @@ export function useI18n(): I18n {
  * Inline pre-hydration script (string) — mirrors legacy bootstrap so `dir`
  * is right before first paint. Kept dependency-free on purpose.
  */
-export const PRE_PAINT_LOCALE_SCRIPT = `(function(){try{var S=${JSON.stringify(
-  LOCALE_REGISTRY.storageKey,
-)},S2=${JSON.stringify(LOCALE_REGISTRY.legacyStorageKey)},C=${JSON.stringify(LOCALE_REGISTRY.cookieKey)},C2=${JSON.stringify(LOCALE_REGISTRY.legacyCookieKey)},L={fa:['fa-IR-u-nu-latn','rtl'],en:['en-GB','ltr']};
+export const PRE_PAINT_LOCALE_SCRIPT = `(function(){try{var S='tiralta.locale',S2='velora.locale',C='tiralta_locale',C2='velora_locale',L={fa:['fa-IR-u-nu-latn','rtl'],en:['en-GB','ltr']};
 function n(v){v=String(v||'').trim().replace('_','-').toLowerCase();if(!v)return null;if(L[v])return v;var b=v.split('-')[0];return L[b]?b:null}
 function gc(c){var m=document.cookie.match(new RegExp('(?:^|;\\\\s*)'+c+'=([^;]*)'));if(!m)return null;try{return n(decodeURIComponent(m[1]))}catch(e){return n(m[1])}}
 var r=gc(C)||gc(C2);

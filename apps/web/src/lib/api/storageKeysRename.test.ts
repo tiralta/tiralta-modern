@@ -1,6 +1,6 @@
 // AC-91: localStorage marker + locale storage keys velora -> tiralta, with one-release dual-read.
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { LOCALE_REGISTRY } from "../../i18n/registry";
@@ -66,7 +66,14 @@ test("no velora storage/cookie names are WRITTEN outside the allowed legacy-read
   const roots = [resolve(process.cwd(), "src"), resolve(process.cwd(), "../../web/src")];
   const allowed = /registry\.ts$|I18nProvider\.tsx$|client\.ts$|storageKeysRename\.test\.ts$/;
   const bad: string[] = [];
-  const walk = (d: string) => { for (const n of readdirSync(d)) { if (n === "node_modules" || n === ".next") continue; const p = join(d, n); if (statSync(p).isDirectory()) walk(p); else if (/\.tsx?$/.test(n) && !allowed.test(p) && /velora_locale|velora\.locale|veloraHasRefresh/.test(readFileSync(p, "utf8"))) bad.push(p); } };
-  for (const r of roots) { try { statSync(r); walk(r); } catch {} }
+  const walk = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) { const n = e.name; if (n === "node_modules" || n === ".next") continue; const p = join(d, n); if (e.isDirectory()) walk(p); else if (/\.tsx?$/.test(n) && !allowed.test(p) && /velora_locale|velora\.locale|veloraHasRefresh/.test(readFileSync(p, "utf8"))) bad.push(p); } };
+  for (const r of roots) { try { walk(r); } catch {} }
   assert.deepEqual(bad, []);
+});
+
+test("pre-paint script literals match LOCALE_REGISTRY keys", () => {
+  const src = readFileSync(resolve(import.meta.dirname, "../../../../../web/src/i18n/I18nProvider.tsx"), "utf8");
+  for (const [v, k] of [["S", LOCALE_REGISTRY.storageKey], ["S2", LOCALE_REGISTRY.legacyStorageKey], ["C", LOCALE_REGISTRY.cookieKey], ["C2", LOCALE_REGISTRY.legacyCookieKey]]) {
+    assert.ok(src.includes(`${v}='${k}'`), `${v} literal must equal registry ${k}`);
+  }
 });
