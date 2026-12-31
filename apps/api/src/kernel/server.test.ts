@@ -67,8 +67,10 @@ test("locale routing: X-VELORA-Locale + per-class Cache-Control (C-02, ADR-009)"
     const fa = await fetch(`${base}/fa/checkout`);
     assert.equal(fa.status, 200);
     assert.equal(fa.headers.get("X-VELORA-Locale"), "fa");
+    assert.equal(fa.headers.get("X-Tiralta-Locale"), "fa"); // new name (AC-89)
     const en = await fetch(`${base}/en/checkout`);
     assert.equal(en.headers.get("X-VELORA-Locale"), "en");
+    assert.equal(en.headers.get("X-Tiralta-Locale"), "en"); // dual period: both names
     const home = await fetch(`${base}/`);
     assert.equal(home.headers.get("X-VELORA-Locale"), "fa");
     const enHome = await fetch(`${base}/en/`);

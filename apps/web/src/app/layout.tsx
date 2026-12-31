@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const h = await headers();
   // Proxy sets x-velora-locale for public routes; fallback to default fa.
-  const raw = h.get("x-velora-locale") ?? h.get("X-VELORA-Locale") ?? "fa";
+  const raw = h.get("x-tiralta-locale") ?? h.get("x-velora-locale") ?? "fa";
   const locale = (raw === "en" ? "en" : "fa") as Locale;
   const meta = localeMeta(locale);
   const nonce = h.get("x-nonce") ?? undefined;

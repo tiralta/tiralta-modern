@@ -196,6 +196,7 @@ export async function proxy(request: NextRequest) {
   // Expose decided locale to the app via request header (so layout can set html lang/dir without re-parsing).
   if (decision.kind === "route") {
     requestHeaders.set(decision.localeHeader.name, decision.localeHeader.value);
+    requestHeaders.set("x-tiralta-locale", decision.localeHeader.value);
     requestHeaders.set("x-velora-locale", decision.localeHeader.value);
     requestHeaders.set("x-velora-cache", decision.cacheControl);
   } else {
@@ -203,6 +204,7 @@ export async function proxy(request: NextRequest) {
     // the URL still owns the locale (ADR-009): /en/* → en, everything else → fa.
     // Without this, /en/dashboard would SSR html lang="fa" (root layout fallback).
     const appLocale = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "fa";
+    requestHeaders.set("x-tiralta-locale", appLocale);
     requestHeaders.set("x-velora-locale", appLocale);
   }
 
@@ -218,6 +220,7 @@ export async function proxy(request: NextRequest) {
   // ---- 3) Locale + cache headers for public routes ----
   if (decision.kind === "route") {
     response.headers.set(decision.localeHeader.name, decision.localeHeader.value);
+    response.headers.set("X-Tiralta-Locale", decision.localeHeader.value);
     response.headers.set("Cache-Control", decision.cacheControl);
     // Legacy locale-router also set Content-Language and Vary.
     response.headers.set("Content-Language", decision.locale);

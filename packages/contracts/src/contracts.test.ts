@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  PUBLIC_ROUTES, resolvePublicRoute, CACHE_POLICY, LOCALE_HEADER,
+  PUBLIC_ROUTES, resolvePublicRoute, CACHE_POLICY, LOCALE_HEADER, LOCALE_HEADER_TIRALTA,
   canonicalEmail, buildVerifyEmailLink, buildResetPasswordLink,
   RATE_LIMIT_DEFAULTS, ARGON2ID_PARAMS, SCALES, ok, fail, WEBHOOK_SOURCES, ERROR_CODES,
   LEGACY_TZ_INTERPRETATION,
@@ -33,7 +33,8 @@ test("cache classes differ by route class (market ≠ editorial ≠ static)", ()
 });
 
 test("locale header name preserved", () => {
-  assert.equal(LOCALE_HEADER, "X-VELORA-Locale");
+  assert.equal(LOCALE_HEADER, "X-VELORA-Locale"); // legacy name, kept one release
+  assert.equal(LOCALE_HEADER_TIRALTA, "X-Tiralta-Locale");
 });
 
 test("email canonicalization (ADR-003/D-02): lowercase + trim at every write", () => {
