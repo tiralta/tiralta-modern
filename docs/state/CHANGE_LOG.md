@@ -2477,3 +2477,8 @@ remains the no-egress path.
 ## AC-94 — 2026-12-31 · rename: email inline-logo CID/filename `velora-logo`/`velora-email-logo.png` → `tiralta-*` (category 2d)
 - CID, attachment filename and asset file renamed together (template, notification service, mail port docs, tests); no external consumer depends on the CID. New guard test checks the asset rename.
 - Migration impact: none. Evidence: typecheck; migrations test; secret-scan; full `npm test`. Review: self-review (independent reviewer unavailable).
+
+## AC-95 — 2026-12-31 · rename: web logo asset `velora-logo.svg` → `tiralta-logo.svg` + Telegram test bot username (category 2e)
+- `web/public/velora-logo.svg` renamed with its two references (AuthBrand, Sidebar); Telegram test fixtures `velora_journal_bot` → `tiralta_journal_bot`. New guard test `noLegacyLogoAsset.test.ts`.
+- Not changed: legacy-file references in comments/docs (history), queue `velora.dlq`, DB roles/functions, env vars, domains (owner/infra).
+- Migration impact: none. Evidence: typecheck; targeted tests; secret-scan. Review: self-review (independent reviewer unavailable).

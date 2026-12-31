@@ -72,7 +72,7 @@ async function harness(): Promise<Harness> {
     new TelegramLinkService({
       store: storeA,
       audit,
-      botUsername: () => "velora_journal_bot",
+      botUsername: () => "tiralta_journal_bot",
       now: () => T0,
       tokenTtlSeconds: 600,
     });
@@ -242,7 +242,7 @@ test("LINK RACE: an EXPIRED token loses to the clock even under concurrency (no 
     const later = new TelegramLinkService({
       store: h.storeA,
       audit: h.audit,
-      botUsername: () => "velora_journal_bot",
+      botUsername: () => "tiralta_journal_bot",
       now: () => new Date(T0.getTime() + 601_000),
       tokenTtlSeconds: 600,
     });

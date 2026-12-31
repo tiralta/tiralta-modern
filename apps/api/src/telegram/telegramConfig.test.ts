@@ -13,7 +13,7 @@ const SECRET = "whsec_test_0123456789abcdef";
 
 const base = {
   TELEGRAM_BOT_TOKEN: TOKEN,
-  TELEGRAM_BOT_USERNAME: "velora_journal_bot",
+  TELEGRAM_BOT_USERNAME: "tiralta_journal_bot",
   TELEGRAM_WEBHOOK_SECRET: SECRET,
   TELEGRAM_UPDATE_MODE: "webhook",
   VELORA_APP_URL: "https://app.tiralta.example",
