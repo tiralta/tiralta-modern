@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { BANNER_MAX_ROWS, renderBanner } from "./bannerRender.js";
 import {
   BUILT_IN_TEMPLATES,
+  builtinTemplate,
   NOT_RECORDED,
   TELEGRAM_TEXT_LIMIT,
   TEMPLATE_BODY_LIMIT,
@@ -184,7 +185,7 @@ test("built-in templates: every placeholder is a known field, and both locales m
 });
 
 test("built-in bias card: empty data yields markers, not a confident-looking blank", () => {
-  const bias = BUILT_IN_TEMPLATES.find((t) => t.id === "velora.bias")!;
+  const bias = BUILT_IN_TEMPLATES.find((t) => t.id === "tiralta.bias")!;
   const r = renderTemplate({ body: bias.body.en, values: {}, locale: "en" });
   assert.equal(r.text.includes("{{"), false);
   assert.ok(r.missing.length >= 10);
@@ -194,7 +195,7 @@ test("built-in bias card: empty data yields markers, not a confident-looking bla
 });
 
 test("built-in bias card: real data is echoed, AI text stays under its own line", () => {
-  const bias = BUILT_IN_TEMPLATES.find((t) => t.id === "velora.bias")!;
+  const bias = BUILT_IN_TEMPLATES.find((t) => t.id === "tiralta.bias")!;
   const r = renderTemplate({
     body: bias.body.en,
     locale: "en",
@@ -219,7 +220,7 @@ test("built-in bias card: real data is echoed, AI text stays under its own line"
 });
 
 test("performance card: the sampling note is a field, so a sampled window cannot read as a full one", () => {
-  const weekly = BUILT_IN_TEMPLATES.find((t) => t.id === "velora.weekly")!;
+  const weekly = BUILT_IN_TEMPLATES.find((t) => t.id === "tiralta.weekly")!;
   const sampled = renderTemplate({
     body: weekly.body.en,
     locale: "en",
@@ -335,8 +336,17 @@ test("banner: a chart image is clipped to its frame and keeps the aspect ratio",
 });
 
 test("banner: no placeholder syntax survives into the artwork", () => {
-  const bias = BUILT_IN_TEMPLATES.find((t) => t.id === "velora.bias")!;
+  const bias = BUILT_IN_TEMPLATES.find((t) => t.id === "tiralta.bias")!;
   const r = renderTemplate({ body: bias.body.fa, values: {}, locale: "fa" });
   const b = renderBanner({ title: "بایاس", direction: "rtl", locale: "fa", rows: [{ label: "یادداشت", value: r.text.slice(0, 40) }] });
   assert.equal(b.svg.includes("{{"), false);
+});
+
+test("built-in ids are tiralta.*; legacy velora.* ids still resolve (transition) and none remain", () => {
+  for (const t of BUILT_IN_TEMPLATES) assert.equal(/velora/i.test(t.id), false, t.id);
+  for (const n of ["bias", "setup", "weekly"]) {
+    assert.equal(builtinTemplate(`tiralta.${n}`)?.id, `tiralta.${n}`);
+    assert.equal(builtinTemplate(`velora.${n}`)?.id, `tiralta.${n}`);
+  }
+  assert.equal(builtinTemplate("velora.nope"), null);
 });

@@ -153,7 +153,7 @@ export interface PreviewRequest {
    * keeps that true even if this check were ever removed).
    */
   readonly channelChatId?: string | undefined;
-  /** A built-in id (`velora.bias`) or a saved template name. Exactly one of the two. */
+  /** A built-in id (`tiralta.bias`) or a saved template name. Exactly one of the two. */
   readonly templateId?: string | undefined;
   readonly templateName?: string | undefined;
   /** The day whose checklist feeds the card. Defaults to the user's own "today". */
@@ -279,7 +279,7 @@ export class TelegramPostService {
     const checklist = await this.deps.data.checklistFor(request.userId, reportDate);
     const stats = request.windowKind === undefined ? null : await this.deps.data.statsFor(request.userId, request.windowKind);
 
-    // The day is a fact about the REQUEST, not about the checklist: `/post velora.bias 2026-10-19`
+    // The day is a fact about the REQUEST, not about the checklist: `/post tiralta.bias 2026-10-19`
     // knows which day it is about whether or not that day was ever filed. It therefore sits OUTSIDE
     // the branch below — inside it, a post about an unreported day printed "date: not recorded" for a
     // date the user had just typed, which is the one kind of wrong that a reader cannot spot.
@@ -432,7 +432,7 @@ export class TelegramPostService {
      *
      * The dedupe key makes a retried update reuse its row — that is the double-post guard, and it is
      * right. But the same key also matches a user who, an hour later, filed the day's checklist and
-     * typed `/post velora.bias` again: reusing those older bytes hands them a card whose fields read
+     * typed `/post tiralta.bias` again: reusing those older bytes hands them a card whose fields read
      * "not recorded" while the data they just entered sits in the database, and offers a publish
      * button on it. Found by running the flow live, not by a unit test.
      *
@@ -880,6 +880,6 @@ export function isReusableChartFile(file: TelegramFileRef | null): file is Teleg
  * "this card is meaningless without the checklist".
  */
 function requiresChecklist(templateKey: string): boolean {
-  const builtIn = BUILT_IN_TEMPLATES.find((t) => t.id === templateKey);
+  const builtIn = builtinTemplate(templateKey);
   return builtIn?.requires.checklist === true;
 }

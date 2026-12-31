@@ -169,7 +169,7 @@ async function build(
 const req = (over: Partial<PreviewRequest> = {}): PreviewRequest => ({
   userId: USER,
   locale: "en",
-  templateId: "velora.bias",
+  templateId: "tiralta.bias",
   dedupeKey: "update:1",
   ...over,
 });
@@ -384,7 +384,7 @@ test("an attached image means the caption budget, not the message budget", async
   // The BIAS card is the one that renders the eleven item values, so this is the case where the text
   // really is longer than a caption; the setup card would have fit comfortably.
   const preview = await service.preview(
-    req({ templateName: undefined, templateId: "velora.bias", chartFileId: "AgACAWsAq8IAvAAAAgADaGVhZA", dedupeKey: "update:14" }),
+    req({ templateName: undefined, templateId: "tiralta.bias", chartFileId: "AgACAWsAq8IAvAAAAgADaGVhZA", dedupeKey: "update:14" }),
   );
   if (preview.status !== "ready") throw new Error("expected a ready preview");
   await service.approve({ userId: USER, postId: preview.post.id });
@@ -426,7 +426,7 @@ test("a sampled window says so inside the post, so a ratio is never presented as
       }),
     },
   });
-  const out = await service.preview(req({ templateId: "velora.weekly", windowKind: "all", dedupeKey: "update:3" }));
+  const out = await service.preview(req({ templateId: "tiralta.weekly", windowKind: "all", dedupeKey: "update:3" }));
   if (out.status !== "ready") throw new Error("expected a ready preview");
   assert.match(out.text, /Sampled from 200 records — not the full dataset/u);
   assert.match(out.text, /Win rate: 58\.3%/u);
@@ -509,7 +509,7 @@ test("URL buttons only ever point at the allowlist, and the link field is built 
 
 test("a trade that is not the user's contributes nothing — the FK is not the only line of defence", async () => {
   const { service } = await build({ data: { tradeFor: async () => null } });
-  const out = await service.preview(req({ tradeId: "someone-elses-trade", templateId: "velora.setup", dedupeKey: "update:8" }));
+  const out = await service.preview(req({ tradeId: "someone-elses-trade", templateId: "tiralta.setup", dedupeKey: "update:8" }));
   if (out.status !== "ready") throw new Error("expected a ready preview");
   assert.equal(out.text.includes("XAUUSD"), false);
   assert.equal(out.text.includes("someone-elses-trade"), false);

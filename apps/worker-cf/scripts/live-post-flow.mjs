@@ -186,7 +186,7 @@ check("the screen names the chat and its rights", channelScreen.length > 0, JSON
 check("the screen is the channel screen, not the generic menu", !channelScreen.includes("— ثبت نشد"));
 
 console.log("\n── live: /post with no checklist is blocked, with a way out ──");
-const blockedStep = await send(message("/post velora.bias"));
+const blockedStep = await send(message("/post tiralta.bias"));
 const blocked = blockedStep.text;
 const blockedButtons = blockedStep.buttons;
 check("no publish button is offered", !blockedButtons.some((d) => d.startsWith("post_pub:")), blockedButtons.join(","));
@@ -206,7 +206,7 @@ const confirmed = stored[0]?.items === undefined ? 0 : Object.values(stored[0].i
 check("all eleven fields are recorded as confirmed", confirmed === 11, `confirmed=${confirmed}`);
 
 console.log("\n── live: the preview now offers a publish button ──");
-const previewStep = await send(message("/post velora.bias"));
+const previewStep = await send(message("/post tiralta.bias"));
 const preview = previewStep.text;
 const previewButtons = previewStep.buttons;
 const publishData = previewButtons.find((d) => d.startsWith("post_pub:"));
