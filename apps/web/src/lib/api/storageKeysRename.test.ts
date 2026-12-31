@@ -1,7 +1,8 @@
 // AC-91: localStorage marker + locale storage keys velora -> tiralta, with one-release dual-read.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { LOCALE_REGISTRY } from "../../i18n/registry";
 
@@ -72,7 +73,7 @@ test("no velora storage/cookie names are WRITTEN outside the allowed legacy-read
 });
 
 test("pre-paint script literals match LOCALE_REGISTRY keys", () => {
-  const src = readFileSync(resolve(import.meta.dirname, "../../../../../web/src/i18n/I18nProvider.tsx"), "utf8");
+  const src = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../../../../../web/src/i18n/I18nProvider.tsx"), "utf8");
   for (const [v, k] of [["S", LOCALE_REGISTRY.storageKey], ["S2", LOCALE_REGISTRY.legacyStorageKey], ["C", LOCALE_REGISTRY.cookieKey], ["C2", LOCALE_REGISTRY.legacyCookieKey]]) {
     assert.ok(src.includes(`${v}='${k}'`), `${v} literal must equal registry ${k}`);
   }
