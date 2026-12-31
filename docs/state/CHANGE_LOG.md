@@ -2482,3 +2482,9 @@ remains the no-egress path.
 - `web/public/velora-logo.svg` renamed with its two references (AuthBrand, Sidebar); Telegram test fixtures `velora_journal_bot` → `tiralta_journal_bot`. New guard test `noLegacyLogoAsset.test.ts`.
 - Not changed: legacy-file references in comments/docs (history), queue `velora.dlq`, DB roles/functions, env vars, domains (owner/infra).
 - Migration impact: none. Evidence: typecheck; targeted tests; secret-scan. Review: self-review (independent reviewer unavailable).
+
+## AC-96 — 2026-12-31 · rename: AI prompt untrusted-data delimiter `<velora_data>` → `<tiralta_data>` (category 2f)
+
+- `aiAnalysisService.ts`, `aiSupportPrompts.ts`: delimiter renamed; prompt text only, no code parses the tag.
+- Test `aiPromptDelimiter.test.ts`: all 5 prompts use balanced `<tiralta_data>`, no legacy tag.
+- No production/PHP/audits change. Review: self-review (independent reviewer unavailable).
