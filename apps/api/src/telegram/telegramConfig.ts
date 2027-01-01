@@ -66,6 +66,7 @@ export interface TelegramEnv {
   readonly TELEGRAM_BOT_USERNAME?: string | undefined;
   readonly TELEGRAM_WEBHOOK_SECRET?: string | undefined;
   readonly TELEGRAM_UPDATE_MODE?: string | undefined;
+  readonly TIRALTA_APP_URL?: string | undefined;
   readonly VELORA_APP_URL?: string | undefined;
   readonly APP_ORIGIN?: string | undefined;
   /** Only used to refuse polling in a deployed environment (TG-007). */
@@ -145,7 +146,7 @@ export function resolveTelegramConfig(env: TelegramEnv): TelegramResolution {
   // arg that sets `VELORA_APP_URL=`), and `??` would stop at the empty string
   // instead of falling through — so the fallback is expressed on the trimmed
   // value rather than on nullishness.
-  const rawAppUrl = (env.VELORA_APP_URL ?? "").trim() !== "" ? (env.VELORA_APP_URL ?? "").trim() : (env.APP_ORIGIN ?? "").trim();
+  const rawAppUrl = (env.TIRALTA_APP_URL ?? "").trim() !== "" ? (env.TIRALTA_APP_URL ?? "").trim() : (env.VELORA_APP_URL ?? "").trim() !== "" ? (env.VELORA_APP_URL ?? "").trim() : (env.APP_ORIGIN ?? "").trim();
 
   let botToken: SecretValue | null = null;
   if (rawToken === "") {

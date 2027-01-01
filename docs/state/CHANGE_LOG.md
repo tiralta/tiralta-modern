@@ -2534,3 +2534,9 @@ remains the no-egress path.
 - **Why:** Velora→Tiralta rename, env transition period (two-way read).
 - **Change:** `resolveApiOrigin` (apps/web/src/lib/apiOrigin.ts) reads `TIRALTA_API_ORIGIN` first, falls back to legacy `VELORA_API_ORIGIN`; same validation/fail-closed rules. Test added for precedence/fallback/credential refusal. Other VELORA_* readers (edge worker, telegram, banner fonts, NOINDEX) are separate follow-up units.
 - **Evidence:** see PR. Self-review (no subagent available).
+
+## AC-100 — 2027-01-01 · env: TIRALTA_* first, VELORA_* fallback (telegram APP_URL, banner font path/dir, web NOINDEX)
+
+- **Why:** Velora→Tiralta rename, env transition period (two-way read).
+- **Change:** `TIRALTA_APP_URL`, `TIRALTA_BANNER_FONT_PATH`, `TIRALTA_BANNER_FONT_DIR`, `TIRALTA_NOINDEX` are read first; legacy `VELORA_*` still honoured. Test added for APP_URL precedence. Edge worker (`VELORA_API_ORIGIN`/`VELORA_NOINDEX`) and `VELORA_TEST_DB` binding remain as follow-up units.
+- **Evidence:** see PR. Self-review (no subagent available).
