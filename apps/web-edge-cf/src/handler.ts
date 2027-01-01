@@ -23,8 +23,10 @@
  */
 
 export interface EdgeEnv {
-  readonly VELORA_API_ORIGIN: string;
-  readonly VELORA_NOINDEX?: string; // "true" enables the header; anything else does not
+  readonly TIRALTA_API_ORIGIN?: string; // preferred; VELORA_API_ORIGIN is the legacy fallback
+  readonly VELORA_API_ORIGIN?: string;
+  readonly TIRALTA_NOINDEX?: string; // "true" enables the header; anything else does not
+  readonly VELORA_NOINDEX?: string; // legacy fallback
   readonly VELORA_SITE_ORIGIN?: string; // canonical origin for Host rewriting, optional
 }
 
@@ -56,10 +58,10 @@ export async function routeEdgeRequest(
   }
 
   // 2. Proxy everything else to the app origin, preserving method/headers/body.
-  const origin = env.VELORA_API_ORIGIN.replace(/\/+$/, "");
+  const origin = (env.TIRALTA_API_ORIGIN ?? "").trim() !== "" ? (env.TIRALTA_API_ORIGIN as string).trim().replace(/\/+$/, "") : (env.VELORA_API_ORIGIN ?? "").replace(/\/+$/, "");
   if (!/^https?:\/\//.test(origin)) {
     return Response.json(
-      { status: "error", code: 503, message: "edge_misconfigured: VELORA_API_ORIGIN is not an http(s) origin" },
+      { status: "error", code: 503, message: "edge_misconfigured: TIRALTA_API_ORIGIN is not an http(s) origin" },
       { status: 503 },
     );
   }
@@ -99,7 +101,7 @@ export async function routeEdgeRequest(
 
   // 3. Only HTML gets the staging no-index contract; add it if (and only if) absent, so an
   //    app-emitted value is never silently overridden.
-  if (env.VELORA_NOINDEX === "true") {
+  if ((env.TIRALTA_NOINDEX ?? env.VELORA_NOINDEX) === "true") {
     const ctype = upstream.headers.get("content-type") ?? "";
     if (ctype.includes("text/html") && !upstream.headers.has("x-robots-tag")) {
       const headers = new Headers(upstream.headers);
