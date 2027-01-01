@@ -2494,3 +2494,37 @@ remains the no-egress path.
 - **Why:** Next.js security advisory of 2026-12-15 (eight vulnerabilities) fixed in 16.5.x.
 - **Change:** `apps/web/package.json` pins `next` 16.5.2; lockfile regenerated.
 - **Evidence (VERIFIED, local):** typecheck OK · `next build` OK · `npm test` 1927/1927 · secret-scan 0. Self-review (no subagent available).
+
+## AC-98 — 2027-01-01 · Audit manifest re-pin + unlogged rename/security commits
+
+- **Audit integrity:** `docs/audits/2026-09-25-FINAL-MIGRATION-RECONCILIATION-AUDIT.md` was changed by the Velora→Tiralta rebrand (7 lines, brand tokens only; verified by diff against original commit 18b7ca7). Manifest re-pinned to sha256 `12bfb7abd01f5fb51b1d3d97a37ef1d5bce7274def24fbeb5bd514a577da39e4` (88,398 bytes); original `643fa1b554753d4dc584699261bfe996e668e6dcd2876abde53dc77b090aea2f` kept as `original_sha256`. The audit file itself is untouched in this change.
+- **Commits logged (since `fcbb49e`):**
+  - `3323e3d` state: log AC-78/79/80 commits and advance verified SHA to fcbb49e (AC-81) (#71)
+  - `f4e5cdd` web(wallet): exact decimal sum for account totals (AC-82, ADR-001) (#72)
+  - `813f72e` web(dashboard): exact decimal ordering of PnL lists (AC-83, ADR-001) (#73)
+  - `a955218` web(performance): exact decimal monthly net (AC-84, ADR-001) (#74)
+  - `fbd9aba` Rebrand: Velora → Tiralta
+  - `7cf3baf` Rebrand: Velora → Tiralta
+  - `5564272` Point backup upload at renamed tiralta/tiralta-backups
+  - `16fd87e` Merge PR #75: point backup upload at tiralta/tiralta-backups
+  - `92e6b01` rebrand: Velora → Tiralta (code + UI)
+  - `7fbc582` Merge rebrand/tiralta-2: Velora → Tiralta (code + UI)
+  - `d062e75` ci: run npm run typecheck (adds apps/api-cf) + fix TS18046 in telegramPostPort (AC-85, VM-04) (#76)
+  - `6639532` test(web): guard against float coercion of money fields (VM-08) (#77)
+  - `dc8885f` ci: remove dead push trigger from deploy-staging-gated (VM-24) (#78)
+  - `2f6a745` feat(web): analytics by-symbol table from API strings (VM-10 part 1) (#79)
+  - `357f8fc` feat(web): analytics weekday×hour heatmap table from API strings (VM-10 part 2) (#80)
+  - `a0b848e` docs: README refresh (VM-12, AC-86) (#81)
+  - `7929703` rename: i18n catalog keys velora -> tiralta (AC-87) (#83)
+  - `9eb32be` rename: CSS classes/vars/data-attrs/events velora -> tiralta (AC-88) (#84)
+  - `cdad3ec` rename: locale header X-Tiralta-Locale with legacy dual-emit (AC-89) (#85)
+  - `8655651` rename: refresh cookie __Host-velora_refresh -> __Host-tiralta_refresh with dual-read (AC-90) (#86)
+  - `e233c7c` rename: client storage keys velora -> tiralta, dual-read (AC-91) (#87)
+  - `c22b6c3` rename: test-fixture domains velora.* -> tiralta.* (AC-92) (#88)
+  - `104ad42` rename: built-in Telegram template ids velora.* -> tiralta.* with legacy alias (AC-93) (#89)
+  - `c00f694` rename: email inline-logo CID/asset velora-* -> tiralta-* (AC-94) (#90)
+  - `67f12d8` rename: web logo asset velora-logo.svg -> tiralta-logo.svg + test bot username (AC-95) (#91)
+  - `03c89eb` rename: AI prompt data delimiter velora_data -> tiralta_data (AC-96) (#92)
+  - `18f9391` security: upgrade Next.js 16.4.5 -> 16.5.2 (AC-97) (#93)
+- **Impact:** renames with dual-read/dual-emit where needed (cookie, storage, locale header, template ids); Next.js 16.5.2 security upgrade. No migration changes. No gap closed.
+- **Evidence:** RECORDED_RUNTIME via main ci success on each merge (last #93); agent-context CURRENT. NOT_VERIFIED: deployed runtime, real-PG.
