@@ -2528,3 +2528,9 @@ remains the no-egress path.
   - `18f9391` security: upgrade Next.js 16.4.5 -> 16.5.2 (AC-97) (#93)
 - **Impact:** renames with dual-read/dual-emit where needed (cookie, storage, locale header, template ids); Next.js 16.5.2 security upgrade. No migration changes. No gap closed.
 - **Evidence:** RECORDED_RUNTIME via main ci success on each merge (last #93); agent-context CURRENT. NOT_VERIFIED: deployed runtime, real-PG.
+
+## AC-99 — 2027-01-01 · env: TIRALTA_API_ORIGIN read first, VELORA_API_ORIGIN fallback (apps/web)
+
+- **Why:** Velora→Tiralta rename, env transition period (two-way read).
+- **Change:** `resolveApiOrigin` (apps/web/src/lib/apiOrigin.ts) reads `TIRALTA_API_ORIGIN` first, falls back to legacy `VELORA_API_ORIGIN`; same validation/fail-closed rules. Test added for precedence/fallback/credential refusal. Other VELORA_* readers (edge worker, telegram, banner fonts, NOINDEX) are separate follow-up units.
+- **Evidence:** see PR. Self-review (no subagent available).
