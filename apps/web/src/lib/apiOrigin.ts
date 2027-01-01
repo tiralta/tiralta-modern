@@ -29,7 +29,9 @@ export const DEFAULT_DEV_API_ORIGIN = "http://127.0.0.1:8080";
  * does not exist.
  */
 export function resolveApiOrigin(env: Record<string, string | undefined> = process.env): string | null {
-  const raw = (env.VELORA_API_ORIGIN ?? "").trim();
+  // Transition period (AC-99): TIRALTA_API_ORIGIN wins; the legacy VELORA_API_ORIGIN is still honored.
+  const primary = (env.TIRALTA_API_ORIGIN ?? "").trim();
+  const raw = primary !== "" ? primary : (env.VELORA_API_ORIGIN ?? "").trim();
   // The loopback default is a DEVELOPMENT convenience only. Outside development
   // an unset origin is a misconfiguration: answer null so the callers fail
   // closed (503 API_ORIGIN_UNCONFIGURED / gate refusal) instead of silently
@@ -53,7 +55,7 @@ export function resolveApiOrigin(env: Record<string, string | undefined> = proce
 export function requireApiOrigin(env: Record<string, string | undefined> = process.env): string {
   const origin = resolveApiOrigin(env);
   if (origin === null) {
-    throw new Error("VELORA_API_ORIGIN is not a usable http(s) origin");
+    throw new Error("TIRALTA_API_ORIGIN (or legacy VELORA_API_ORIGIN) is not a usable http(s) origin");
   }
   return origin;
 }
