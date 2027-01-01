@@ -74,6 +74,8 @@ export interface Env {
    * `d1TestStore.ts` for what it deliberately cannot do.
    */
   VELORA_TEST_DB?: D1Database;
+  /** Preferred name (Tiralta rename); VELORA_TEST_DB is the legacy fallback. */
+  TIRALTA_TEST_DB?: D1Database;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_BOT_USERNAME?: string;
   TELEGRAM_WEBHOOK_SECRET?: string;
@@ -135,10 +137,13 @@ export const asEnvRecord = (env: Env): Record<string, string | undefined> => {
 
 export type StorageMode = "postgres" | "d1-test" | "none";
 
-export const storageMode = (env: Pick<Env, "HYPERDRIVE" | "VELORA_TEST_DB">): StorageMode => {
+export const testDb = (env: Pick<Env, "VELORA_TEST_DB" | "TIRALTA_TEST_DB">): D1Database | undefined =>
+  env.TIRALTA_TEST_DB ?? env.VELORA_TEST_DB ?? undefined;
+
+export const storageMode = (env: Pick<Env, "HYPERDRIVE" | "VELORA_TEST_DB" | "TIRALTA_TEST_DB">): StorageMode => {
   const pg = typeof env.HYPERDRIVE?.connectionString === "string" && env.HYPERDRIVE.connectionString !== "";
   if (pg) return "postgres";
-  return env.VELORA_TEST_DB === undefined || env.VELORA_TEST_DB === null ? "none" : "d1-test";
+  return testDb(env) === undefined ? "none" : "d1-test";
 };
 
 export const D1_DISABLED_FEATURES = ["journal", "trades", "linking", "ai", "audit"] as const;
@@ -302,7 +307,7 @@ export function composeRuntime(env: Env, ctx?: Pick<ExecutionContext, "waitUntil
       reason: "ok",
       pool: null,
       storage: "d1-test",
-      test: { store: new D1TestStore(env.VELORA_TEST_DB as unknown as D1Like), api },
+      test: { store: new D1TestStore(testDb(env) as unknown as D1Like), api },
       deferred,
     };
   }

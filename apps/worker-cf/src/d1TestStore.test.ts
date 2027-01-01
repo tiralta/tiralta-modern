@@ -419,3 +419,10 @@ test("handleTestUpdate: a store that cannot write answers 503 and never claims s
   assert.ok(log.some((e) => e["event"] === "telegram.test_update_claim_failed"), "the failure is logged as its own event");
   assert.ok(!JSON.stringify(log).includes("یک پیام متنی"), "the message text is never logged");
 });
+
+test("TIRALTA_TEST_DB binding selects d1-test mode; legacy name still works", () => {
+  assert.equal(storageMode({ TIRALTA_TEST_DB: {} } as never), "d1-test");
+  assert.equal(storageMode({ VELORA_TEST_DB: {} } as never), "d1-test");
+  assert.equal(storageMode({} as never), "none");
+  assert.equal(storageMode({ HYPERDRIVE: { connectionString: "postgres://x" }, TIRALTA_TEST_DB: {} } as never), "postgres");
+});
