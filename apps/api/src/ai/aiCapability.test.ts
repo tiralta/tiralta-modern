@@ -511,6 +511,7 @@ test("relay: the payload is Legacy's shape and the token travels in the header o
   assert.ok(captured !== null);
   assert.equal(captured!.url, "https://relay.example/webhook/gemini");
   assert.equal(captured!.headers["X-Velora-Relay-Token"], "super-secret-token");
+  assert.equal(captured!.headers["X-Tiralta-Relay-Token"], "super-secret-token");
   assert.equal(captured!.headers["Content-Type"], "application/json");
   const body = JSON.parse(captured!.body) as Record<string, string>;
   assert.match(body["request_id"]!, /^velora-[0-9a-f]{16}$/u);

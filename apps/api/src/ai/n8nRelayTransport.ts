@@ -152,6 +152,8 @@ export class N8nRelayTransport {
           "Content-Type": "application/json",
           Accept: "application/json",
           // The only place the token exists on the wire.
+          "X-Tiralta-Relay-Token": this.#token,
+          // Transition period: the external n8n relay still checks the legacy name.
           "X-Velora-Relay-Token": this.#token,
         },
         body,
