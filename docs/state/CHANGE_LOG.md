@@ -2540,3 +2540,7 @@ remains the no-egress path.
 - **Why:** Velora→Tiralta rename, env transition period (two-way read).
 - **Change:** `TIRALTA_APP_URL`, `TIRALTA_BANNER_FONT_PATH`, `TIRALTA_BANNER_FONT_DIR`, `TIRALTA_NOINDEX` are read first; legacy `VELORA_*` still honoured. Test added for APP_URL precedence. Edge worker (`VELORA_API_ORIGIN`/`VELORA_NOINDEX`) and `VELORA_TEST_DB` binding remain as follow-up units.
 - **Evidence:** see PR. Self-review (no subagent available).
+
+## AC-101 — 2027-01-01 · env: edge-cf handler reads TIRALTA_API_ORIGIN / TIRALTA_NOINDEX first, VELORA_* fallback
+
+Additive, reversible. Tests cover precedence and legacy-only paths. Remaining VELORA_* readers: worker-cf runtime (VELORA_TEST_DB/APP_URL), contracts telegram.ts, web/next.config.
