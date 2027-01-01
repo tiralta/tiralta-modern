@@ -58,7 +58,9 @@ export async function routeEdgeRequest(
   }
 
   // 2. Proxy everything else to the app origin, preserving method/headers/body.
-  const origin = (env.TIRALTA_API_ORIGIN ?? "").trim() !== "" ? (env.TIRALTA_API_ORIGIN as string).trim().replace(/\/+$/, "") : (env.VELORA_API_ORIGIN ?? "").replace(/\/+$/, "");
+  const tiraltaOrigin = (env.TIRALTA_API_ORIGIN ?? "").trim();
+  let origin = tiraltaOrigin !== "" ? tiraltaOrigin : (env.VELORA_API_ORIGIN ?? "");
+  while (origin.endsWith("/")) origin = origin.slice(0, -1); // no regex: avoids polynomial ReDoS on env input
   if (!/^https?:\/\//.test(origin)) {
     return Response.json(
       { status: "error", code: 503, message: "edge_misconfigured: TIRALTA_API_ORIGIN is not an http(s) origin" },
