@@ -2549,3 +2549,8 @@ Additive, reversible. Tests cover precedence and legacy-only paths. Remaining VE
 
 - **What changed:** deployment/README docs now name `TIRALTA_API_ORIGIN`, `TIRALTA_APP_URL`, `TIRALTA_NOINDEX` (runtime reads them first since AC-99..AC-101; `VELORA_*` remain as fallback). Docs only; `VELORA_SITE_ORIGIN`, `VELORA_TEST_DB` unchanged (no TIRALTA reader yet).
 - **Logged commits (previously UNLOGGED):** `909a693` env: edge-cf TIRALTA_API_ORIGIN/NOINDEX first, VELORA_* fallback (AC-101) (#98).
+
+## AC-103 — 2027-01-02 · Relay header dual-name: send X-Tiralta-Relay-Token alongside legacy X-Velora-Relay-Token
+- `N8nRelayTransport` now writes both header names with the same token (same destination, https-only, redirects refused); the external n8n relay keeps accepting the legacy name during the transition. Tests assert both. Removal of the legacy name: separate follow-up PR after the relay is updated.
+- Evidence: typecheck/tests run locally; live relay NOT_VERIFIED (no relay URL/token in scope). Self-review (no run_subagent).
+- **Logged commits (previously UNLOGGED):** `89ac02c` docs(state): re-pin audit manifest after brand-only rebrand edit; log rename/security commits (AC-98) (#95) · `5a6bca0` env: TIRALTA_API_ORIGIN first, VELORA_API_ORIGIN fallback (AC-99) (#96) · `f4a0750` env: TIRALTA_* first for telegram APP_URL, banner fonts, NOINDEX (AC-100) (#97) · `d2fb1d4` docs: env examples use TIRALTA_* (AC-102) (#99).
