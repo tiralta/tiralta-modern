@@ -2554,3 +2554,7 @@ Additive, reversible. Tests cover precedence and legacy-only paths. Remaining VE
 - `N8nRelayTransport` now writes both header names with the same token (same destination, https-only, redirects refused); the external n8n relay keeps accepting the legacy name during the transition. Tests assert both. Removal of the legacy name: separate follow-up PR after the relay is updated.
 - Evidence: typecheck/tests run locally; live relay NOT_VERIFIED (no relay URL/token in scope). Self-review (no run_subagent).
 - **Logged commits (previously UNLOGGED):** `89ac02c` docs(state): re-pin audit manifest after brand-only rebrand edit; log rename/security commits (AC-98) (#95) · `5a6bca0` env: TIRALTA_API_ORIGIN first, VELORA_API_ORIGIN fallback (AC-99) (#96) · `f4a0750` env: TIRALTA_* first for telegram APP_URL, banner fonts, NOINDEX (AC-100) (#97) · `d2fb1d4` docs: env examples use TIRALTA_* (AC-102) (#99).
+
+## AC-104 — 2027-01-02 · worker-cf reads TIRALTA_TEST_DB first, VELORA_TEST_DB fallback
+- `storageMode`/runtime use new `testDb(env)` helper (TIRALTA_TEST_DB ?? VELORA_TEST_DB). The wrangler binding name is unchanged (deploy/host config is owner-side); code accepts either. Test added. Self-review (no run_subagent).
+- **Logged commits (previously UNLOGGED):** `a5bb9eb` api: relay sends X-Tiralta-Relay-Token alongside legacy header (AC-103) (#100).
