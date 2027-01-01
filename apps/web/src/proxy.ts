@@ -252,7 +252,7 @@ export async function proxy(request: NextRequest) {
   response.headers.set("Strict-Transport-Security", "max-age=31536000");
   // Staging must never be indexed — the same `x-robots-tag` the edge shim injected, now owned by the
   // real proxy so it survives the move to OpenNext. Read at request time, so production is unaffected.
-  if (process.env.VELORA_NOINDEX === "true") {
+  if (process.env.TIRALTA_NOINDEX === "true" || process.env.VELORA_NOINDEX === "true") {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
 

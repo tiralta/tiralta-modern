@@ -128,3 +128,10 @@ test("the secret token comparison is exact and fails closed on absence", async (
   assert.equal(webhookSecretMatches(SECRET, null), false);
   assert.equal(webhookSecretMatches(SECRET, undefined), false);
 });
+
+test("TIRALTA_APP_URL wins over the legacy VELORA_APP_URL, which still works alone", async () => {
+  const both = resolveTelegramConfig({ ...base, TIRALTA_APP_URL: "https://new.tiralta.example", VELORA_APP_URL: "https://old.tiralta.example" });
+  assert.equal(both.appUrl, "https://new.tiralta.example");
+  const legacy = resolveTelegramConfig({ ...base, VELORA_APP_URL: "https://old.tiralta.example" });
+  assert.equal(legacy.appUrl, "https://old.tiralta.example");
+});
