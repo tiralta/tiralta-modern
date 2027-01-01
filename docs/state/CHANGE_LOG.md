@@ -2544,3 +2544,8 @@ remains the no-egress path.
 ## AC-101 — 2027-01-01 · env: edge-cf handler reads TIRALTA_API_ORIGIN / TIRALTA_NOINDEX first, VELORA_* fallback
 
 Additive, reversible. Tests cover precedence and legacy-only paths. Remaining VELORA_* readers: worker-cf runtime (VELORA_TEST_DB/APP_URL), contracts telegram.ts, web/next.config.
+
+## AC-102 — 2027-01-01 · Docs/env examples use TIRALTA_* (legacy VELORA_* still read)
+
+- **What changed:** deployment/README docs now name `TIRALTA_API_ORIGIN`, `TIRALTA_APP_URL`, `TIRALTA_NOINDEX` (runtime reads them first since AC-99..AC-101; `VELORA_*` remain as fallback). Docs only; `VELORA_SITE_ORIGIN`, `VELORA_TEST_DB` unchanged (no TIRALTA reader yet).
+- **Logged commits (previously UNLOGGED):** `909a693` env: edge-cf TIRALTA_API_ORIGIN/NOINDEX first, VELORA_* fallback (AC-101) (#98).

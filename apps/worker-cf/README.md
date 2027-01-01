@@ -24,7 +24,7 @@ wrangler secret put WORKER_ADMIN_TOKEN        # read-only diagnostics bearer
 
 Two non-secret vars complete the config, and one of them is a deliberate gap:
 `TELEGRAM_BOT_USERNAME` (value from `getMe`; without it the resolver reports TG-003 and `/link` is
-disabled) is set. **`VELORA_APP_URL` / `APP_ORIGIN` is not set**, and must not be guessed — it is the
+disabled) is set. **`TIRALTA_APP_URL` / `APP_ORIGIN` is not set**, and must not be guessed — it is the
 origin that single-use link tokens are mailed to, so a wrong value means handing a live token to another
 domain owner. Left unset it degrades visibly (TG-005, `linkingConfigured:false`), which is the intended
 behaviour; the owner fills it with the real web-app origin.

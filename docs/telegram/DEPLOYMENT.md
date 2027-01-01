@@ -49,7 +49,7 @@ restart. Resolution is fail-closed and every failure is a fixed, listed finding.
 | `TELEGRAM_BOT_TOKEN` | everything | `<bot_id>:<secret>` (5–16 digits, then 30–64 of `A-Za-z0-9_-`) | `TG-001` missing, `TG-002` malformed |
 | `TELEGRAM_BOT_USERNAME` | **linking only** | `[A-Za-z0-9_]{5,32}`, `@` tolerated | `TG-003` |
 | `TELEGRAM_WEBHOOK_SECRET` | **webhook ingress only** | 16–256 of `A-Za-z0-9_-` | `TG-004` |
-| `VELORA_APP_URL` (falls back to `APP_ORIGIN`) | deep links | absolute `https`; loopback `http` allowed in development | `TG-005` |
+| `TIRALTA_APP_URL` (legacy `VELORA_APP_URL` still read; then `APP_ORIGIN`) | deep links | absolute `https`; loopback `http` allowed in development | `TG-005` |
 | `TELEGRAM_UPDATE_MODE` | update consumption | exactly `webhook` or `polling` | `TG-006` |
 | `APP_ENV=production` | mode gate | refuses `polling` in production | `TG-007` |
 | `GEMINI_API_KEY` | voice / images / analysis | any non-empty string | — (capability off, not an error) |
@@ -134,7 +134,7 @@ approved for that process.
 TELEGRAM_BOT_TOKEN=...            # from @BotFather
 TELEGRAM_BOT_USERNAME=velora_bot
 TELEGRAM_WEBHOOK_SECRET=...       # 16-256 chars; generate with openssl rand -hex 32
-VELORA_APP_URL=https://app.example.com
+TIRALTA_APP_URL=https://app.example.com
 TELEGRAM_UPDATE_MODE=webhook
 TELEGRAM_QUEUE_ENABLED=false      # change only after worker + D-2 approval
 APP_ENV=production
@@ -166,7 +166,7 @@ whichever asks second; the poller treats that as the second-consumer fault it is
 ```bash
 TELEGRAM_BOT_TOKEN=...            # a SEPARATE dev bot, so prod is never disturbed
 TELEGRAM_BOT_USERNAME=velora_dev_bot
-VELORA_APP_URL=http://127.0.0.1:3000   # loopback http is allowed here
+TIRALTA_APP_URL=http://127.0.0.1:3000   # loopback http is allowed here
 TELEGRAM_UPDATE_MODE=polling
 APP_ENV=development
 ```

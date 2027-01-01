@@ -1,7 +1,7 @@
 # apps/web-edge-cf — the staging edge shell, now reproducible
 
 **What this is.** A Cloudflare Worker that fronts the staging web app: static build output is served
-from the Workers **assets** binding, everything else is proxied to `VELORA_API_ORIGIN`, and HTML gets
+from the Workers **assets** binding, everything else is proxied to `TIRALTA_API_ORIGIN`, and HTML gets
 the staging `noindex` contract. The logic is `src/handler.ts` — a pure, dependency-free function tested
 with `node --test`; `src/index.ts` only wires it up.
 

@@ -7,7 +7,7 @@ Three resources exist; touching any of them requires the credential handover rul
 
 | Resource | What it is | Source of truth |
 |---|---|---|
-| `velora-modern-staging` (Workers) | Edge shell for the web app: static assets served from the assets binding, everything else proxied to `VELORA_API_ORIGIN` (currently the Railway staging service) | `apps/web-edge-cf/` — reconstructed 2026-10-20; the live version #3 predates the package (see its README "Fidelity caveat"); swapping is gated on `CONFIRM_EDGE_DEPLOY=yes` |
+| `velora-modern-staging` (Workers) | Edge shell for the web app: static assets served from the assets binding, everything else proxied to `TIRALTA_API_ORIGIN` (currently the Railway staging service) | `apps/web-edge-cf/` — reconstructed 2026-10-20; the live version #3 predates the package (see its README "Fidelity caveat"); swapping is gated on `CONFIRM_EDGE_DEPLOY=yes` |
 | `velora-telegram-bot` (Workers) | The Telegram bot host (webhook + crons), reusing `apps/api` modules over Hyperdrive | `apps/worker-cf/` + `/home/user/velora-telegram-bot-deploy/deploy-kit/` (repo-external operator kit, by design) |
 | `velora-pg-nonprod` (Hyperdrive) | Connection pooler in front of Neon `velora_journal` (ap-southeast-2); **query caching disabled by design** | Cloudflare-side config; provisioning procedure documented in deploy-kit `provision-neon-hyperdrive.sh` |
 
@@ -52,11 +52,11 @@ degrades to assets + proxied 404s, which is why post-deploy checks below disting
 
 ## Environment variables & bindings
 
-Edge Worker: `VELORA_API_ORIGIN`, `VELORA_NOINDEX=true`, `VELORA_SITE_ORIGIN` (plain_text, non-secret),
+Edge Worker: `TIRALTA_API_ORIGIN`, `TIRALTA_NOINDEX=true`, `VELORA_SITE_ORIGIN` (plain_text, non-secret),
 `ASSETS`. Bot Worker: `TELEGRAM_UPDATE_MODE=webhook`, `APP_ENV=production` (= "not a dev harness", per
 ADR-019's resolver rule, even on staging), `TELEGRAM_BOT_USERNAME`, `LATENCY_PROBE=1`, `HYPERDRIVE`
 binding, `VELORA_TEST_DB` (D1, **test-only storage** — `/ready` reports `storage` so the mode is always
-visible), plus the four secrets above. `VELORA_APP_URL` is deliberately UNSET: unset ⇒ `TG-005` +
+visible), plus the four secrets above. `TIRALTA_APP_URL` is deliberately UNSET: unset ⇒ `TG-005` +
 "linking disabled" rather than mailing a live token to a guessed origin.
 
 ## Database & migrations
