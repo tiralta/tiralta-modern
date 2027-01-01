@@ -2488,3 +2488,9 @@ remains the no-egress path.
 - `aiAnalysisService.ts`, `aiSupportPrompts.ts`: delimiter renamed; prompt text only, no code parses the tag.
 - Test `aiPromptDelimiter.test.ts`: all 5 prompts use balanced `<tiralta_data>`, no legacy tag.
 - No production/PHP/audits change. Review: self-review (independent reviewer unavailable).
+
+## AC-97 — 2027-01-01 · security: Next.js 16.4.5 → 16.5.2 (apps/web)
+
+- **Why:** Next.js security advisory of 2026-12-15 (eight vulnerabilities) fixed in 16.5.x.
+- **Change:** `apps/web/package.json` pins `next` 16.5.2; lockfile regenerated.
+- **Evidence (VERIFIED, local):** typecheck OK · `next build` OK · `npm test` 1927/1927 · secret-scan 0. Self-review (no subagent available).
