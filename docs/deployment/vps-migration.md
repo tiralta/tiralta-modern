@@ -48,7 +48,7 @@ the worker restarted on failure, all three fronted by Caddy/nginx (TLS + the two
 | `JWT_*` / auth signing vars | session tokens | per `apps/api/src/auth` — rotate on the move (a migration is the natural time) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `WORKER_ADMIN_TOKEN`, `TELEGRAM_TEST_USER_ID` | bot | same names the Worker secrets used; `TELEGRAM_UPDATE_MODE=polling` is allowed here (Workers forced `webhook`) |
 | `TAVILY_API_KEY`, `BROWSERLESS_URL`, `BROWSERLESS_TOKEN` | AI tools | optional; the admin UI's `Not configured` states are the contract when absent |
-| `VELORA_API_ORIGIN` | web → API rewrite target | point at `http://127.0.0.1:8080` behind one proxy |
+| `TIRALTA_API_ORIGIN` | web → API rewrite target | point at `http://127.0.0.1:8080` behind one proxy |
 
 ## 5. Schema & data transfer
 
