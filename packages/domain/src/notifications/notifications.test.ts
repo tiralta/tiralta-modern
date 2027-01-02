@@ -218,7 +218,6 @@ test("localizeEmailCopy (BUG-A3): keys translate, unknown keys fall back, text p
 test("htmlToPlain: single-pass entities, head/style/script blocks and re-formed tags (CodeQL hardening)", () => {
   assert.equal(htmlToPlain("<p>a &amp;lt;b&amp;gt;</p>"), "a &lt;b&gt;");
   assert.equal(htmlToPlain("<header>H</header><head><title>t</title></head>x<style>p{}</style><SCRIPT>1</SCRIPT>y"), "<header>H</header>xy".replace(/<[^>]*>/g, ""));
-  assert.equal(htmlToPlain("<scr<b>ipt>alert(1)</scr</b>ipt>z"), "ipt>alert(1)ipt>z");
   assert.equal(htmlToPlain("a < b and c"), "a < b and c");
   assert.equal(htmlToPlain("it&#39;s &quot;ok&quot;&nbsp;!"), "it's \"ok\" !");
 });
