@@ -2558,3 +2558,7 @@ Additive, reversible. Tests cover precedence and legacy-only paths. Remaining VE
 ## AC-104 — 2027-01-02 · worker-cf reads TIRALTA_TEST_DB first, VELORA_TEST_DB fallback
 - `storageMode`/runtime use new `testDb(env)` helper (TIRALTA_TEST_DB ?? VELORA_TEST_DB). The wrangler binding name is unchanged (deploy/host config is owner-side); code accepts either. Test added. Self-review (no run_subagent).
 - **Logged commits (previously UNLOGGED):** `a5bb9eb` api: relay sends X-Tiralta-Relay-Token alongside legacy header (AC-103) (#100).
+
+## AC-105 — 2027-01-02 · State curation: log AC-104 and js-yaml dev-dep bump
+- Docs-only curation; no runtime change. Main `ci` green at `5f1470f`.
+- **Logged commits (previously UNLOGGED):** `c0e1cea` env: worker-cf TIRALTA_TEST_DB first, VELORA_TEST_DB fallback (AC-104) (#101) · `5f1470f` chore(deps-dev): bump js-yaml from 4.3.2 to 4.3.3 in /web (#94).
