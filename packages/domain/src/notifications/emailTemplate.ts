@@ -22,6 +22,13 @@
 import { emailCopy, emailDirection, type EmailLocale } from "./emailCopy.js";
 
 /** htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'). */
+/** Linear-time trailing-slash trim (avoids the polynomial regex /\/+$/). */
+export function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) end--;
+  return value.slice(0, end);
+}
+
 export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -74,7 +81,7 @@ export function renderEmailTemplate(input: EmailTemplateInput): string {
       ? t("email.common.subtitleSecurity")
       : input.subtitle,
   );
-  const frontendBase = input.frontendBase.replace(/\/+$/, "");
+  const frontendBase = trimTrailingSlashes(input.frontendBase);
   const langSafe = escapeHtml(locale);
 
   let iconHtml = "";

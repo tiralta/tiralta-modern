@@ -44,7 +44,9 @@ export function buildResetPasswordLink(frontendBaseUrl: string, token: string): 
   return `${trimSlash(frontendBaseUrl)}/reset-password#token=${encodeURIComponent(token)}`;
 }
 function trimSlash(s: string): string {
-  return s.replace(/\/+$/, "");
+  let end = s.length;
+  while (end > 0 && s.charCodeAt(end - 1) === 47) end--;
+  return s.slice(0, end);
 }
 
 // Argon2id parameters — owner decision D-04 (m=19456 KiB, t=2, p=1).

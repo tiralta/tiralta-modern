@@ -27,7 +27,7 @@
 // attachment, sending and the delivery log.
 
 import { emailCopy, type EmailLocale } from "./emailCopy.js";
-import { escapeHtml, htmlToPlain, renderEmailTemplate } from "./emailTemplate.js";
+import { escapeHtml, htmlToPlain, renderEmailTemplate, trimTrailingSlashes } from "./emailTemplate.js";
 
 export interface BuiltEmail {
   readonly subject: string;
@@ -253,7 +253,7 @@ export function buildNewDeviceEmail(input: NewDeviceEmailInput): BuiltEmail {
       detailBox +
       paragraph(t("email.newDevice.after")),
     buttonLabel: t("email.newDevice.cta"),
-    buttonUrl: `${input.frontendBase.replace(/\/+$/, "")}/profile`,
+    buttonUrl: `${trimTrailingSlashes(input.frontendBase)}/profile`,
     notice: t("email.newDevice.notice"),
     subtitle: t("email.common.subtitleSecurity"),
     iconName: "security",
@@ -293,7 +293,7 @@ export function buildFirstTradeEmail(input: FirstTradeEmailInput): BuiltEmail {
       tradeBox +
       paragraph(t("email.firstTrade.after")),
     buttonLabel: t("email.firstTrade.cta"),
-    buttonUrl: `${input.frontendBase.replace(/\/+$/, "")}/dashboard`,
+    buttonUrl: `${trimTrailingSlashes(input.frontendBase)}/dashboard`,
     notice: t("email.firstTrade.notice"),
     subtitle: t("email.common.subtitleAnalytics"),
     iconName: "first-trade",
@@ -346,7 +346,7 @@ export function buildAchievementEmail(input: AchievementEmailInput): BuiltEmail 
       achievementBox +
       paragraph(t("email.achievement.after")),
     buttonLabel: t("email.achievement.cta"),
-    buttonUrl: `${input.frontendBase.replace(/\/+$/, "")}/profile`,
+    buttonUrl: `${trimTrailingSlashes(input.frontendBase)}/profile`,
     notice: t("email.achievement.notice"),
     subtitle: t("email.common.subtitleAnalytics"),
     iconName: "achievement",
@@ -391,7 +391,7 @@ export function buildSupportNewTicketEmail(input: SupportNewTicketEmailInput): B
   const locale: EmailLocale = input.locale;
   const t = (k: string, p?: Record<string, string>): string => emailCopy(locale, k, p);
   const userSafe = escapeHtml(input.userLabel.slice(0, 120));
-  const adminUrl = `${input.frontendBase.replace(/\/+$/, "")}/admin?ticket=${input.ticketId}`;
+  const adminUrl = `${trimTrailingSlashes(input.frontendBase)}/admin?ticket=${input.ticketId}`;
   const html = renderEmailTemplate({
     locale,
     badge: t("email.support.badge"),
@@ -430,7 +430,7 @@ export function buildSupportReplyEmail(input: SupportReplyEmailInput): BuiltEmai
   const locale: EmailLocale = input.locale;
   const t = (k: string, p?: Record<string, string>): string => emailCopy(locale, k, p);
   const userSafe = escapeHtml(input.userLabel);
-  const supportUrl = `${input.frontendBase.replace(/\/+$/, "")}/support?ticket=${input.ticketId}`;
+  const supportUrl = `${trimTrailingSlashes(input.frontendBase)}/support?ticket=${input.ticketId}`;
   const html = renderEmailTemplate({
     locale,
     badge: t("email.support.badge"),
