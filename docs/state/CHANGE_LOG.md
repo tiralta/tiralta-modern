@@ -2494,3 +2494,67 @@ remains the no-egress path.
 - **Why:** Next.js security advisory of 2026-12-15 (eight vulnerabilities) fixed in 16.5.x.
 - **Change:** `apps/web/package.json` pins `next` 16.5.2; lockfile regenerated.
 - **Evidence (VERIFIED, local):** typecheck OK · `next build` OK · `npm test` 1927/1927 · secret-scan 0. Self-review (no subagent available).
+
+## AC-98 — 2027-01-01 · Audit manifest re-pin + unlogged rename/security commits
+
+- **Audit integrity:** `docs/audits/2026-09-25-FINAL-MIGRATION-RECONCILIATION-AUDIT.md` was changed by the Velora→Tiralta rebrand (7 lines, brand tokens only; verified by diff against original commit 18b7ca7). Manifest re-pinned to sha256 `12bfb7abd01f5fb51b1d3d97a37ef1d5bce7274def24fbeb5bd514a577da39e4` (88,398 bytes); original `643fa1b554753d4dc584699261bfe996e668e6dcd2876abde53dc77b090aea2f` kept as `original_sha256`. The audit file itself is untouched in this change.
+- **Commits logged (since `fcbb49e`):**
+  - `3323e3d` state: log AC-78/79/80 commits and advance verified SHA to fcbb49e (AC-81) (#71)
+  - `f4e5cdd` web(wallet): exact decimal sum for account totals (AC-82, ADR-001) (#72)
+  - `813f72e` web(dashboard): exact decimal ordering of PnL lists (AC-83, ADR-001) (#73)
+  - `a955218` web(performance): exact decimal monthly net (AC-84, ADR-001) (#74)
+  - `fbd9aba` Rebrand: Velora → Tiralta
+  - `7cf3baf` Rebrand: Velora → Tiralta
+  - `5564272` Point backup upload at renamed tiralta/tiralta-backups
+  - `16fd87e` Merge PR #75: point backup upload at tiralta/tiralta-backups
+  - `92e6b01` rebrand: Velora → Tiralta (code + UI)
+  - `7fbc582` Merge rebrand/tiralta-2: Velora → Tiralta (code + UI)
+  - `d062e75` ci: run npm run typecheck (adds apps/api-cf) + fix TS18046 in telegramPostPort (AC-85, VM-04) (#76)
+  - `6639532` test(web): guard against float coercion of money fields (VM-08) (#77)
+  - `dc8885f` ci: remove dead push trigger from deploy-staging-gated (VM-24) (#78)
+  - `2f6a745` feat(web): analytics by-symbol table from API strings (VM-10 part 1) (#79)
+  - `357f8fc` feat(web): analytics weekday×hour heatmap table from API strings (VM-10 part 2) (#80)
+  - `a0b848e` docs: README refresh (VM-12, AC-86) (#81)
+  - `7929703` rename: i18n catalog keys velora -> tiralta (AC-87) (#83)
+  - `9eb32be` rename: CSS classes/vars/data-attrs/events velora -> tiralta (AC-88) (#84)
+  - `cdad3ec` rename: locale header X-Tiralta-Locale with legacy dual-emit (AC-89) (#85)
+  - `8655651` rename: refresh cookie __Host-velora_refresh -> __Host-tiralta_refresh with dual-read (AC-90) (#86)
+  - `e233c7c` rename: client storage keys velora -> tiralta, dual-read (AC-91) (#87)
+  - `c22b6c3` rename: test-fixture domains velora.* -> tiralta.* (AC-92) (#88)
+  - `104ad42` rename: built-in Telegram template ids velora.* -> tiralta.* with legacy alias (AC-93) (#89)
+  - `c00f694` rename: email inline-logo CID/asset velora-* -> tiralta-* (AC-94) (#90)
+  - `67f12d8` rename: web logo asset velora-logo.svg -> tiralta-logo.svg + test bot username (AC-95) (#91)
+  - `03c89eb` rename: AI prompt data delimiter velora_data -> tiralta_data (AC-96) (#92)
+  - `18f9391` security: upgrade Next.js 16.4.5 -> 16.5.2 (AC-97) (#93)
+- **Impact:** renames with dual-read/dual-emit where needed (cookie, storage, locale header, template ids); Next.js 16.5.2 security upgrade. No migration changes. No gap closed.
+- **Evidence:** RECORDED_RUNTIME via main ci success on each merge (last #93); agent-context CURRENT. NOT_VERIFIED: deployed runtime, real-PG.
+
+## AC-99 — 2027-01-01 · env: TIRALTA_API_ORIGIN read first, VELORA_API_ORIGIN fallback (apps/web)
+
+- **Why:** Velora→Tiralta rename, env transition period (two-way read).
+- **Change:** `resolveApiOrigin` (apps/web/src/lib/apiOrigin.ts) reads `TIRALTA_API_ORIGIN` first, falls back to legacy `VELORA_API_ORIGIN`; same validation/fail-closed rules. Test added for precedence/fallback/credential refusal. Other VELORA_* readers (edge worker, telegram, banner fonts, NOINDEX) are separate follow-up units.
+- **Evidence:** see PR. Self-review (no subagent available).
+
+## AC-100 — 2027-01-01 · env: TIRALTA_* first, VELORA_* fallback (telegram APP_URL, banner font path/dir, web NOINDEX)
+
+- **Why:** Velora→Tiralta rename, env transition period (two-way read).
+- **Change:** `TIRALTA_APP_URL`, `TIRALTA_BANNER_FONT_PATH`, `TIRALTA_BANNER_FONT_DIR`, `TIRALTA_NOINDEX` are read first; legacy `VELORA_*` still honoured. Test added for APP_URL precedence. Edge worker (`VELORA_API_ORIGIN`/`VELORA_NOINDEX`) and `VELORA_TEST_DB` binding remain as follow-up units.
+- **Evidence:** see PR. Self-review (no subagent available).
+
+## AC-101 — 2027-01-01 · env: edge-cf handler reads TIRALTA_API_ORIGIN / TIRALTA_NOINDEX first, VELORA_* fallback
+
+Additive, reversible. Tests cover precedence and legacy-only paths. Remaining VELORA_* readers: worker-cf runtime (VELORA_TEST_DB/APP_URL), contracts telegram.ts, web/next.config.
+
+## AC-102 — 2027-01-01 · Docs/env examples use TIRALTA_* (legacy VELORA_* still read)
+
+- **What changed:** deployment/README docs now name `TIRALTA_API_ORIGIN`, `TIRALTA_APP_URL`, `TIRALTA_NOINDEX` (runtime reads them first since AC-99..AC-101; `VELORA_*` remain as fallback). Docs only; `VELORA_SITE_ORIGIN`, `VELORA_TEST_DB` unchanged (no TIRALTA reader yet).
+- **Logged commits (previously UNLOGGED):** `909a693` env: edge-cf TIRALTA_API_ORIGIN/NOINDEX first, VELORA_* fallback (AC-101) (#98).
+
+## AC-103 — 2027-01-02 · Relay header dual-name: send X-Tiralta-Relay-Token alongside legacy X-Velora-Relay-Token
+- `N8nRelayTransport` now writes both header names with the same token (same destination, https-only, redirects refused); the external n8n relay keeps accepting the legacy name during the transition. Tests assert both. Removal of the legacy name: separate follow-up PR after the relay is updated.
+- Evidence: typecheck/tests run locally; live relay NOT_VERIFIED (no relay URL/token in scope). Self-review (no run_subagent).
+- **Logged commits (previously UNLOGGED):** `89ac02c` docs(state): re-pin audit manifest after brand-only rebrand edit; log rename/security commits (AC-98) (#95) · `5a6bca0` env: TIRALTA_API_ORIGIN first, VELORA_API_ORIGIN fallback (AC-99) (#96) · `f4a0750` env: TIRALTA_* first for telegram APP_URL, banner fonts, NOINDEX (AC-100) (#97) · `d2fb1d4` docs: env examples use TIRALTA_* (AC-102) (#99).
+
+## AC-104 — 2027-01-02 · worker-cf reads TIRALTA_TEST_DB first, VELORA_TEST_DB fallback
+- `storageMode`/runtime use new `testDb(env)` helper (TIRALTA_TEST_DB ?? VELORA_TEST_DB). The wrangler binding name is unchanged (deploy/host config is owner-side); code accepts either. Test added. Self-review (no run_subagent).
+- **Logged commits (previously UNLOGGED):** `a5bb9eb` api: relay sends X-Tiralta-Relay-Token alongside legacy header (AC-103) (#100).

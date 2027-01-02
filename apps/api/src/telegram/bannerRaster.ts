@@ -78,11 +78,13 @@ function ancestorDirs(from: URL | string): string[] {
 
 function fontCandidates(): { path: string; source: string }[] {
   const out: { path: string; source: string }[] = [];
-  const explicit = (process.env["VELORA_BANNER_FONT_PATH"] ?? "").trim();
-  if (explicit !== "") out.push({ path: explicit, source: "env:VELORA_BANNER_FONT_PATH" });
-  const explicitDir = (process.env["VELORA_BANNER_FONT_DIR"] ?? "").trim();
+  const tiraltaPath = (process.env["TIRALTA_BANNER_FONT_PATH"] ?? "").trim();
+  const explicit = tiraltaPath !== "" ? tiraltaPath : (process.env["VELORA_BANNER_FONT_PATH"] ?? "").trim();
+  if (explicit !== "") out.push({ path: explicit, source: tiraltaPath !== "" ? "env:TIRALTA_BANNER_FONT_PATH" : "env:VELORA_BANNER_FONT_PATH" });
+  const tiraltaDir = (process.env["TIRALTA_BANNER_FONT_DIR"] ?? "").trim();
+  const explicitDir = tiraltaDir !== "" ? tiraltaDir : (process.env["VELORA_BANNER_FONT_DIR"] ?? "").trim();
   if (explicitDir !== "") {
-    for (const weight of FONT_WEIGHTS) out.push({ path: join(explicitDir, `Vazirmatn-${weight}.ttf`), source: "env:VELORA_BANNER_FONT_DIR" });
+    for (const weight of FONT_WEIGHTS) out.push({ path: join(explicitDir, `Vazirmatn-${weight}.ttf`), source: tiraltaDir !== "" ? "env:TIRALTA_BANNER_FONT_DIR" : "env:VELORA_BANNER_FONT_DIR" });
   }
   for (const root of ancestorDirs(import.meta.url)) {
     for (const weight of FONT_WEIGHTS) {

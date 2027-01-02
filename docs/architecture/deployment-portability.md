@@ -16,7 +16,7 @@
   `BROWSERLESS_URL/TOKEN`).
 - `packages/domain`, `packages/contracts` — pure logic + zod API contracts; zero platform types.
 - `apps/web` — Next.js standalone; the only host coupling is `next.config`'s `/api/:path*` rewrite to
-  `VELORA_API_ORIGIN` — one env var, works pointing at a container, a VM, or the Workers edge.
+  `TIRALTA_API_ORIGIN` — one env var, works pointing at a container, a VM, or the Workers edge.
 - `db/` — SQL migrations + the runner (`MIGRATION_DATABASE_URL` ⇒ real PG; PGlite only when explicitly
   chosen). No platform SQL (no D1 dialect, no RLS-less multi-tenancy shortcuts) — **D1 is NOT a product
   store**; it is a private test surface inside `apps/worker-cf` only, and `storageMode` gives PostgreSQL

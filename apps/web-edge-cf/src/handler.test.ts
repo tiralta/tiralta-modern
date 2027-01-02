@@ -174,3 +174,26 @@ test("a server-rendered page still reaches the browser untouched", async () => {
   assert.equal(res.headers.get("x-robots-tag"), "noindex, nofollow");
   assert.equal(await res.text(), html);
 });
+
+// ── TIRALTA_* first, VELORA_* legacy fallback ──────────────────────────────
+test("TIRALTA_API_ORIGIN wins over VELORA_API_ORIGIN; legacy still works alone", async () => {
+  const seen: string[] = [];
+  const deps = {
+    assets: makeAssets(false),
+    fetch: async (url: string | URL | Request) => {
+      seen.push(new URL(typeof url === "string" ? url : url instanceof URL ? url.href : url.url).origin);
+      return new Response("ok", { status: 200, headers: { "content-type": "text/plain" } });
+    },
+  };
+  await routeEdgeRequest(new Request("https://edge/x"), { TIRALTA_API_ORIGIN: "https://new.internal/", VELORA_API_ORIGIN: "https://old.internal" }, deps);
+  await routeEdgeRequest(new Request("https://edge/x"), { VELORA_API_ORIGIN: "https://old.internal" }, deps);
+  assert.deepEqual(seen, ["https://new.internal", "https://old.internal"]);
+});
+
+test("TIRALTA_NOINDEX takes precedence; VELORA_NOINDEX still honoured alone", async () => {
+  const html = async () => new Response("<html></html>", { status: 200, headers: { "content-type": "text/html" } });
+  const run = (e: EdgeEnv) => routeEdgeRequest(new Request("https://edge/"), e, { assets: makeAssets(false), fetch: html });
+  assert.ok((await run({ VELORA_API_ORIGIN: "https://a.internal", VELORA_NOINDEX: "true" })).headers.get("x-robots-tag"));
+  assert.ok((await run({ TIRALTA_API_ORIGIN: "https://a.internal", TIRALTA_NOINDEX: "true" })).headers.get("x-robots-tag"));
+  assert.equal((await run({ TIRALTA_API_ORIGIN: "https://a.internal", TIRALTA_NOINDEX: "false", VELORA_NOINDEX: "true" })).headers.get("x-robots-tag"), null);
+});

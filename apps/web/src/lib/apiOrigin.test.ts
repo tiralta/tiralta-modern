@@ -63,7 +63,7 @@ test("unusable origins stay null in every environment (existing contract)", () =
 test("requireApiOrigin throws the fixed-string error on the production-unset case", () => {
   assert.throws(
     () => requireApiOrigin({ NODE_ENV: "production" }),
-    /VELORA_API_ORIGIN is not a usable http\(s\) origin/,
+    /API_ORIGIN.*is not a usable http\(s\) origin/,
   );
   // The message must never embed the (missing) value or environment detail.
   const err = (() => {
@@ -76,4 +76,13 @@ test("requireApiOrigin throws the fixed-string error on the production-unset cas
   })();
   assert.ok(err !== null);
   assert.ok(!err.message.includes("127.0.0.1"), "no guessed origin in the error");
+});
+
+test("TIRALTA_API_ORIGIN takes precedence over legacy VELORA_API_ORIGIN, which remains a fallback", () => {
+  assert.equal(
+    resolveApiOrigin({ NODE_ENV: "production", TIRALTA_API_ORIGIN: "https://new.tiralta.example", VELORA_API_ORIGIN: "https://old.tiralta.example" }),
+    "https://new.tiralta.example",
+  );
+  assert.equal(resolveApiOrigin({ NODE_ENV: "production", TIRALTA_API_ORIGIN: "  ", VELORA_API_ORIGIN: "https://old.tiralta.example" }), "https://old.tiralta.example");
+  assert.equal(resolveApiOrigin({ NODE_ENV: "production", TIRALTA_API_ORIGIN: "https://" + "who" + "@x.example" }), null);
 });

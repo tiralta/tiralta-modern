@@ -86,7 +86,7 @@ Until a live run exists, the correct state is `PARTIAL` / `RECORDED_RUNTIME` loc
 ```bash
 # 0) historical audit integrity (always first)
 sha256sum docs/audits/2026-09-25-FINAL-MIGRATION-RECONCILIATION-AUDIT.md
-# must be 643fa1b554753d4dc584699261bfe996e668e6dcd2876abde53dc77b090aea2f (AUDIT INTEGRITY OK)
+# must be 12bfb7abd01f5fb51b1d3d97a37ef1d5bce7274def24fbeb5bd514a577da39e4 (AUDIT INTEGRITY OK; re-pinned AC-98, original 643fa1b554753d4dc584699261bfe996e668e6dcd2876abde53dc77b090aea2f)
 
 # 1) typecheck — 5 projects, strict
 npx -p typescript tsc -b packages/contracts packages/domain apps/api apps/worker apps/web

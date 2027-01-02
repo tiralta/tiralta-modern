@@ -91,4 +91,5 @@ test("the success path is unchanged and still pins redirect:'error' + single hea
   assert.equal(calls[0]!.init?.redirect, "error");
   // The token rides in exactly one place: the single request's header.
   assert.equal(calls[0]!.init?.headers?.["X-Velora-Relay-Token"], TOKEN);
+  assert.equal(calls[0]!.init?.headers?.["X-Tiralta-Relay-Token"], TOKEN);
 });
