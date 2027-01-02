@@ -2562,3 +2562,7 @@ Additive, reversible. Tests cover precedence and legacy-only paths. Remaining VE
 ## AC-105 — 2027-01-02 · State curation: log AC-104 and js-yaml dev-dep bump
 - Docs-only curation; no runtime change. Main `ci` green at `5f1470f`.
 - **Logged commits (previously UNLOGGED):** `c0e1cea` env: worker-cf TIRALTA_TEST_DB first, VELORA_TEST_DB fallback (AC-104) (#101) · `5f1470f` chore(deps-dev): bump js-yaml from 4.3.2 to 4.3.3 in /web (#94).
+
+## AC-106 — 2027-01-02 · security: linear tag stripping and single-pass entity decoding in htmlToPlain (CodeQL #26, #28, #34–37)
+- `htmlToPlain` (plain-text email alternative) no longer uses backtracking/iterative regexes to drop head/style/script blocks and tags: linear `indexOf` scanners instead; entities decode in one pass so `&amp;lt;` stays `&lt;`. Output unchanged for the emails we emit. Test added. Self-review (no run_subagent).
+- **Logged commits (previously UNLOGGED):** `3661626` chore(deps): bump postgres 3.4.9 -> 4.1.1 (supersedes #51) (#103).

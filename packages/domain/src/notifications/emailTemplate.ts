@@ -170,42 +170,79 @@ ${noticeHtml}
 </html>`;
 }
 
+/** Remove every `<tag ...>...</tag>` block (case-insensitive) with linear indexOf scans — no regex backtracking. */
+function removeBlocks(html: string, tag: string): string {
+  const lower = html.toLowerCase();
+  const open = `<${tag}`;
+  const close = `</${tag}`;
+  let out = "";
+  let pos = 0;
+  for (;;) {
+    let i = lower.indexOf(open, pos);
+    // `<head` must be a whole tag name (`<header>` is not `<head>`).
+    while (i !== -1 && /[a-z0-9]/.test(lower.charAt(i + open.length))) i = lower.indexOf(open, i + open.length);
+    if (i === -1) break;
+    out += html.slice(pos, i);
+    const c = lower.indexOf(close, i + open.length);
+    if (c === -1) return out; // unterminated block: drop the rest
+    const gt = lower.indexOf(">", c);
+    pos = gt === -1 ? html.length : gt + 1;
+  }
+  return out + html.slice(pos);
+}
+
+/** Drop every `<...>` run in a single left-to-right pass (a removed run can never re-form a tag). */
+function stripTags(html: string): string {
+  let out = "";
+  let pos = 0;
+  for (;;) {
+    const lt = html.indexOf("<", pos);
+    if (lt === -1) break;
+    const gt = html.indexOf(">", lt + 1);
+    if (gt === -1) break; // lone `<` with no close: keep the text as is
+    out += html.slice(pos, lt);
+    pos = gt + 1;
+  }
+  return out + html.slice(pos);
+}
+
+const PLAIN_ENTITIES: Readonly<Record<string, string>> = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&nbsp;": " ",
+};
+
 /**
  * Plain-text alternative — the port of Legacy `Mailer::htmlToPlain`
  * (head/style/script stripped, links folded to `label (url)`, structural
- * tags to newlines, entities decoded). Pure.
+ * tags to newlines, entities decoded). Pure. Tag removal is linear-time and
+ * entities are decoded in ONE pass so `&amp;lt;` yields `&lt;`, never `<`.
  */
 export function htmlToPlain(html: string): string {
-  let text = html
-    .replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, "")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  let text = removeBlocks(removeBlocks(removeBlocks(html, "head"), "style"), "script");
 
   // <a href="url">label</a> → label (url)  [url alone when labelless/equal]
   text = text.replace(
     /<a\s+[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
     (_m, url: string, labelHtml: string) => {
       const urlTrim = url.trim();
-      const label = labelHtml.replace(/<[^>]*>/g, "").trim();
+      const label = stripTags(labelHtml).trim();
       if (label === "" || label === urlTrim) return urlTrim;
       return `${label} (${urlTrim})`;
     },
   );
 
-  text = text
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<\/(p|div|tr|h[1-6]|table)>/gi, "\n\n")
-    .replace(/<td[^>]*>/gi, " ")
-    .replace(/<[^>]*>/g, "");
+  text = stripTags(
+    text
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/(p|div|tr|h[1-6]|table)>/gi, "\n\n")
+      .replace(/<td[^>]*>/gi, " "),
+  );
 
-  // html_entity_decode(ENT_QUOTES | ENT_HTML5) for the entities we emit.
-  text = text
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#0*39;/g, "'")
-    .replace(/&nbsp;/g, " ");
+  // html_entity_decode(ENT_QUOTES | ENT_HTML5) for the entities we emit (single pass).
+  text = text.replace(/&(?:amp|lt|gt|quot|nbsp|#0*39);/g, (m) => (m === "&#39;" || /^&#0*39;$/.test(m) ? "'" : (PLAIN_ENTITIES[m] ?? m)));
 
   // Collapse the whitespace runs the tag folds introduced.
   text = text.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
