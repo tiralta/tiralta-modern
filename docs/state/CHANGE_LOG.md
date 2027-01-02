@@ -2566,3 +2566,7 @@ Additive, reversible. Tests cover precedence and legacy-only paths. Remaining VE
 ## AC-106 — 2027-01-02 · security: linear tag stripping and single-pass entity decoding in htmlToPlain (CodeQL #26, #28, #34–37)
 - `htmlToPlain` (plain-text email alternative) no longer uses backtracking/iterative regexes to drop head/style/script blocks and tags: linear `indexOf` scanners instead; entities decode in one pass so `&amp;lt;` stays `&lt;`. Output unchanged for the emails we emit. Test added. Self-review (no run_subagent).
 - **Logged commits (previously UNLOGGED):** `3661626` chore(deps): bump postgres 3.4.9 -> 4.1.1 (supersedes #51) (#103).
+
+## AC-107 — 2027-01-03 · security: linear trailing-slash trim replaces `/\/+$/` in email templates and auth links (CodeQL #3, #9–14, #59)
+- New `trimTrailingSlashes` (charCode loop) in `emailTemplate.ts`, used by `emailTemplate.ts` and `emailMessages.ts`; same loop inlined in `contracts/auth.ts` `trimSlash`. Behavior identical; no polynomial regex.
+- **Logged commits (previously UNLOGGED):** `1ca147f` security: linear tag stripping + single-pass entity decode in htmlToPlain (AC-106) (#104).
